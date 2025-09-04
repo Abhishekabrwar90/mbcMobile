@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { chevronBack, calendarOutline, menuOutline, chevronDown, downloadOutline, addOutline } from 'ionicons/icons';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { DatePickerModalComponent } from '../../../../shared/components/date-picker-modal/date-picker-modal.component';
 
 interface FileAttachment {
   id: string;
@@ -18,7 +19,7 @@ interface FileAttachment {
   templateUrl: './absence-request-form.page.html',
   styleUrls: ['./absence-request-form.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, HeaderComponent]
+  imports: [CommonModule, FormsModule, IonicModule, HeaderComponent, DatePickerModalComponent]
 })
 export class AbsenceRequestFormPage implements OnInit {
 
@@ -39,6 +40,12 @@ export class AbsenceRequestFormPage implements OnInit {
     notes: 'Eos et earum maxime at nisi voluptatibus quis incidunt.'
   };
 
+  // Date picker modal states
+  isStartDateModalOpen = false;
+  isEndDateModalOpen = false;
+  selectedStartDate: Date | null = null;
+  selectedEndDate: Date | null = null;
+
   // File attachments
   attachedFiles: FileAttachment[] = [
     { id: '1', name: 'FileNameUpload.pdf', size: '2.5 MB' },
@@ -51,6 +58,35 @@ export class AbsenceRequestFormPage implements OnInit {
 
   ngOnInit() {
     console.log('Absence Request Form page loaded');
+    // Initialize dates from form data
+    this.initializeDates();
+  }
+
+  private initializeDates() {
+    // Parse initial dates
+    if (this.formData.startDate) {
+      this.selectedStartDate = this.parseDate(this.formData.startDate);
+    }
+    if (this.formData.endDate) {
+      this.selectedEndDate = this.parseDate(this.formData.endDate);
+    }
+  }
+
+  private parseDate(dateString: string): Date {
+    // Parse date in DD/MM/YYYY format
+    const parts = dateString.split('/');
+    if (parts.length === 3) {
+      return new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+    }
+    return new Date();
+  }
+
+  private formatDate(date: Date): string {
+    // Format date as DD/MM/YYYY
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
   }
 
   onBack() {
@@ -117,5 +153,36 @@ export class AbsenceRequestFormPage implements OnInit {
   onNotificationsClick() {
     console.log('Notifications clicked');
     // Navigate to notifications settings
+  }
+
+  // Date picker modal handlers
+  openStartDatePicker() {
+    console.log('Opening start date picker');
+    this.isStartDateModalOpen = true;
+  }
+
+  openEndDatePicker() {
+    console.log('Opening end date picker');
+    this.isEndDateModalOpen = true;
+  }
+
+  onStartDateSelected(date: Date) {
+    this.selectedStartDate = date;
+    this.formData.startDate = this.formatDate(date);
+    this.isStartDateModalOpen = false;
+  }
+
+  onEndDateSelected(date: Date) {
+    this.selectedEndDate = date;
+    this.formData.endDate = this.formatDate(date);
+    this.isEndDateModalOpen = false;
+  }
+
+  onStartDateModalClosed() {
+    this.isStartDateModalOpen = false;
+  }
+
+  onEndDateModalClosed() {
+    this.isEndDateModalOpen = false;
   }
 }
