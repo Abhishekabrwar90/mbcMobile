@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
-import { chevronBack, calendarOutline, documentTextOutline, peopleOutline, downloadOutline, optionsOutline, close, chevronForward, personOutline } from 'ionicons/icons';
+import { calendarOutline, documentTextOutline, peopleOutline, downloadOutline, optionsOutline, close, chevronForward, personOutline } from 'ionicons/icons';
 
 interface FileAttachment {
   id: string;
@@ -66,16 +66,13 @@ export class AbsenceRequestPage implements OnInit {
   activeFilters = ['district', 'sort'];
 
   constructor(private router: Router) {
-    addIcons({ chevronBack, calendarOutline, documentTextOutline, peopleOutline, downloadOutline, optionsOutline, close, chevronForward, personOutline });
+    addIcons({ calendarOutline, documentTextOutline, peopleOutline, downloadOutline, optionsOutline, close, chevronForward, personOutline });
   }
 
   ngOnInit() {
     console.log('Absence Request page loaded');
   }
 
-  onBack() {
-    this.router.navigate(['/teacher/new-common-dashboard']);
-  }
 
   toggleFilter() {
     console.log('Filter button clicked');
