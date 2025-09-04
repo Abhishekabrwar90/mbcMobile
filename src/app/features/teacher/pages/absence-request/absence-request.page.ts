@@ -21,14 +21,6 @@ interface FileAttachment {
 })
 export class AbsenceRequestPage implements OnInit {
 
-  // Form data
-  formData = {
-    timeOffType: 'Vacation',
-    startDate: '16/10/2024',
-    endDate: '31/10/2024',
-    startTime: '8:00 AM',
-    endTime: '16:00 PM'
-  };
 
   // Available shifts data
   availableShifts = [
@@ -69,8 +61,6 @@ export class AbsenceRequestPage implements OnInit {
     }
   ];
 
-  // Form modal state
-  showFormModal = false;
 
   // Filter state
   activeFilters = ['district', 'sort'];
@@ -81,8 +71,6 @@ export class AbsenceRequestPage implements OnInit {
 
   ngOnInit() {
     console.log('Absence Request page loaded');
-    // Auto-show the form modal when page loads
-    this.showFormModal = true;
   }
 
   onBack() {
@@ -108,20 +96,6 @@ export class AbsenceRequestPage implements OnInit {
     // Handle shift selection
   }
 
-  createAbsenceRequest() {
-    console.log('Create absence request clicked');
-    this.showFormModal = true;
-  }
-
-  closeFormModal() {
-    console.log('Close form modal');
-    this.showFormModal = false;
-  }
-
-  cancelForm() {
-    console.log('Cancel form');
-    this.showFormModal = false;
-  }
 
   nextStep() {
     console.log('Next step clicked');
