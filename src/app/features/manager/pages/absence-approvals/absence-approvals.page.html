@@ -1,0 +1,70 @@
+<!-- Status Bar -->
+<div class="status-bar"></div>
+
+<ion-header [translucent]="true" class="absence-dashboard-header">
+  <ion-toolbar>
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/logo/mbc-logo.png" alt="MBC Logo" class="logo">
+        <span class="app-name">my Benefits Channel.</span>
+      </div>
+      <div class="user-section">
+        <img src="assets/images/user-avatar.svg" alt="User Avatar" class="user-avatar">
+        <ion-icon name="menu" class="menu-icon"></ion-icon>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="absence-dashboard-content" scrollEvents="true">
+  <!-- Filter Indicator -->
+  <div class="filter-indicator">
+    <span class="filter-text">Date Created: Newest First</span>
+    <ion-icon name="close" class="close-icon"></ion-icon>
+  </div>
+  
+  <!-- Absence Requests List -->
+  <div class="requests-list">
+    <div class="request-card" *ngFor="let approval of pendingApprovals; trackBy: trackByFn">
+      <div class="card-header">
+        <div class="request-info">
+          <div class="teacher-name">{{ approval.teacherName }}</div>
+          <div class="request-details">
+            <div class="detail-row">
+              <ion-icon name="calendar-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">Created: {{ approval.submittedDate | date:'dd MMM, yyyy' }}</span>
+            </div>
+            <div class="detail-row">
+              <ion-icon name="person-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">Number Of Leave Days: {{ getDaysDifference(approval.startDate, approval.endDate) }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions">
+          <app-status-badge [status]="getStatusType(approval.status)" [label]="approval.status"></app-status-badge>
+          <ion-icon name="chevron-forward" class="chevron-icon"></ion-icon>
+        </div>
+      </div>
+      <div class="substitute-info">
+        Substitute: {{ getSubstituteText(approval) }}
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Bottom Navigation -->
+<ion-footer class="bottom-nav">
+  <div class="nav-container">
+    <div class="nav-item" 
+         *ngFor="let item of navigationItems; let i = index" 
+         [class.active]="i === 0"
+         (click)="navigateToSection(item.route)">
+      <div class="nav-icon-container" *ngIf="item.badge">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div class="notification-badge">{{ item.badge }}</div>
+      </div>
+      <ion-icon [name]="item.icon" *ngIf="!item.badge"></ion-icon>
+      <span class="nav-label">{{ item.label }}</span>
+    </div>
+  </div>
+</ion-footer>

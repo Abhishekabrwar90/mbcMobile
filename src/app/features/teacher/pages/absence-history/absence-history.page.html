@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Absence History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Absence History</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Past Absence Requests</ion-card-title>
+        <ion-card-subtitle>View your absence request history</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-list>
+      <ion-item *ngFor="let absence of absenceHistory" (click)="onViewDetails(absence)">
+        <ion-label>
+          <h2>{{ absence.type }}</h2>
+          <p>{{ absence.date | date:'mediumDate' }}</p>
+          <p>{{ absence.reason }}</p>
+          <p *ngIf="absence.approvedBy">Approved by: {{ absence.approvedBy }}</p>
+          <p *ngIf="absence.rejectionReason" class="rejection-reason">
+            Rejection: {{ absence.rejectionReason }}
+          </p>
+        </ion-label>
+        <ion-badge slot="end" [color]="getStatusColor(absence.status)">
+          {{ absence.status }}
+        </ion-badge>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

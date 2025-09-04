@@ -1,0 +1,136 @@
+<div class="absence-dashboard">
+  <div class="absence-header" (click)="onToggleExpanded()">
+    <div class="header-content">
+      <div class="title-section">
+        <h3 class="dashboard-title">{{ title }}</h3>
+        <div class="absence-type">
+          <ion-icon [name]="getTypeIcon()" [color]="getTypeColor()"></ion-icon>
+          <span class="type-label">{{ absenceData.type | titlecase }}</span>
+        </div>
+      </div>
+      
+      <div class="header-stats">
+        <div class="stat-item">
+          <span class="stat-value">{{ absenceData.usedDays }}</span>
+          <span class="stat-label">Used</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ absenceData.remainingDays }}</span>
+          <span class="stat-label">Remaining</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Dropdown Arrow -->
+    <div class="dropdown-arrow" [class.expanded]="isExpanded">
+      <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+        <path d="M1 1L4 4L7 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Expandable Content -->
+  <div class="absence-content" [class.expanded]="isExpanded" *ngIf="isExpanded">
+    <!-- Progress Circle -->
+    <div class="progress-section">
+      <div class="progress-circle">
+        <div class="circle-container">
+          <div class="circle-progress" [style.transform]="'rotate(' + (getProgressPercentage() * 3.6) + 'deg)'">
+            <div class="circle-fill"></div>
+          </div>
+          <div class="circle-center">
+            <div class="center-content">
+              <span class="used-days">{{ absenceData.usedDays }}</span>
+              <span class="total-days">/ {{ absenceData.totalDays }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="progress-labels">
+        <div class="label-item">
+          <span class="label-text">Used</span>
+          <span class="label-value">{{ absenceData.usedDays }} days</span>
+        </div>
+        <div class="label-item">
+          <span class="label-text">Remaining</span>
+          <span class="label-value">{{ absenceData.remainingDays }} days</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Missing Text Section -->
+    <div class="text-section">
+      <h4 class="section-title">Leave Balance Overview</h4>
+      <p class="section-description">
+        Track your leave balance and manage your time off requests efficiently. 
+        Monitor your used and remaining days across different leave types.
+      </p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <ion-icon name="calendar" color="primary"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4 class="stat-value">{{ absenceData.totalDays }}</h4>
+          <p class="stat-label">Total Days</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4 class="stat-value">{{ absenceData.usedDays }}</h4>
+          <p class="stat-label">Used Days</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <ion-icon name="time" color="warning"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4 class="stat-value">{{ absenceData.remainingDays }}</h4>
+          <p class="stat-label">Remaining</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <ion-icon name="hourglass" color="medium"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4 class="stat-value">{{ absenceData.pendingRequests }}</h4>
+          <p class="stat-label">Pending</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-section">
+      <div class="progress-header">
+        <span class="progress-title">Usage Progress</span>
+        <span class="progress-percentage">{{ getProgressPercentage() | number:'1.0-0' }}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+        <div class="progress-remaining" [style.width.%]="getRemainingPercentage()"></div>
+      </div>
+      <div class="progress-legend">
+        <div class="legend-item">
+          <div class="legend-color used"></div>
+          <span>Used</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color remaining"></div>
+          <span>Remaining</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

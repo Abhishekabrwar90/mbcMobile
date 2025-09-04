@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Absence Management</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onCreateAbsence()">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Absence Management</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <!-- Absence Request Button Section -->
+    <div class="absence-request-section">
+      <h2 class="section-title">Absence Request</h2>
+      <div class="button-container">
+        <app-mbc-button
+          text="Make Absence Request"
+          variant="primary"
+          size="lg"
+          icon="add-circle"
+          iconPosition="start"
+          [fullWidth]="true"
+          shape="rounded"
+          (clicked)="onCreateAbsence()">
+        </app-mbc-button>
+      </div>
+    </div>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>My Absences</ion-card-title>
+        <ion-card-subtitle>Manage your absence requests</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-list>
+      <ion-item *ngFor="let absence of absences" (click)="onViewAbsence(absence)">
+        <ion-label>
+          <h2>{{ absence.type }}</h2>
+          <p>{{ absence.date | date:'mediumDate' }}</p>
+          <p>{{ absence.reason }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="absence.status === 'Approved' ? 'success' : 'warning'">
+          {{ absence.status }}
+        </ion-badge>
+      </ion-item>
+    </ion-list>
+
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="onCreateAbsence()">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </div>
+</ion-content>

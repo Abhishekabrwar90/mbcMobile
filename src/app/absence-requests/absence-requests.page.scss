@@ -1,0 +1,154 @@
+// Force scrolling to work - aggressive approach
+* {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html, body {
+  overflow-y: auto !important;
+  height: 100% !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+ion-app {
+  overflow-y: auto !important;
+  height: 100% !important;
+}
+
+ion-content {
+  --padding-bottom: 200px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-behavior: smooth !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+
+// Ensure proper scrolling
+.scrollable-content {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  height: 100% !important;
+  padding-bottom: 200px !important;
+}
+
+.container {
+  padding: 20px;
+  background-color: #F8F9FA;
+  min-height: 100vh;
+  padding-bottom: 200px;
+  overflow-y: auto !important;
+}
+
+.absence-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 200px;
+  overflow-y: auto !important;
+}
+
+h2 {
+  color: #00263A;
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+p {
+  color: #335161;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.absence-list {
+  margin-top: 24px;
+}
+
+ion-card {
+  --background: #FFFFFF;
+  --border-radius: 12px;
+  --box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+ion-card-header {
+  padding: 20px 20px 16px;
+}
+
+ion-card-title {
+  color: #00263A;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+ion-card-content {
+  padding: 0 20px 20px;
+}
+
+ion-card-content p {
+  color: #335161;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
+}
+
+// Status colors
+.status-approved { color: #28A745; }
+.status-pending { color: #FFC107; }
+.status-denied { color: #DC3545; }
+.status-cancelled { color: #6C757D; }
+.status-available { color: #007BFF; }
+
+// Additional content to test scrolling
+.test-content {
+  height: 2000px;
+  background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+  padding: 20px;
+  margin-top: 20px;
+  overflow-y: auto !important;
+}
+
+.test-content h3 {
+  color: #00263A;
+  margin-bottom: 16px;
+}
+
+.test-content p {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+// Force all ion-content to be scrollable
+ion-content {
+  &::part(scroll) {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
+
+// Additional scrolling fixes for mobile
+@media (max-width: 768px) {
+  ion-content {
+    --padding-bottom: 180px !important;
+  }
+  
+  .container {
+    padding-bottom: 180px;
+  }
+  
+  .absence-content {
+    padding-bottom: 180px;
+  }
+}
+

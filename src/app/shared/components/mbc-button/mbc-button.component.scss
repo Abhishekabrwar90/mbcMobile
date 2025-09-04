@@ -1,0 +1,140 @@
+.mbc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: var(--ion-font-family);
+  font-weight: var(--ion-font-weight-medium);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.full-width {
+    width: 100%;
+  }
+
+  // Size variants
+  &.size-sm {
+    padding: var(--ion-padding-xs) var(--ion-padding-sm);
+    font-size: var(--ion-font-size-sm);
+    min-height: 32px;
+
+    .button-icon {
+      font-size: 16px;
+    }
+  }
+
+  &.size-md {
+    padding: var(--ion-padding-sm) var(--ion-padding-md);
+    font-size: var(--ion-font-size-md);
+    min-height: 40px;
+
+    .button-icon {
+      font-size: 18px;
+    }
+  }
+
+  &.size-lg {
+    padding: var(--ion-padding-md) var(--ion-padding-lg);
+    font-size: var(--ion-font-size-lg);
+    min-height: 48px;
+
+    .button-icon {
+      font-size: 20px;
+    }
+  }
+
+  // Shape variants
+  &.shape-rounded {
+    border-radius: var(--ion-border-radius-md);
+  }
+
+  &.shape-pill {
+    border-radius: 50px;
+  }
+
+  // Color variants
+  &.variant-primary {
+    background-color: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+
+    &:hover:not(:disabled) {
+      background-color: var(--ion-color-primary-shade);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ion-color-primary-tint);
+    }
+  }
+
+  &.variant-secondary {
+    background-color: var(--ion-color-secondary);
+    color: var(--ion-color-secondary-contrast);
+
+    &:hover:not(:disabled) {
+      background-color: var(--ion-color-secondary-shade);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ion-color-secondary-tint);
+    }
+  }
+
+  &.variant-outline {
+    background-color: transparent;
+    color: var(--ion-color-primary);
+    border: 2px solid var(--ion-color-primary);
+
+    &:hover:not(:disabled) {
+      background-color: var(--ion-color-primary);
+      color: var(--ion-color-primary-contrast);
+    }
+  }
+
+  &.variant-ghost {
+    background-color: transparent;
+    color: var(--ion-color-primary);
+
+    &:hover:not(:disabled) {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+  }
+
+  .button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ion-padding-xs);
+  }
+
+  .button-text {
+    white-space: nowrap;
+  }
+
+  .button-icon {
+    &.icon-start {
+      margin-right: var(--ion-margin-xs);
+    }
+
+    &.icon-end {
+      margin-left: var(--ion-margin-xs);
+    }
+  }
+
+  .loading-spinner {
+    width: 16px;
+    height: 16px;
+  }
+} 

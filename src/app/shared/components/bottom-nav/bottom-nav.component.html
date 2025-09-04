@@ -1,0 +1,12 @@
+<div class="bottom-nav">
+  <div 
+    class="nav-item" 
+    *ngFor="let item of items"
+    [class.active]="item.id === activeItem"
+    (click)="onItemClick(item)"
+  >
+    <span class="nav-icon">{{ item.icon }}</span>
+    <span class="nav-label">{{ item.label }}</span>
+  </div>
+</div>
+

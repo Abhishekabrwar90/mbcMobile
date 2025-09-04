@@ -1,0 +1,49 @@
+.mbc-header {
+  --ion-toolbar-background: transparent;
+  --ion-toolbar-border-color: transparent;
+  --ion-safe-area-top: env(safe-area-inset-top);
+  
+  ion-toolbar {
+    --padding-start: var(--ion-padding-md);
+    --padding-end: var(--ion-padding-md);
+    --min-height: 64px;
+    --padding-top: env(safe-area-inset-top);
+  }
+
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+  }
+
+  .header-title {
+    margin: 0;
+    font-size: var(--ion-font-size-xl);
+    font-weight: var(--ion-font-weight-semibold);
+    line-height: 1.2;
+    color: var(--ion-text-color);
+  }
+
+  .header-subtitle {
+    margin: var(--ion-margin-xs) 0 0 0;
+    font-size: var(--ion-font-size-sm);
+    font-weight: var(--ion-font-weight-normal);
+    line-height: 1.4;
+    color: var(--ion-text-color-secondary);
+  }
+
+  ion-buttons {
+    ion-button {
+      --padding-start: var(--ion-padding-sm);
+      --padding-end: var(--ion-padding-sm);
+      --border-radius: var(--ion-border-radius-md);
+      
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+  }
+} 

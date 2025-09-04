@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Access Denied</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="unauthorized-container">
+    <!-- Error Icon -->
+    <div class="error-icon-container">
+      <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <h1 class="error-title">Access Denied</h1>
+      <p class="error-description">
+        You don't have permission to access this page. Please contact your administrator if you believe this is an error.
+      </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <ion-button
+        expand="block"
+        (click)="onGoHome()"
+        class="home-button">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Go to Home
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="onBackToLogin()"
+        class="login-button">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Back to Login
+      </ion-button>
+    </div>
+
+    <!-- Help Section -->
+    <div class="help-section">
+      <ion-card>
+        <ion-card-content>
+          <div class="help-item">
+            <ion-icon name="information-circle-outline" class="help-icon"></ion-icon>
+            <div class="help-text">
+              <strong>Need Help?</strong>
+              <p>If you're experiencing issues, please contact your system administrator for assistance.</p>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content> 

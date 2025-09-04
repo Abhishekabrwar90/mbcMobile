@@ -1,0 +1,222 @@
+<!-- Navigation Header -->
+<ion-header>
+  <ion-toolbar class="navigation-header">
+    <div class="nav-content">
+      <!-- Left: Back Button and Logo -->
+      <div class="nav-left">
+        <ion-button fill="clear" class="back-button" (click)="onBack()">
+          <ion-icon name="chevron-back"></ion-icon>
+        </ion-button>
+        <div class="header-logo">
+          <img src="assets/mbc-logo.png" alt="my Benefits Channel" />
+        </div>
+      </div>
+      
+      <!-- Center: Page Title -->
+      <div class="nav-center">
+        <ion-title class="page-title">Create Absence</ion-title>
+      </div>
+      
+      <!-- Right: Profile and Menu -->
+      <div class="nav-right">
+        <div class="profile-avatar">
+          <img src="assets/images/profile-placeholder.svg" alt="Profile" />
+        </div>
+        <ion-button fill="clear" class="menu-button">
+          <ion-icon name="menu-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="absence-form-content">
+  <!-- School Information -->
+  <div class="school-info-header">
+    <div class="school-name">Masson Primary School</div>
+    <div class="school-details">Vancouver, WA - District: 125</div>
+  </div>
+
+    <!-- Form Container -->
+    <div class="form-container">
+      <!-- Form Fields -->
+      <div class="form-fields">
+        
+        <!-- Step 1: Date and Time Selection -->
+        <div *ngIf="currentStep === 1">
+          <!-- Time Off Type Field -->
+          <div class="form-field">
+            <label class="field-label">Time Off Type</label>
+            <div class="input-field">
+              <input
+                [(ngModel)]="formData.timeOffType"
+                readonly
+                class="field-input"
+                value="VACATION"
+              />
+            </div>
+          </div>
+
+          <!-- Date Range Fields -->
+          <div class="date-fields-row">
+            <div class="form-field half-width">
+              <label class="field-label">Start Date</label>
+              <div class="input-field with-icon">
+                <input
+                  [(ngModel)]="formData.startDate"
+                  readonly
+                  class="field-input"
+                  value="16/10/2024"
+                />
+                <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
+              </div>
+            </div>
+            
+            <div class="form-field half-width">
+              <label class="field-label">End Date</label>
+              <div class="input-field with-icon">
+                <input
+                  [(ngModel)]="formData.endDate"
+                  readonly
+                  class="field-input"
+                  value="31/10/2024"
+                />
+                <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time Fields -->
+          <div class="time-fields-row">
+            <div class="form-field half-width">
+              <label class="field-label">Start Time</label>
+              <div class="input-field">
+                <input
+                  [(ngModel)]="formData.startTime"
+                  readonly
+                  class="field-input"
+                  value="8:00 AM"
+                />
+              </div>
+            </div>
+            
+            <div class="form-field half-width">
+              <label class="field-label">End Time</label>
+              <div class="input-field">
+                <input
+                  [(ngModel)]="formData.endTime"
+                  readonly
+                  class="field-input"
+                  value="16:00 PM"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Additional Details -->
+        <div *ngIf="currentStep === 2">
+          <!-- Position Field -->
+          <div class="form-field">
+            <label class="field-label">Position</label>
+            <div class="input-field">
+              <input
+                [(ngModel)]="formData.position"
+                readonly
+                class="field-input"
+                [value]="formData.position"
+              />
+            </div>
+          </div>
+
+          <!-- Classification Field -->
+          <div class="form-field">
+            <label class="field-label">Classification</label>
+            <div class="input-field with-icon">
+              <input
+                [(ngModel)]="formData.classification"
+                readonly
+                class="field-input"
+                [value]="formData.classification"
+              />
+              <ion-icon name="chevron-down" class="field-icon"></ion-icon>
+            </div>
+          </div>
+
+          <!-- Substitute Preference Field -->
+          <div class="form-field">
+            <label class="field-label">Substitute Preference</label>
+            <div class="input-field with-icon">
+              <input
+                [(ngModel)]="formData.substitutePreference"
+                readonly
+                class="field-input"
+                [value]="formData.substitutePreference"
+              />
+              <ion-icon name="chevron-down" class="field-icon"></ion-icon>
+            </div>
+          </div>
+
+          <!-- Notes Field -->
+          <div class="form-field">
+            <label class="field-label">Notes</label>
+            <div class="textarea-field">
+              <textarea
+                [(ngModel)]="formData.notes"
+                rows="4"
+                class="field-textarea"
+                [value]="formData.notes">
+              </textarea>
+            </div>
+          </div>
+
+          <!-- Attached Documents -->
+          <div class="form-field">
+            <label class="field-label">Attached Documents</label>
+            <div class="file-attachments">
+              <div class="file-item" *ngFor="let file of attachedFiles">
+                <div class="file-content">
+                  <span class="file-name">{{ file.name }}</span>
+                  <span class="file-size">{{ file.size }}</span>
+                  <ion-icon name="download-outline" class="download-icon" (click)="onDownloadFile(file)"></ion-icon>
+                </div>
+              </div>
+              
+              <!-- Add Attachment Button -->
+              <div class="add-attachment" (click)="onAddAttachment()">
+                <ion-icon name="add-outline"></ion-icon>
+                <span>Add Attachment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+</ion-content>
+
+<!-- Fixed Footer with Action Buttons -->
+<ion-footer class="custom-footer">
+  <div class="footer-content">
+    <!-- Action Buttons -->
+    <div class="action-buttons-footer">
+      <button 
+        class="btn-cancel-footer"
+        (click)="onBack()">
+        {{ currentStep === 1 ? 'Cancel' : 'Back' }}
+      </button>
+      <button 
+        class="btn-next-footer"
+        (click)="onNext()">
+        {{ currentStep === totalSteps ? 'Submit' : 'Next' }}
+      </button>
+    </div>
+    
+    <!-- Progress Indicators -->
+    <div class="footer-progress-indicators">
+      <div class="progress-dot" [class.completed]="currentStep > 1" [class.active]="currentStep === 1"></div>
+      <div class="progress-dot" [class.completed]="currentStep > 2" [class.active]="currentStep === 2"></div>
+    </div>
+  </div>
+</ion-footer>

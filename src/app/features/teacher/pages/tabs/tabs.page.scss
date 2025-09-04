@@ -1,0 +1,144 @@
+.custom-tab-bar {
+  --background: #FFFFFF;
+  --border: none;
+  --color: #9CA3AF;
+  --color-selected: #0067AE;
+  box-shadow: 0px -4px 20px 0px rgba(0, 0, 0, 0.08);
+  border-top: 1px solid #F3F4F6;
+  padding: 8px 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 1000;
+  
+  ion-tab-button {
+    --color: #9CA3AF;
+    --color-selected: #0067AE;
+    --padding-top: 8px;
+    --padding-bottom: 4px;
+    --ripple-color: transparent;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    min-height: 60px;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0067AE, #0088E1);
+      border-radius: 0 0 2px 2px;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    &.tab-selected::before {
+      width: 40px;
+    }
+    
+    ion-icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 6px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      stroke-width: 2px;
+      color: #9CA3AF !important;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    
+    ion-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      line-height: 1.2em;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 2px;
+    }
+    
+    ion-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      width: 16px;
+      height: 16px;
+      font-size: 9px;
+      font-weight: 700;
+      border: 2px solid #FFFFFF;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0px 2px 6px 0px rgba(239, 68, 68, 0.4);
+      z-index: 10;
+    }
+    
+    &.tab-selected {
+      ion-icon {
+        transform: scale(1.1);
+        stroke-width: 2.5px;
+        color: #0067AE !important;
+      }
+      
+      ion-label {
+        font-weight: 600;
+        transform: scale(1.02);
+        letter-spacing: 0.4px;
+        color: #0067AE;
+      }
+    }
+    
+    &:hover {
+      ion-icon {
+        transform: scale(1.05);
+      }
+      
+      ion-label {
+        transform: scale(1.02);
+      }
+    }
+  }
+}
+
+// Home indicator for iOS
+.custom-tab-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  background: #35444F;
+  border-radius: 5px;
+}
+
+// Safe area support for iOS
+.custom-tab-bar {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+// Ensure tab icons are always visible
+ion-tabs {
+  ion-tab-bar {
+    ion-tab-button {
+      ion-icon {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        color: var(--color) !important;
+      }
+      
+      &.tab-selected ion-icon {
+        color: var(--color-selected) !important;
+      }
+    }
+  }
+}

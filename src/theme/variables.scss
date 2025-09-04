@@ -1,0 +1,141 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+
+// MBC Mobile App - AMS Theme Variables
+
+// Primary Colors
+:root {
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1e4bb8;
+  --ion-color-primary-tint: #3b73ed;
+
+  // Secondary Colors
+  --ion-color-secondary: #64748b;
+  --ion-color-secondary-rgb: 100, 116, 139;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #58667a;
+  --ion-color-secondary-tint: #748297;
+
+  // Success Colors
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ea372;
+  --ion-color-success-tint: #28c28e;
+
+  // Warning Colors
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #d88b09;
+  --ion-color-warning-tint: #f6a824;
+
+  // Danger Colors
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  // Neutral Colors
+  --ion-color-medium: #94a3b8;
+  --ion-color-medium-rgb: 148, 163, 184;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #828fa2;
+  --ion-color-medium-tint: #9fadc2;
+
+  --ion-color-light: #f8fafc;
+  --ion-color-light-rgb: 248, 250, 252;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #dadcdd;
+  --ion-color-light-tint: #f9fbfc;
+
+  // Background Colors
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-background-color-secondary: #f1f5f9;
+  --ion-background-color-secondary-rgb: 241, 245, 249;
+
+  // Text Colors
+  --ion-text-color: #1e293b;
+  --ion-text-color-rgb: 30, 41, 59;
+  --ion-text-color-secondary: #64748b;
+  --ion-text-color-secondary-rgb: 100, 116, 139;
+  --ion-text-color-muted: #94a3b8;
+  --ion-text-color-muted-rgb: 148, 163, 184;
+
+  // Border Colors
+  --ion-border-color: #e2e8f0;
+  --ion-border-color-rgb: 226, 232, 240;
+
+  // Spacing
+  --ion-padding-xs: 4px;
+  --ion-padding-sm: 8px;
+  --ion-padding-md: 16px;
+  --ion-padding-lg: 24px;
+  --ion-padding-xl: 32px;
+
+  --ion-margin-xs: 4px;
+  --ion-margin-sm: 8px;
+  --ion-margin-md: 16px;
+  --ion-margin-lg: 24px;
+  --ion-margin-xl: 32px;
+
+  // Border Radius
+  --ion-border-radius-sm: 4px;
+  --ion-border-radius-md: 8px;
+  --ion-border-radius-lg: 12px;
+  --ion-border-radius-xl: 16px;
+
+  // Typography
+  --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --ion-font-size-xs: 12px;
+  --ion-font-size-sm: 14px;
+  --ion-font-size-md: 16px;
+  --ion-font-size-lg: 18px;
+  --ion-font-size-xl: 20px;
+  --ion-font-size-2xl: 24px;
+  --ion-font-size-3xl: 30px;
+
+  // Font Weights
+  --ion-font-weight-light: 300;
+  --ion-font-weight-normal: 400;
+  --ion-font-weight-medium: 500;
+  --ion-font-weight-semibold: 600;
+  --ion-font-weight-bold: 700;
+
+  // Shadows
+  --ion-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ion-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --ion-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --ion-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+// Dark theme support
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #0f172a;
+    --ion-background-color-rgb: 15, 23, 42;
+    --ion-background-color-secondary: #1e293b;
+    --ion-background-color-secondary-rgb: 30, 41, 59;
+
+    --ion-text-color: #f8fafc;
+    --ion-text-color-rgb: 248, 250, 252;
+    --ion-text-color-secondary: #cbd5e1;
+    --ion-text-color-secondary-rgb: 203, 213, 225;
+    --ion-text-color-muted: #94a3b8;
+    --ion-text-color-muted-rgb: 148, 163, 184;
+
+    --ion-border-color: #334155;
+    --ion-border-color-rgb: 51, 65, 85;
+  }
+}

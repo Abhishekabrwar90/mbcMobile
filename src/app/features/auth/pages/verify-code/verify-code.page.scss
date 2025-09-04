@@ -1,0 +1,616 @@
+// Verify Code Page Styles - Exact Figma Design Implementation
+.verify-code-page {
+  --background: #F3F5F7;
+  --color: #151515;
+  
+  // Remove default padding
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.background-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+.background-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 105, 179, 0.06);
+  }
+}
+
+.status-bar-spacer {
+  height: 40px;
+  width: 100%;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 40px);
+  padding: 24px;
+  gap: 46px;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 46px;
+  flex: 1;
+  justify-content: center;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mbc-logo {
+  width: 151px;
+  height: 58px;
+  object-fit: contain;
+  object-position: center;
+}
+
+// Native input styles for better iOS placeholder visibility
+.code-input-native {
+  background: transparent !important;
+  color: #151515 !important;
+  border: none !important;
+  outline: none !important;
+  padding: 12px 8px 8px 8px !important;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  width: 100%;
+  min-height: 48px;
+  text-align: center;
+  border-bottom: 1px solid #E0E4E7 !important;
+  
+  &::placeholder {
+    color: #6b7280 !important;
+    opacity: 1 !important;
+  }
+  
+  &:focus {
+    outline: none !important;
+    border-bottom: 2px solid #0069B3 !important;
+  }
+  
+  &.has-value {
+    border-bottom: 2px solid #0069B3 !important;
+    color: #0069B3 !important;
+  }
+}
+
+.form-container {
+  width: 100%;
+  max-width: 334px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 56px 24px;
+  box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.form-title {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #151515;
+  margin: 0 0 16px 0;
+}
+
+.form-subtitle {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #627180;
+  margin: 0;
+}
+
+.verify-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.code-inputs {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+}
+
+.otp-input-container {
+  position: relative;
+  width: 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  
+  // iOS specific container styling
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+}
+
+.otp-input {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border: 2px solid #E0E4E7;
+  border-radius: 8px;
+  color: #151515;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  text-align: center;
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  
+  // iOS specific fixes
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  
+  // Force border visibility on iOS
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-color: #E0E4E7 !important;
+  
+  &::placeholder {
+    color: #9CA3AF;
+    font-weight: 400;
+    font-size: 16px;
+  }
+  
+  &:focus {
+    border-color: #0069B3 !important;
+    border-width: 2px !important;
+    box-shadow: 0 0 0 3px rgba(0, 105, 179, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  &.has-value {
+    border-color: #0069B3 !important;
+    border-width: 2px !important;
+    background: #F8FAFC;
+    color: #0069B3;
+  }
+  
+  &.focused {
+    border-color: #0069B3 !important;
+    border-width: 2px !important;
+    box-shadow: 0 0 0 3px rgba(0, 105, 179, 0.1);
+  }
+  
+  &.error {
+    border-color: #EF4444 !important;
+    border-width: 2px !important;
+    background: #FEF2F2;
+    color: #EF4444;
+  }
+}
+
+// iOS specific overrides
+.ios {
+  .otp-input {
+    border: 2px solid #E0E4E7 !important;
+    -webkit-appearance: none !important;
+    -webkit-border-radius: 8px !important;
+    -webkit-box-sizing: border-box !important;
+    
+    &:focus {
+      border: 2px solid #0069B3 !important;
+      outline: none !important;
+    }
+    
+    &.has-value {
+      border: 2px solid #0069B3 !important;
+    }
+    
+    &.focused {
+      border: 2px solid #0069B3 !important;
+    }
+    
+    &.error {
+      border: 2px solid #EF4444 !important;
+    }
+  }
+}
+
+// Legacy code-input styles (no longer used - kept for reference)
+
+.verify-button {
+  width: 100%;
+  background: #0069B3;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  height: 48px;
+  margin: 8px 0 0 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  
+  &:hover {
+    background: #005a9a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 105, 179, 0.3);
+  }
+  
+  &:active {
+    background: #005a9a;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 105, 179, 0.3);
+  }
+  
+  &:focus {
+    outline: none;
+    background: #005a9a;
+    box-shadow: 0 0 0 3px rgba(0, 105, 179, 0.3);
+  }
+  
+  &:disabled {
+    background: #B3BBC1;
+    color: #FFFFFF;
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.test-button {
+  width: 100%;
+  background: transparent;
+  color: #0069B3;
+  border: 1px solid #0069B3;
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  height: 48px;
+  margin: 8px 0 0 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  
+  &:hover {
+    background: rgba(0, 105, 179, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  &:active {
+    background: rgba(0, 105, 179, 0.2);
+    transform: translateY(0);
+  }
+}
+
+.resend-section {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.resend-text {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #627180;
+  margin: 0;
+}
+
+.resend-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0069B3;
+  cursor: pointer;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  margin-top: 16px;
+  position: fixed;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.footer-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #151515;
+  text-align: center;
+  cursor: pointer;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.footer-separator {
+  color: #151515;
+  font-size: 14px;
+  margin: 0 8px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+// iOS specific fixes
+.ios {
+  .code-input {
+    &::part(native) {
+      -webkit-appearance: none !important;
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
+      border: 1px solid #E0E4E7 !important;
+      outline: none !important;
+    }
+  }
+}
+
+// Loading spinner
+ion-spinner {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+
+// Custom notification banner styles
+.notification-banner {
+  position: fixed;
+  top: 44px; // Below status bar
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding: 16px 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.3s ease-out;
+  border-radius: 0 0 12px 12px;
+  margin: 0 12px;
+  max-width: calc(100% - 24px);
+  
+  &.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: 2px solid #059669;
+  }
+  
+  &.error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border: 2px solid #dc2626;
+  }
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.notification-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: currentColor;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.notification-text {
+  flex: 1;
+  word-wrap: break-word;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.notification-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: currentColor;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  ion-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Adjust main content to account for notification banner
+.main-content {
+  padding-top: 0;
+  
+  .notification-banner + & {
+    padding-top: 80px;
+  }
+}
+
+// Custom toast styling for better iOS visibility
+::ng-deep .custom-toast {
+  --background: #4CAF50;
+  --color: #FFFFFF;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --min-height: 60px;
+  --min-width: 300px;
+  --max-width: 90%;
+  --font-size: 16px;
+  --font-weight: 500;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  margin-top: 60px;
+  z-index: 9999;
+}
+
+// Custom alert styling for better iOS visibility
+::ng-deep .custom-alert {
+  --background: #FFFFFF;
+  --color: #151515;
+  --border-radius: 12px;
+  --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --min-width: 320px;
+  --max-width: 90%;
+  --font-size: 16px;
+  --font-weight: 400;
+  --padding-top: 24px;
+  --padding-bottom: 24px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  z-index: 9999;
+  
+  .alert-wrapper {
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  
+  .alert-head {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: #151515;
+    margin-bottom: 8px;
+  }
+  
+  .alert-message {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #627180;
+    line-height: 1.5;
+  }
+  
+  .alert-button {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #0069B3;
+    background: transparent;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    margin: 8px;
+    
+    &:hover {
+      background: rgba(0, 105, 179, 0.1);
+    }
+  }
+}
+
+
+
+

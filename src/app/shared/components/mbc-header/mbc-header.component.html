@@ -1,0 +1,29 @@
+<ion-header [style.background-color]="backgroundColor" class="mbc-header">
+  <ion-toolbar [style.background-color]="backgroundColor">
+    <ion-buttons slot="start">
+      <ion-button *ngIf="showBackButton" fill="clear" [style.color]="textColor">
+        <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button *ngIf="showMenuButton" fill="clear" [style.color]="textColor">
+        <ion-icon name="menu" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <div class="header-content">
+      <h1 class="header-title" [style.color]="textColor">{{ title }}</h1>
+      <p *ngIf="subtitle" class="header-subtitle" [style.color]="textColor">{{ subtitle }}</p>
+    </div>
+
+    <ion-buttons slot="end">
+      <ion-button *ngIf="showSearchButton" fill="clear" [style.color]="textColor">
+        <ion-icon name="search" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button *ngIf="showNotificationButton" fill="clear" [style.color]="textColor">
+        <ion-icon name="notifications" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button *ngIf="showLogoutButton" fill="clear" [style.color]="textColor" (click)="onLogout()">
+        <ion-icon name="log-out" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> 

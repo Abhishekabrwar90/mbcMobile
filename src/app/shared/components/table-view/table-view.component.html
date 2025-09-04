@@ -1,0 +1,128 @@
+<div class="table-container">
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading data...</p>
+  </div>
+
+  <!-- Table Header -->
+  <div class="table-header" *ngIf="!loading && data.length > 0">
+    <div 
+      *ngFor="let column of columns" 
+      class="header-cell"
+      [class.sortable]="column.sortable"
+      [style.width]="column.width"
+      (click)="onSort(column)">
+      
+      <div class="header-content">
+        <!-- Icon from Figma design -->
+        <ion-icon 
+          *ngIf="column.icon" 
+          [name]="column.icon" 
+          class="header-icon">
+        </ion-icon>
+        
+        <span class="header-label">{{ column.label }}</span>
+        
+        <!-- Sort indicators -->
+        <div class="sort-indicators" *ngIf="column.sortable">
+          <ion-icon 
+            name="chevron-up" 
+            class="sort-icon"
+            [class.active]="sortColumn === column.key && sortDirection === 'asc'">
+          </ion-icon>
+          <ion-icon 
+            name="chevron-down" 
+            class="sort-icon"
+            [class.active]="sortColumn === column.key && sortDirection === 'desc'">
+          </ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Body -->
+  <div class="table-body" *ngIf="!loading && data.length > 0">
+    <div 
+      *ngFor="let row of data; trackBy: trackByRowId" 
+      class="table-row"
+      (click)="onRowClick(row)">
+      
+      <!-- Name Column -->
+      <div class="table-cell name-cell" *ngIf="getColumnByKey('name')">
+        <div class="cell-content">
+          <ion-icon name="person" class="cell-icon"></ion-icon>
+          <span class="cell-text">{{ row.name }}</span>
+        </div>
+      </div>
+
+      <!-- Date Column -->
+      <div class="table-cell date-cell" *ngIf="getColumnByKey('date')">
+        <div class="cell-content">
+          <ion-icon name="calendar" class="cell-icon"></ion-icon>
+          <span class="cell-text">{{ row.date }}</span>
+        </div>
+      </div>
+
+      <!-- Days Column -->
+      <div class="table-cell days-cell" *ngIf="getColumnByKey('days')">
+        <div class="cell-content">
+          <ion-icon name="time" class="cell-icon"></ion-icon>
+          <span class="cell-text">{{ row.days }} {{ row.days === 1 ? 'Day' : 'Days' }}</span>
+        </div>
+      </div>
+
+      <!-- Status Column -->
+      <div class="table-cell status-cell" *ngIf="getColumnByKey('status')">
+        <div class="cell-content">
+          <ion-badge 
+            [color]="getStatusColor(row.status)"
+            class="status-badge">
+            <ion-icon 
+              [name]="getStatusIcon(row.status)" 
+              class="status-icon">
+            </ion-icon>
+            {{ row.status | titlecase }}
+          </ion-badge>
+        </div>
+      </div>
+
+      <!-- Substitute Column -->
+      <div class="table-cell substitute-cell" *ngIf="getColumnByKey('substitute')">
+        <div class="cell-content">
+          <ion-icon name="people" class="cell-icon"></ion-icon>
+          <span class="cell-text">{{ row.substitute }}</span>
+        </div>
+      </div>
+
+      <!-- Actions Column -->
+      <div class="table-cell actions-cell" *ngIf="getColumnByKey('actions')">
+        <div class="cell-content">
+          <ion-button 
+            *ngFor="let action of row.actions"
+            fill="clear" 
+            size="small"
+            (click)="onActionClick(action, row); $event.stopPropagation()"
+            class="action-button">
+            <ion-icon 
+              [name]="getActionIcon(action)" 
+              class="action-icon">
+            </ion-icon>
+          </ion-button>
+          
+          <!-- Chevron for row expansion -->
+          <ion-icon 
+            name="chevron-forward" 
+            class="expand-icon">
+          </ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && data.length === 0">
+    <ion-icon name="document" class="empty-icon"></ion-icon>
+    <p>{{ emptyMessage }}</p>
+  </div>
+</div>

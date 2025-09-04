@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Absence Request Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onClose()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content">
+  <div class="request-details" *ngIf="request">
+    <!-- Employee Info -->
+    <div class="detail-section">
+      <h2 class="section-title">Employee Information</h2>
+      <div class="detail-row">
+        <div class="detail-label">Employee Name:</div>
+        <div class="detail-value">{{ request.employeeName }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Created By:</div>
+        <div class="detail-value">{{ request.createdBy }}</div>
+      </div>
+    </div>
+
+    <!-- Request Details -->
+    <div class="detail-section">
+      <h2 class="section-title">Request Details</h2>
+      <div class="detail-row">
+        <div class="detail-label">Status:</div>
+        <div class="detail-value">
+          <ion-badge [color]="getStatusColor(request.status)">
+            {{ request.status | titlecase }}
+          </ion-badge>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Number of Days:</div>
+        <div class="detail-value">{{ request.numberOfDays }} days</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Substitute Count:</div>
+        <div class="detail-value">{{ request.substituteCount }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Created Date:</div>
+        <div class="detail-value">{{ formatDate(request.createdDate) }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Leave Date:</div>
+        <div class="detail-value">{{ formatDate(request.leaveDate) }}</div>
+      </div>
+      <div class="detail-row" *ngIf="request.reason">
+        <div class="detail-label">Reason:</div>
+        <div class="detail-value">{{ request.reason }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="!request">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading request details...</p>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="action-buttons">
+      <ion-button 
+        fill="outline" 
+        (click)="onClose()"
+        class="cancel-button">
+        Close
+      </ion-button>
+      
+      <ion-button 
+        *ngIf="canEdit()"
+        fill="outline" 
+        (click)="onEdit()"
+        class="edit-button">
+        Edit
+      </ion-button>
+      
+      <ion-button 
+        *ngIf="canApprove()"
+        fill="solid" 
+        color="success"
+        (click)="onApprove()"
+        class="approve-button">
+        Approve
+      </ion-button>
+      
+      <ion-button 
+        *ngIf="canReject()"
+        fill="solid" 
+        color="danger"
+        (click)="onReject()"
+        class="reject-button">
+        Reject
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

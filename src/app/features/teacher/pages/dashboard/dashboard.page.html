@@ -1,0 +1,238 @@
+<ion-content class="absence-dashboard" [scrollEvents]="true">
+
+  <!-- Common Header -->
+  <app-header 
+    (menuClick)="onMenuClick()"
+    (accountSettingsClick)="onAccountSettingsClick()"
+    (appearanceClick)="onAppearanceClick()"
+    (privacySafetyClick)="onPrivacySafetyClick()"
+    (notificationsClick)="onNotificationsClick()">
+  </app-header>
+
+  <!-- Absence Dashboard Section -->
+  <div class="absence-dashboard-section">
+    <div class="section-header">
+      <div class="header-left" (click)="toggleAbsenceDashboard()">
+        <h2 class="section-title">Absence Dashboard</h2>
+        <div class="section-chevron" [class.expanded]="isAbsenceDashboardExpanded">
+          <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+            <path d="M1 1L4 4L7 1" stroke="#0069B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Days Categories (Horizontal Pills) -->
+  <div class="days-categories" *ngIf="isAbsenceDashboardExpanded">
+    <div class="category-pill available">
+      <span class="category-number">17 Days</span>
+      <span class="category-label">Available</span>
+    </div>
+    <div class="category-pill approved">
+      <span class="category-number">3 Days</span>
+      <span class="category-label">Approved</span>
+    </div>
+    <div class="category-pill pending">
+      <span class="category-number">2 Days</span>
+      <span class="category-label">Pending</span>
+    </div>
+    <div class="category-pill denied">
+      <span class="category-number">1 Day</span>
+      <span class="category-label">Denied</span>
+    </div>
+  </div>
+
+  <!-- Absence Requests Section -->
+  <div class="requests-section">
+    <div class="section-header">
+      <div class="header-left" (click)="toggleRequestsExpansion()">
+        <h2 class="section-title">Absence Requests</h2>
+        <div class="section-chevron" [class.expanded]="isRequestsExpanded">
+          <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+            <path d="M1 1L4 4L7 1" stroke="#0069B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="header-right">
+                    <ion-button fill="clear" class="filter-button" (click)="onFilterClick()">
+              <span>Filter</span>
+              <ion-icon name="filter" slot="end" class="filter-icon"></ion-icon>
+            </ion-button>
+      </div>
+    </div>
+
+    <!-- Filter Indicator -->
+    <div class="filter-indicator">
+      <div class="filter-content">
+        <ion-icon name="filter" class="filter-indicator-icon"></ion-icon>
+        <span class="filter-text">Date Created: Newest First</span>
+      </div>
+      <div class="close-icon" (click)="onRemoveFilter()">
+        <ion-icon name="close" class="close-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Absence Request Cards -->
+    <div class="request-cards" *ngIf="isRequestsExpanded">
+      <div 
+        *ngFor="let request of absenceRequests; trackBy: trackByRequestId" 
+        class="request-card">
+        
+        <!-- Main Card Content -->
+        <div class="card-content">
+          <div class="leave-type-section">
+            <div class="leave-type">{{ request.type }}</div>
+            <div class="status-badge" [ngClass]="getStatusClass(request.status)">
+              {{ getStatusText(request.status) }}
+            </div>
+          </div>
+          
+          <div class="leave-details">
+            <div class="date-info">
+              <ion-icon name="calendar-outline" class="calendar-icon"></ion-icon>
+              <span class="date-text">Created: {{ request.leaveDate }}</span>
+            </div>
+            <div class="days-info">
+              <ion-icon name="hourglass" class="user-icon"></ion-icon>
+              <span class="days-text">Number Of Leave Days: {{ request.leaveDays }}</span>
+            </div>
+            <div class="substitute-info">
+              <ion-icon name="person-outline" class="substitute-icon"></ion-icon>
+              <span class="substitute-text">Substitute: {{ request.substitute }}</span>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- Card Arrow Button (for non-substitute users) -->
+        <button class="card-arrow-btn" *ngIf="!isSubstituteUser" (click)="onCardArrowClick(request.id)">
+          <ion-icon name="chevron-right" class="arrow-icon"></ion-icon>
+        </button>
+
+        <!-- Action Buttons for Substitute Users (Appear on Swipe) -->
+        <div class="action-buttons" *ngIf="isSubstituteUser">
+          <button 
+            class="action-btn accept-btn"
+            (click)="acceptAbsenceRequest(request.id)">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#1FBB82"/>
+              </svg>
+            </div>
+          </button>
+          <button 
+            class="action-btn reject-btn"
+            (click)="rejectAbsenceRequest(request.id)">
+            <div class="icon-circle">
+              <ion-icon name="close" style="font-size: 20px; color: #E93F3F;"></ion-icon>
+            </div>
+          </button>
+        </div>
+
+        <!-- Delete Button (for non-substitute users) -->
+        <div class="delete-button" *ngIf="!isSubstituteUser" (click)="deleteAbsenceRequest(request.id)">
+          <div class="icon-circle">
+            <ion-icon name="close" style="font-size: 20px; color: #E93F3F;"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Bottom Action Button (Full Width) -->
+  <div class="bottom-action-button" *ngIf="!isFilterModalOpen && !isManagerUser">
+    <ion-button 
+      expand="block"
+      class="absence-request-btn"
+      (click)="onAbsenceRequest()"
+      fill="solid"
+      color="primary">
+      Absence Request
+    </ion-button>
+  </div>
+
+  <!-- Filter Popup -->
+  <div class="filter-popup-overlay" *ngIf="isFilterModalOpen" (click)="closeFilterModal()"></div>
+  <div class="filter-popup" *ngIf="isFilterModalOpen">
+    <!-- Home Indicator -->
+    <div class="home-indicator">
+      <div class="indicator-bar"></div>
+    </div>
+    
+    <!-- Filter Content -->
+    <div class="filter-popup-body">
+      <!-- Header -->
+      <div class="filter-popup-header">
+        <h3 class="filter-popup-title">Sort By</h3>
+        <button class="cancel-button" (click)="closeFilterModal()">Cancel</button>
+      </div>
+
+      <!-- Status Section -->
+      <div class="filter-section">
+        <div class="filter-option" [class.selected]="selectedFilter === 'status'" (click)="onSelectFilter('status')">
+          <div class="radio-button">
+            <div class="radio-circle" [class.selected]="selectedFilter === 'status'"></div>
+          </div>
+          <span class="filter-option-text">Status</span>
+        </div>
+        
+        <!-- Status Dropdown -->
+        <div class="status-dropdown" *ngIf="selectedFilter === 'status'">
+          <div class="dropdown-select">
+            <span class="dropdown-placeholder">Choose Option</span>
+            <ion-icon name="chevron-down"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sort Options -->
+      <div class="sort-options">
+        <div class="filter-option" [class.selected]="selectedFilter === 'datePostedNewest'" (click)="onSelectFilter('datePostedNewest')">
+          <div class="radio-button">
+            <div class="radio-circle" [class.selected]="selectedFilter === 'datePostedNewest'"></div>
+          </div>
+          <span class="filter-option-text">Date Posted: Newest First</span>
+        </div>
+
+        <div class="filter-option" [class.selected]="selectedFilter === 'datePostedOldest'" (click)="onSelectFilter('datePostedOldest')">
+          <div class="radio-button">
+            <div class="radio-circle" [class.selected]="selectedFilter === 'datePostedOldest'"></div>
+          </div>
+          <span class="filter-option-text">Date Posted: Oldest First</span>
+        </div>
+
+        <div class="filter-option" [class.selected]="selectedFilter === 'leaveDateNewest'" (click)="onSelectFilter('leaveDateNewest')">
+          <div class="radio-button">
+            <div class="radio-circle" [class.selected]="selectedFilter === 'leaveDateNewest'"></div>
+          </div>
+          <span class="filter-option-text">Leave Date: Newest First</span>
+        </div>
+
+        <div class="filter-option" [class.selected]="selectedFilter === 'leaveDateOldest'" (click)="onSelectFilter('leaveDateOldest')">
+          <div class="radio-button">
+            <div class="radio-circle" [class.selected]="selectedFilter === 'leaveDateOldest'"></div>
+          </div>
+          <span class="filter-option-text">Leave Date: Oldest First</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="filter-popup-footer">
+      <button 
+        class="save-filters-btn"
+        (click)="applyFilter()">
+        Save Filters
+      </button>
+    </div>
+  </div>
+
+
+
+</ion-content>
+
+
+

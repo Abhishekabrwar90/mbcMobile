@@ -1,0 +1,537 @@
+// Navigation header styling
+.navigation-header {
+  --background: #FFFFFF;
+  --border-width: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  height: 56px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  
+  .back-button {
+    --color: #333333;
+    --padding-start: 4px;
+    --padding-end: 4px;
+    margin: 0;
+    min-width: 40px;
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+  
+  .header-logo {
+    img {
+      height: 32px;
+      width: auto;
+    }
+  }
+}
+
+.nav-center {
+  flex: 2;
+  text-align: center;
+  
+  .page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: #1A2228;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: flex-end;
+  
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .menu-button {
+    --color: #333333;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+// Full screen content styling
+.full-screen-content {
+  --background: #F8F9FA;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  height: 100vh !important;
+  width: 100vw !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+// Status bar overlay for full screen
+.status-bar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: transparent;
+  z-index: 9999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  pointer-events: none;
+  
+  .time {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #000000;
+  }
+  
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    
+    .signal, .wifi, .battery {
+      width: 20px;
+      height: 14px;
+      background: #000000;
+      border-radius: 2px;
+    }
+    
+    .wifi {
+      width: 16px;
+    }
+    
+    .battery {
+      width: 25px;
+      border: 1px solid rgba(60, 60, 67, 0.6);
+      background: #000000;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        right: -2px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 4px;
+        background: rgba(60, 60, 67, 0.6);
+        border-radius: 0 1px 1px 0;
+      }
+    }
+  }
+}
+
+// Background content
+.background-content {
+  min-height: 100vh;
+  height: 100vh;
+  background: #FFFFFF;
+  padding-top: 55px; // Account for status bar
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+// Top header with logo and profile
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  box-shadow: 0px 10px 20px 0px rgba(18, 38, 63, 0.03);
+  
+  .header-logo {
+    img {
+      height: 46px;
+      width: 119px;
+      object-fit: contain;
+    }
+  }
+  
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    
+    .profile-avatar {
+      width: 41px;
+      height: 41px;
+      border-radius: 50%;
+      border: 2px solid #006AB5;
+      overflow: hidden;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    
+    .menu-icon {
+      font-size: 24px;
+      color: #333333;
+    }
+  }
+}
+
+// School information header
+.school-info-header {
+  text-align: center;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.95);
+  margin: 16px 16px 16px 16px;
+  border-radius: 8px;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  
+  .school-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #1A2228;
+    margin-bottom: 4px;
+  }
+  
+  .school-details {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #8E8E93;
+  }
+}
+
+// Form container
+.form-container {
+  background: white;
+  margin: 0;
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: calc(100vh - 140px); // Full height minus header and school info
+}
+
+
+
+
+
+// Form fields
+.form-fields {
+  margin-bottom: 32px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.form-field {
+  margin-bottom: 24px;
+  
+  &.half-width {
+    width: calc(50% - 8px);
+    display: inline-block;
+    
+    &:first-child {
+      margin-right: 16px;
+    }
+  }
+  
+  .field-label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #627180;
+    margin-bottom: 4px;
+    display: block;
+  }
+  
+  .input-field {
+    background: #F1F3F5;
+    border: 1px solid #ECEDED;
+    border-radius: 4px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    
+    .field-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #1A2228;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      text-transform: uppercase;
+      flex: 1;
+      padding: 0;
+    }
+    
+    &.with-icon {
+      .field-icon {
+        font-size: 14px;
+        color: #0072CE;
+        margin-left: 8px;
+      }
+    }
+  }
+  
+  .textarea-field {
+    background: #F1F3F5;
+    border: 1px solid #ECEDED;
+    border-radius: 4px;
+    padding: 8px 12px;
+    
+    .field-textarea {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #1A2228;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      width: 100%;
+      resize: none;
+      padding: 0;
+    }
+  }
+}
+
+.date-fields-row,
+.time-fields-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  
+  .form-field {
+    flex: 1;
+    margin-bottom: 0;
+  }
+}
+
+// File attachments
+.file-attachments {
+  border: 1px solid #ECEDED;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.file-item {
+  padding: 12px;
+  border-bottom: 1px solid #ECEDED;
+  
+  &:last-of-type {
+    border-bottom: none;
+  }
+  
+  .file-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .file-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1A2228;
+      flex: 1;
+    }
+    
+    .file-size {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #6A7982;
+    }
+    
+    .download-icon {
+      font-size: 16px;
+      color: #0072CE;
+      cursor: pointer;
+    }
+  }
+}
+
+.add-attachment {
+  padding: 12px;
+  background: #F8F9FA;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background: #E9ECEF;
+  }
+  
+  ion-icon {
+    font-size: 16px;
+    color: #0072CE;
+  }
+  
+  span {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #0072CE;
+  }
+}
+
+// Custom footer styling
+.custom-footer {
+  --background: #FFFFFF;
+  --border-width: 0;
+  box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+// Action buttons in footer
+.action-buttons-footer {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  
+  .btn-cancel-footer,
+  .btn-next-footer {
+    flex: 1;
+    height: 44px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-cancel-footer {
+    background: #FFFFFF;
+    border: 1.5px solid #0072CE;
+    color: #0072CE;
+    
+    &:hover {
+      background: #f8f9fa;
+    }
+  }
+  
+  .btn-next-footer {
+    background: #0072CE;
+    color: #FFFFFF;
+    
+    &:hover {
+      background: #005ba1;
+    }
+  }
+}
+
+// Progress indicators in footer
+.footer-progress-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  
+  .progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #D1D5DB;
+    transition: all 0.3s ease;
+    
+    &.active {
+      background: #0072CE;
+    }
+    
+    &.completed {
+      background: #0072CE;
+    }
+  }
+}
+
+// Ensure content doesn't overlap with footer
+.absence-form-content {
+  --padding-bottom: 120px; // Space for footer with progress indicators
+}
+
+// Responsive adjustments
+@media (max-width: 390px) {
+  .stats-container {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .form-container {
+    padding: 20px;
+  }
+  
+  .date-fields-row,
+  .time-fields-row {
+    flex-direction: column;
+    gap: 24px;
+    
+    .form-field {
+      width: 100%;
+    }
+  }
+}
+
+// Hide default ionic header
+ion-header {
+  display: none;
+}

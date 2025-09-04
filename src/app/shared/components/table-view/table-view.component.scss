@@ -1,0 +1,291 @@
+.table-container {
+  background: var(--ion-background-color);
+  border-radius: 12px;
+  overflow: visible; // Changed from hidden to visible
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins', sans-serif;
+  
+  // Ensure proper scrolling behavior
+  height: auto;
+  max-height: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Loading State
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--ion-color-medium);
+
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+// Table Header
+.table-header {
+  display: flex;
+  background: var(--ion-color-light);
+  border-bottom: 1px solid var(--ion-border-color);
+  padding: 0;
+}
+
+.header-cell {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ion-color-primary);
+  border-right: 1px solid var(--ion-border-color);
+
+  &:last-child {
+    border-right: none;
+  }
+
+  &.sortable {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--ion-color-light-shade);
+    }
+  }
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.header-icon {
+  font-size: 16px;
+  color: var(--ion-color-primary);
+}
+
+.header-label {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sort-indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sort-icon {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+  transition: color 0.2s ease;
+
+  &.active {
+    color: var(--ion-color-primary);
+  }
+}
+
+// Table Body
+.table-body {
+  // Remove fixed height to allow proper scrolling
+  // max-height: 400px; // ← This was preventing scrolling!
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  
+  // Ensure table can expand to content
+  height: auto;
+  min-height: 200px; // Minimum height for small datasets
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1px solid var(--ion-border-color);
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0; // Prevent rows from shrinking
+  
+  // Ensure rows can expand to content
+  min-height: 60px;
+  height: auto;
+
+  &:hover {
+    background-color: var(--ion-color-light-tint);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.table-cell {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--ion-border-color);
+  font-size: 14px;
+  line-height: 1.4;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.cell-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.cell-icon {
+  font-size: 16px;
+  color: var(--ion-color-medium);
+  min-width: 16px;
+}
+
+.cell-text {
+  flex: 1;
+  font-weight: 400;
+  color: var(--ion-color-dark);
+}
+
+// Status Badge
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-icon {
+  font-size: 12px;
+}
+
+// Action Buttons
+.action-button {
+  --padding-start: 4px;
+  --padding-end: 4px;
+  --min-height: 32px;
+  margin: 0 2px;
+}
+
+.action-icon {
+  font-size: 16px;
+}
+
+.expand-icon {
+  font-size: 14px;
+  color: var(--ion-color-medium);
+  margin-left: auto;
+}
+
+// Empty State
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ion-color-medium);
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .table-header,
+  .table-row {
+    flex-direction: column;
+  }
+
+  .header-cell,
+  .table-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--ion-border-color);
+    width: 100%;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .header-cell {
+    background-color: var(--ion-color-light-shade);
+    font-weight: 700;
+  }
+
+  .table-cell {
+    padding: 12px 16px;
+  }
+  
+  // Ensure mobile scrolling works
+  .table-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: none;
+    height: auto;
+  }
+  
+  .table-container {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: none;
+  }
+}
+
+// Custom column widths
+.name-cell {
+  flex: 2;
+}
+
+.date-cell {
+  flex: 1.5;
+}
+
+.days-cell {
+  flex: 1;
+}
+
+.status-cell {
+  flex: 1.2;
+}
+
+.substitute-cell {
+  flex: 1.5;
+}
+
+.actions-cell {
+  flex: 1;
+  justify-content: flex-end;
+}

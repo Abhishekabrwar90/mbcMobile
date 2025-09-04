@@ -1,0 +1,41 @@
+<div class="header">
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo">
+        <img src="assets/logo/mbc-logo.png" alt="MBC Logo" />
+      </div>
+    </div>
+    <div class="user-menu">
+      <div class="user-avatar">
+        <img src="assets/images/user-avatar.svg" alt="User Avatar" />
+      </div>
+      <div class="menu-icon" (click)="toggleMenu()">
+        <div class="hamburger">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Background Overlay -->
+  <div class="menu-overlay" [class.open]="isMenuOpen" (click)="closeMenu()" *ngIf="isMenuOpen"></div>
+  
+  <!-- Dropdown Menu -->
+  <div class="dropdown-menu" [class.open]="isMenuOpen" *ngIf="isMenuOpen">
+    <div class="menu-item" (click)="onAccountSettingsClick()">
+      <span>Account Settings</span>
+    </div>
+    <div class="menu-item" (click)="onAppearanceClick()">
+      <span>Appearance</span>
+    </div>
+    <div class="menu-item" (click)="onPrivacySafetyClick()">
+      <span>Privacy and Safety</span>
+    </div>
+    <div class="menu-item" (click)="onNotificationsClick()">
+      <span>Notifications</span>
+    </div>
+  </div>
+</div>
+

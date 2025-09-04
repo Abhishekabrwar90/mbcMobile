@@ -1,0 +1,117 @@
+<ion-content class="demo-content">
+  <!-- Header -->
+  <div class="demo-header">
+    <h1>Table View Component Demo</h1>
+    <p>Icons from Figma Design - MBC Mobile App</p>
+  </div>
+
+  <!-- Table View Component -->
+  <div class="table-demo-container">
+    <app-table-view
+      [data]="tableData"
+      [columns]="tableColumns"
+      [loading]="loading"
+      [emptyMessage]="'No absence requests found'"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)"
+      (sortChange)="onSortChange($event)">
+    </app-table-view>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2>Features Implemented</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <ion-icon name="calendar" class="feature-icon"></ion-icon>
+        <h3>Calendar Icons</h3>
+        <p>Date columns with calendar icons from Figma design</p>
+      </div>
+      
+      <div class="feature-card">
+        <ion-icon name="person" class="feature-icon"></ion-icon>
+        <h3>User Icons</h3>
+        <p>Employee name columns with person icons</p>
+      </div>
+      
+      <div class="feature-card">
+        <ion-icon name="time" class="feature-icon"></ion-icon>
+        <h3>Time Icons</h3>
+        <p>Leave days columns with time icons</p>
+      </div>
+      
+      <div class="feature-card">
+        <ion-icon name="people" class="feature-icon"></ion-icon>
+        <h3>People Icons</h3>
+        <p>Substitute columns with people icons</p>
+      </div>
+      
+      <div class="feature-card">
+        <ion-icon name="checkmark-circle" class="feature-icon"></ion-icon>
+        <h3>Status Icons</h3>
+        <p>Status badges with appropriate icons and colors</p>
+      </div>
+      
+      <div class="feature-card">
+        <ion-icon name="chevron-forward" class="feature-icon"></ion-icon>
+        <h3>Navigation Icons</h3>
+        <p>Chevron icons for row expansion and sorting</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icon Reference -->
+  <div class="icon-reference">
+    <h2>Icons Used from Figma Design</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <ion-icon name="calendar" class="reference-icon"></ion-icon>
+        <span>calendar</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="person" class="reference-icon"></ion-icon>
+        <span>person</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="time" class="reference-icon"></ion-icon>
+        <span>time</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="people" class="reference-icon"></ion-icon>
+        <span>people</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="checkmark-circle" class="reference-icon"></ion-icon>
+        <span>checkmark-circle</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="chevron-up" class="reference-icon"></ion-icon>
+        <span>chevron-up</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="chevron-down" class="reference-icon"></ion-icon>
+        <span>chevron-down</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="chevron-forward" class="reference-icon"></ion-icon>
+        <span>chevron-forward</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="ellipsis-vertical" class="reference-icon"></ion-icon>
+        <span>ellipsis-vertical</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="eye" class="reference-icon"></ion-icon>
+        <span>eye</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="create" class="reference-icon"></ion-icon>
+        <span>create</span>
+      </div>
+      <div class="icon-item">
+        <ion-icon name="trash" class="reference-icon"></ion-icon>
+        <span>trash</span>
+      </div>
+    </div>
+  </div>
+</ion-content>

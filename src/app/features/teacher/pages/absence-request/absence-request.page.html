@@ -1,0 +1,174 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="onBack()" fill="clear">
+        <ion-icon name="chevron-back" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Create Absence</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Top stats cards -->
+  <div class="stats-container">
+    <div class="stat-card available">
+      <div class="stat-number">17 Days</div>
+      <div class="stat-label">Available</div>
+    </div>
+    <div class="stat-card approved">
+      <div class="stat-number">3 Days</div>
+      <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card pending">
+      <div class="stat-number">2 Days</div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card denied">
+      <div class="stat-number">1 Day</div>
+      <div class="stat-label">Denied</div>
+    </div>
+  </div>
+
+  <!-- Available Shifts Section -->
+  <div class="shifts-section">
+    <div class="section-header">
+      <h3>Available Shifts</h3>
+      <ion-button fill="clear" color="primary" (click)="toggleFilter()">
+        Filter
+        <ion-icon name="options-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Active Filters -->
+    <div class="active-filters" *ngIf="hasActiveFilters()">
+      <div class="filter-chip">
+        <span>Bay District Schools</span>
+        <ion-icon name="close" (click)="removeFilter('district')"></ion-icon>
+      </div>
+      <div class="filter-chip">
+        <span>Shift Date: Newest First</span>
+        <ion-icon name="close" (click)="removeFilter('sort')"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Available Shifts List -->
+    <div class="shifts-list">
+      <div class="shift-card" *ngFor="let shift of availableShifts" (click)="selectShift(shift)">
+        <div class="shift-content">
+          <div class="shift-type">{{shift.type}}</div>
+          <div class="shift-details">
+            <div class="detail-item">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>{{shift.leaveDate}}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="person-outline"></ion-icon>
+              <span>{{shift.contactName}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="shift-status">
+          <div class="status-badge available">Available</div>
+        </div>
+        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Absence Dashboard Section -->
+    <div class="section-header">
+      <h3>Absence Dashboard</h3>
+    </div>
+
+    <div class="dashboard-item">
+      <div class="dashboard-content">
+        <div class="dashboard-type">et excepturi laudantium</div>
+        <div class="dashboard-details">
+          <div class="detail-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>12/31/2024, 12:00PM CST</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>Jason Reed</span>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-status">
+        <div class="status-badge not-scheduled">Not Scheduled</div>
+      </div>
+      <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+    </div>
+
+    <!-- Bottom Action Button -->
+    <div class="bottom-action">
+      <ion-button expand="block" color="primary" (click)="createAbsenceRequest()">
+        Absence Request
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Form Modal Overlay -->
+  <div class="form-overlay" *ngIf="showFormModal" (click)="closeFormModal()">
+    <div class="form-container" (click)="$event.stopPropagation()">
+      <div class="form-header">
+        <h4>Masson Primary School<br>Vancouver, WA - District: 125</h4>
+      </div>
+      
+      <div class="form-content">
+        <div class="form-field">
+          <label>Time Off Type</label>
+          <div class="input-field">
+            <span>{{formData.timeOffType}}</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field half">
+            <label>Start Date</label>
+            <div class="input-field">
+              <span>{{formData.startDate}}</span>
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+          </div>
+          <div class="form-field half">
+            <label>End Date</label>
+            <div class="input-field">
+              <span>{{formData.endDate}}</span>
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field half">
+            <label>Start Time</label>
+            <div class="input-field">
+              <span>{{formData.startTime}}</span>
+            </div>
+          </div>
+          <div class="form-field half">
+            <label>End Time</label>
+            <div class="input-field">
+              <span>{{formData.endTime}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-progress">
+          <div class="progress-indicator active"></div>
+          <div class="progress-indicator"></div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <ion-button fill="outline" color="primary" (click)="cancelForm()">
+          Cancel
+        </ion-button>
+        <ion-button fill="solid" color="primary" (click)="nextStep()">
+          Next
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,228 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import '@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* MBC Mobile App Global Styles */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ion-background-color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ion-color-medium);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ion-color-medium-shade);
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Status Bar Configuration */
+ion-app {
+  --ion-safe-area-top: env(safe-area-inset-top);
+  --ion-safe-area-bottom: env(safe-area-inset-bottom);
+}
+
+/* Ensure headers are positioned properly */
+ion-header {
+  position: relative;
+  z-index: 100;
+}
+
+/* Proper safe area handling for iOS */
+.ios {
+  ion-app {
+    --ion-safe-area-top: env(safe-area-inset-top);
+    --ion-safe-area-bottom: env(safe-area-inset-bottom);
+  }
+  
+  ion-content {
+    --offset-top: env(safe-area-inset-top);
+    --offset-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Android safe area handling */
+.md {
+  ion-app {
+    --ion-safe-area-top: 24px;
+    --ion-safe-area-bottom: 0px;
+  }
+}
+
+/* Ensure proper status bar display */
+.status-bar {
+  height: 44px;
+  background: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+/* iOS Placeholder Fixes */
+.ios ion-input::part(native) {
+  --placeholder-color: #6b7280 !important;
+  --placeholder-opacity: 1 !important;
+}
+
+.ios ion-input::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+/* Force placeholder visibility on iOS */
+.ios .form-input::part(native)::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+}
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Auth Pages Background */
+.auth-background {
+  background: #F3F5F7 url('assets/figma-background-accent.png') no-repeat center 15% !important;
+  background-size: 110% auto !important;
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      /* Subtle overlay for better text readability */
+      linear-gradient(180deg, 
+        rgba(0, 105, 179, 0.05) 0%, 
+        rgba(0, 105, 179, 0.03) 30%,
+        rgba(0, 105, 179, 0.02) 60%,
+        rgba(0, 105, 179, 0.01) 100%);
+    pointer-events: none;
+  }
+  
+  /* Responsive adjustments for different aspect ratios */
+  @media screen and (max-aspect-ratio: 9/16) {
+    /* For very tall screens (like iPhone SE) */
+    background-size: 120% auto !important;
+    background-position: center 10% !important;
+  }
+  
+  @media screen and (min-aspect-ratio: 9/19.5) {
+    /* For wider screens (like iPhone 12 Pro Max) */
+    background-size: 110% auto !important;
+    background-position: center 15% !important;
+  }
+  
+  @media screen and (min-aspect-ratio: 9/20) {
+    /* For ultra-wide screens (like Samsung Galaxy) */
+    background-size: 125% auto !important;
+    background-position: center 8% !important;
+  }
+}
+
+/* Enhanced background for high-end devices */
+.auth-background-enhanced {
+  background: #F3F5F7 url('assets/figma-background-accent.png') no-repeat center 15% !important;
+  background-size: 110% auto !important;
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      /* Enhanced overlay for better text readability */
+      linear-gradient(180deg, 
+        rgba(0, 105, 179, 0.08) 0%, 
+        rgba(0, 105, 179, 0.05) 30%,
+        rgba(0, 105, 179, 0.03) 60%,
+        rgba(0, 105, 179, 0.02) 100%);
+    pointer-events: none;
+  }
+  
+  /* Advanced responsive adjustments */
+  @media screen and (max-aspect-ratio: 9/16) {
+    background-size: 120% auto !important;
+    background-position: center 10% !important;
+  }
+  
+  @media screen and (min-aspect-ratio: 9/19.5) {
+    background-size: 110% auto !important;
+    background-position: center 15% !important;
+  }
+  
+  @media screen and (min-aspect-ratio: 9/20) {
+    background-size: 125% auto !important;
+    background-position: center 8% !important;
+  }
+}

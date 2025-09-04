@@ -1,0 +1,118 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Teacher Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="dashboard-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h1 class="welcome-title">Welcome, {{ currentUser?.username }}!</h1>
+      <p class="welcome-subtitle">Manage your absences and view your dashboard</p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h2 class="section-title">Quick Actions</h2>
+      
+      <div class="action-grid">
+        <ion-card class="action-card" (click)="onCreateAbsence()">
+          <ion-card-content>
+            <div class="action-content">
+              <ion-icon name="add-circle-outline" class="action-icon"></ion-icon>
+              <h3>Create Absence</h3>
+              <p>Request time off</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="action-card" (click)="onAbsenceManagement()">
+          <ion-card-content>
+            <div class="action-content">
+              <ion-icon name="calendar-outline" class="action-icon"></ion-icon>
+              <h3>Absence Management</h3>
+              <p>View and manage requests</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="action-card" (click)="onAbsenceHistory()">
+          <ion-card-content>
+            <div class="action-content">
+              <ion-icon name="time-outline" class="action-icon"></ion-icon>
+              <h3>Absence History</h3>
+              <p>View past requests</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="statistics-section">
+      <h2 class="section-title">Your Statistics</h2>
+      
+      <div class="stats-grid">
+        <ion-card class="stat-card">
+          <ion-card-content>
+            <div class="stat-content">
+              <div class="stat-number">15</div>
+              <div class="stat-label">Available Days</div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="stat-card">
+          <ion-card-content>
+            <div class="stat-content">
+              <div class="stat-number">8</div>
+              <div class="stat-label">Approved Absences</div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="stat-card">
+          <ion-card-content>
+            <div class="stat-content">
+              <div class="stat-number">2</div>
+              <div class="stat-label">Pending Requests</div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="recent-activity">
+      <h2 class="section-title">Recent Activity</h2>
+      
+      <ion-card>
+        <ion-card-content>
+          <div class="activity-item">
+            <ion-icon name="checkmark-circle" class="activity-icon success"></ion-icon>
+            <div class="activity-content">
+              <h4>Sick Leave Approved</h4>
+              <p>Your request for January 15-16 has been approved</p>
+              <span class="activity-time">2 hours ago</span>
+            </div>
+          </div>
+          
+          <div class="activity-item">
+            <ion-icon name="time" class="activity-icon pending"></ion-icon>
+            <div class="activity-content">
+              <h4>Personal Leave Pending</h4>
+              <p>Your request for February 20 is under review</p>
+              <span class="activity-time">1 day ago</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content> 

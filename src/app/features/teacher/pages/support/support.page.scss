@@ -1,0 +1,44 @@
+.support-page {
+  --ion-background-color: #FFFFFF;
+  --ion-text-color: #1A2228;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+}
+
+// Coming Soon Content
+.coming-soon-content {
+  margin-top: 100px;
+  padding: 0 26px;
+  padding-bottom: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  
+  .coming-soon-text {
+    text-align: center;
+    
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 36px;
+      color: #1A2228;
+      margin: 0 0 12px 0;
+    }
+    
+    p {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #6B7280;
+      margin: 0;
+    }
+  }
+}
+
+

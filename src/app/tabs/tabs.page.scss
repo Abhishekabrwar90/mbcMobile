@@ -1,0 +1,165 @@
+
+.main-tab-bar {
+  --background: #FFFFFF;
+  --border-color: #D9DDE0;
+  --color: #335161;
+  --color-selected: #00263A;
+  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.05);
+  border-top: 1px solid #D9DDE0;
+  height: 80px;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+ion-tab-button {
+  --color: #335161;
+  --color-selected: #00263A;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  position: relative;
+}
+
+ion-tab-button ion-icon {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+ion-tab-button ion-label {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.job-badge {
+  position: absolute;
+  top: -6px;
+  right: 42px;
+  --background: #E10000;
+  --color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 510;
+  border: 2px solid #FFFFFF;
+  border-radius: 8px;
+  padding: 0px 4px;
+  height: 16px;
+  min-width: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.absence-request-container {
+  position: fixed;
+  bottom: 100px;
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  z-index: 999;
+  pointer-events: auto;
+}
+
+.absence-request-button {
+  width: 100%;
+  --background: #00263A;
+  --color: #FFFFFF;
+  --border-radius: 12px;
+  --box-shadow: 0px 4px 12px 0px rgba(0, 38, 58, 0.3);
+  height: 56px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  margin: 0;
+  display: block;
+}
+
+.absence-request-button:hover {
+  --background: #003D5A;
+}
+
+.absence-request-button:active {
+  --background: #001F2D;
+}
+
+// Tab button states
+ion-tab-button.tab-selected {
+  --color: #00263A;
+}
+
+ion-tab-button.tab-selected ion-icon {
+  color: #00263A;
+}
+
+ion-tab-button.tab-selected ion-label {
+  color: #00263A;
+  font-weight: 500;
+}
+
+// Let ion-content handle scrolling naturally
+ion-content {
+  --padding-bottom: 200px;
+}
+
+// MINIMAL: Don't constrain height or overflow
+ion-tabs {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+ion-router-outlet {
+  flex: 1;
+}
+
+// Force body and html to allow scrolling
+html, body {
+  overflow-y: auto !important;
+  height: 100% !important;
+}
+
+// Additional scrolling fixes
+.scrollable-content {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  height: calc(100vh - 200px) !important;
+  padding-bottom: 200px !important;
+}
+
+// Responsive adjustments
+@media (max-width: 375px) {
+  .main-tab-bar {
+    height: 70px;
+  }
+  
+  ion-tab-button ion-icon {
+    font-size: 18px;
+  }
+  
+  ion-tab-button ion-label {
+    font-size: 11px;
+  }
+  
+  .absence-request-button {
+    height: 48px;
+    font-size: 14px;
+  }
+  
+  .absence-request-container {
+    bottom: 90px;
+  }
+  
+  ion-content {
+    --padding-bottom: 180px !important;
+  }
+  
+  .scrollable-content {
+    height: calc(100vh - 180px) !important;
+    padding-bottom: 180px !important;
+  }
+}

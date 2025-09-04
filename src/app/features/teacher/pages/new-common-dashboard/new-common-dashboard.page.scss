@@ -1,0 +1,968 @@
+/* New Common Dashboard - Clean Implementation */
+
+.new-dashboard {
+  --ion-background-color: #FFFFFF;
+  --ion-text-color: #1A2228;
+  font-family: 'Poppins', sans-serif;
+  
+  // Proper scrolling setup
+  --overflow: auto;
+  --overflow-y: auto;
+  --padding-top: calc(80px + env(safe-area-inset-top, 20px));
+  --padding-bottom: 120px;
+  
+  height: 100vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+// Absence Dashboard Section
+.absence-dashboard-section {
+  padding: 20px 22px;
+  margin-bottom: 16px;
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    cursor: pointer;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .section-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5em;
+        letter-spacing: 2%;
+        color: #0067AE;
+        margin: 0;
+      }
+
+      .chevron {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+
+        &.expanded {
+          transform: rotate(180deg);
+        }
+
+        ion-icon {
+          font-size: 16px;
+          color: #0067AE;
+        }
+      }
+    }
+  }
+
+  .stats-cards {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .stat-card {
+      min-width: 75px;
+      height: 75px;
+      border-radius: 8px;
+      border: 2px solid;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      
+      .stat-number {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1.07em;
+        letter-spacing: 2%;
+        color: #333333;
+        margin: 0;
+      }
+      
+      .stat-label {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 1.25em;
+        letter-spacing: -4%;
+        color: #333333;
+        margin: 0;
+      }
+
+      &.available {
+        background: #E4F3FF;
+        border-color: #3B97D8;
+      }
+
+      &.approved {
+        background: #DAF4EB;
+        border-color: #1FBB82;
+      }
+
+      &.pending {
+        background: #FFF3DF;
+        border-color: #DC9419;
+      }
+
+      &.denied {
+        background: #FFE7E7;
+        border-color: #E93F3F;
+      }
+    }
+  }
+}
+
+// Absence Requests Section
+.absence-requests-section {
+  padding: 0 22px;
+  margin-bottom: 80px;
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+
+      .section-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5em;
+        letter-spacing: 2%;
+        color: #0067AE;
+        margin: 0;
+      }
+
+      .chevron {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+
+        &.expanded {
+          transform: rotate(180deg);
+        }
+
+        ion-icon {
+          font-size: 16px;
+          color: #0067AE;
+        }
+      }
+    }
+
+    .header-right {
+      .filter-button {
+        --color: #0072CE;
+        --padding-start: 0;
+        --padding-end: 0;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5em;
+        margin: 0;
+        text-transform: none;
+
+        span {
+          color: #0072CE;
+        }
+
+        ion-icon {
+          margin-left: 4px;
+          font-size: 14px;
+          color: #0072CE;
+        }
+      }
+    }
+  }
+
+  .filter-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F1F3F5;
+    border-radius: 12px;
+    padding: 0 8px;
+    height: 20px;
+    margin-bottom: 16px;
+
+    .filter-content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .filter-icon {
+        font-size: 8px;
+        color: #627180;
+      }
+
+      .filter-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 1.5em;
+        color: #40505B;
+        margin: 0;
+      }
+    }
+
+    .close-filter {
+      cursor: pointer;
+      
+      ion-icon {
+        font-size: 8px;
+        color: #627180;
+      }
+    }
+  }
+
+
+
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 16px;
+
+      ion-spinner {
+        --color: #0069B3;
+        transform: scale(1.5);
+      }
+
+      .loading-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        color: #6A7982;
+        text-align: center;
+      }
+    }
+
+    .error-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+      background: #FFF5F5;
+      border: 1px solid #FED7D7;
+      border-radius: 8px;
+      margin: 16px 0;
+
+      .error-icon {
+        font-size: 24px;
+        color: #E53E3E;
+      }
+
+      .error-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        color: #E53E3E;
+        text-align: center;
+        margin: 0;
+      }
+
+      ion-button {
+        --color: #E53E3E;
+        --background: transparent;
+        font-size: 12px;
+        height: auto;
+        margin: 0;
+
+        ion-icon {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .request-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 60px;
+    }
+
+    .request-card {
+      position: relative;
+      background: #FFFFFF;
+      border-bottom: 1px solid #F1F3F5;
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      touch-action: pan-y pan-x;
+
+      &:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-content {
+        padding: 12px 16px;
+        background: #FFFFFF;
+        position: relative;
+        z-index: 2;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        width: 100%;
+
+        &:hover {
+          background: #F8F9FA;
+        }
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        min-height: 40px;
+
+        .leave-info {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          .leave-type {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.21em;
+            text-transform: uppercase;
+            color: #1A2228;
+            margin: 0;
+          }
+
+          .status-badge {
+            padding: 1px 7px;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            line-height: 1.21em;
+            text-align: center;
+            border: 1px solid;
+
+            &.approved {
+              background: #DAF4EB;
+              border-color: #1FBB82;
+              color: #1FBB82;
+            }
+
+            &.pending {
+              background: #FFF3DF;
+              border-color: #DC9419;
+              color: #DC9419;
+            }
+
+            &.denied {
+              background: #FFE7E7;
+              border-color: #E93F3F;
+              color: #E93F3F;
+            }
+
+            &.cancelled {
+              background: #F1F3F5;
+              border-color: #6A7982;
+              color: #6A7982;
+            }
+          }
+        }
+
+        .card-arrow {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          min-height: 40px;
+          
+          ion-icon {
+            font-size: 18px;
+            color: #6A7982;
+          }
+        }
+      }
+
+      .card-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+
+      .detail-item,
+      .substitute-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .detail-icon {
+          width: 12px;
+          height: 12px;
+          font-size: 12px;
+          color: #6A7982;
+        }
+
+        .detail-text {
+          font-family: 'Poppins', sans-serif;
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 1.5em;
+          color: #6A7982;
+          margin: 0;
+        }
+      }
+
+      // Delete button (revealed on swipe)
+      .delete-button {
+        position: absolute;
+        top: 0;
+        right: -80px;
+        width: 80px;
+        height: 100%;
+        background: #E93F3F;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+
+        .icon-circle {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+          ion-icon {
+            font-size: 20px;
+            color: #E93F3F;
+          }
+        }
+
+        &:hover {
+          background: #d32f2f;
+        }
+      }
+
+      // When card is swiped, reveal the action buttons
+      &.swiped {
+        .delete-button, .action-buttons {
+          right: 0;
+        }
+      }
+    }
+
+    // Action buttons container
+    .action-buttons {
+      position: absolute;
+      top: 0;
+      right: -160px; // Hidden by default (wider for two buttons)
+      height: 100%;
+      display: flex;
+      z-index: 10;
+      transition: all 0.3s ease;
+
+      // Single delete button for Teacher/Manager
+      &:not(.substitute-actions) {
+        width: 80px;
+        right: -80px;
+
+        .delete-button {
+          width: 100%;
+          right: 0;
+        }
+      }
+
+      // Accept + Delete buttons for Substitute
+      &.substitute-actions {
+        width: 160px; // Space for two buttons
+        right: -160px;
+      }
+    }
+
+    // Accept button (for Substitute users)
+    .accept-button {
+      width: 80px;
+      height: 100%;
+      background: #4CAF50; // Green for accept
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+
+      .icon-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+        &.accept ion-icon {
+          font-size: 20px;
+          color: #4CAF50;
+        }
+      }
+
+      &:hover {
+        background: #45a049;
+      }
+    }
+
+    // Updated delete button styles for substitute actions
+    .substitute-actions .delete-button {
+      width: 80px; // Half width when sharing space
+      right: 0; // No offset needed
+    }
+
+    // When card is swiped, reveal the action buttons
+    &.swiped {
+      .action-buttons {
+        right: 0;
+      }
+    }
+  }
+
+// Bottom Action Button - Positioned just above tab bar
+.bottom-action-button {
+  position: fixed;
+  bottom: 80px; // Just above tab bar (70px + 10px margin)
+  left: 16px;
+  right: 16px;
+  z-index: 100;
+  padding: 8px 0;
+  background: transparent;
+
+  .absence-request-btn {
+    --background: #0069B3;
+    --color: #FFFFFF;
+    --border-radius: 8px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --padding-start: 24px;
+    --padding-end: 24px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5em;
+    text-transform: none;
+    height: 48px;
+    margin: 0;
+    box-shadow: 0 4px 12px rgba(0, 105, 179, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover {
+      --background: #005a9a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 105, 179, 0.4);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(0, 105, 179, 0.3);
+    }
+  }
+}
+
+// Filter Modal
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.filter-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+  max-height: 50vh;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+
+  .home-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1px 120px 9px;
+
+    .indicator-bar {
+      width: 134px;
+      height: 5px;
+      background: #35444F;
+      border-radius: 5px;
+    }
+  }
+
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px 24px;
+
+    .filter-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.5em;
+      color: #1A2228;
+      margin: 0;
+    }
+
+    .cancel-button {
+      background: none;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5em;
+      color: #0072CE;
+      cursor: pointer;
+      padding: 0;
+    }
+  }
+
+  .filter-options {
+    flex: 1;
+    padding: 0 32px;
+    overflow-y: auto;
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.02);
+        border-radius: 8px;
+      }
+
+      .radio-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+
+        .radio-circle {
+          width: 16px;
+          height: 16px;
+          border: 1px solid #B3BBC1;
+          border-radius: 50%;
+          position: relative;
+          background: #FFFFFF;
+          transition: all 0.2s ease;
+
+          &.selected {
+            border-color: #0072CE;
+
+            &::after {
+              content: '';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 8px;
+              height: 8px;
+              background: #0072CE;
+              border-radius: 50%;
+            }
+          }
+        }
+      }
+
+      .option-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.14em;
+        color: #1A2228;
+        flex: 1;
+      }
+    }
+  }
+
+  .filter-footer {
+    padding: 16px 16px 8px;
+    border-top: 1px solid #F1F3F5;
+
+    .save-filters-btn {
+      width: 100%;
+      background: #0069B3;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.5em;
+      height: 48px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: #005a9e;
+      }
+    }
+  }
+}
+
+// Bottom Navigation
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #FFFFFF;
+  border-top: 1px solid #E5E5E7;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 999;
+  
+  // Force show all icons
+  ion-icon {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  // New navigation item structure
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+    height: 100%;
+    padding: 8px 4px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    ion-icon, .custom-icon {
+      font-size: 24px !important;
+      color: #6A7982 !important;
+      margin-bottom: 4px !important;
+      transition: color 0.2s ease;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      width: 24px !important;
+      height: 24px !important;
+      flex-shrink: 0 !important;
+      text-align: center;
+      line-height: 24px;
+    }
+    
+    .custom-icon {
+      font-size: 20px !important;
+      color: #6A7982 !important;
+    }
+
+    span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 1.2;
+      color: #6A7982;
+      text-align: center;
+      transition: color 0.2s ease;
+      
+      &.badge {
+        position: absolute;
+        top: 4px;
+        right: calc(50% - 20px);
+        width: 16px;
+        height: 16px;
+        background: #E93F3F;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: #FFFFFF;
+        font-weight: 600;
+        line-height: 1;
+        margin-bottom: 0;
+      }
+    }
+
+    &.active {
+      ion-icon, .custom-icon {
+        color: #0069B3 !important;
+      }
+      
+      span:not(.badge) {
+        color: #0069B3;
+        font-weight: 600;
+      }
+    }
+  }
+  
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      cursor: pointer;
+      position: relative;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+
+      &.active {
+        .tab-icon {
+          color: #00263A;
+        }
+        
+        .tab-label {
+          color: #335161;
+        }
+      }
+
+      .tab-icon {
+        font-size: 20px;
+        color: #00263A;
+      }
+
+      .tab-label {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 1.5em;
+        text-align: center;
+        color: #335161;
+        margin: 0;
+      }
+
+      .notification-badge {
+        position: absolute;
+        top: -6px;
+        right: 42px;
+        background: #E10000;
+        color: #FFFFFF;
+        border: 2px solid #FFFFFF;
+        border-radius: 8px;
+        padding: 0 4px;
+        font-family: 'SF Pro', sans-serif;
+        font-weight: 510;
+        font-size: 12px;
+        line-height: 1.19em;
+        text-align: center;
+        min-width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  .home-indicator {
+    display: flex;
+    justify-content: center;
+    padding: 1px 120px 9px;
+
+    .indicator-bar {
+      width: 134px;
+      height: 5px;
+      background: #35444F;
+      border-radius: 5px;
+    }
+  }
+}
+
+// Animations
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+// Responsive Design
+@media (max-width: 390px) {
+  .stats-cards {
+    .stat-card {
+      min-width: 70px;
+    }
+  }
+}
+
+// Hide scrollbars
+.stats-cards,
+.new-dashboard {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

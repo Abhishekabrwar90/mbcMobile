@@ -1,0 +1,24 @@
+<button 
+  [class]="getButtonClasses()"
+  [disabled]="disabled || loading"
+  (click)="onClick()"
+  type="button">
+  
+  <div class="button-content">
+    <ion-spinner *ngIf="loading" name="crescent" class="loading-spinner"></ion-spinner>
+    
+    <ion-icon 
+      *ngIf="icon && !loading && iconPosition === 'start'" 
+      [name]="icon" 
+      class="button-icon icon-start">
+    </ion-icon>
+    
+    <span *ngIf="text && !loading" class="button-text">{{ text }}</span>
+    
+    <ion-icon 
+      *ngIf="icon && !loading && iconPosition === 'end'" 
+      [name]="icon" 
+      class="button-icon icon-end">
+    </ion-icon>
+  </div>
+</button> 

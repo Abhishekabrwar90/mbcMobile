@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="onCancel()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Create Absence Request</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="container">
+    <form [formGroup]="absenceForm" (ngSubmit)="onSubmit()">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Absence Details</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="stacked">Absence Type *</ion-label>
+            <ion-select formControlName="type" placeholder="Select absence type">
+              <ion-select-option *ngFor="let type of absenceTypes" [value]="type.value">
+                {{ type.label }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Start Date *</ion-label>
+            <ion-datetime formControlName="startDate" presentation="date"></ion-datetime>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">End Date *</ion-label>
+            <ion-datetime formControlName="endDate" presentation="date"></ion-datetime>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Reason *</ion-label>
+            <ion-textarea formControlName="reason" placeholder="Brief reason for absence" rows="3"></ion-textarea>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Detailed Description</ion-label>
+            <ion-textarea formControlName="description" placeholder="Additional details..." rows="4"></ion-textarea>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <div class="button-container">
+        <ion-button expand="block" type="submit" [disabled]="absenceForm.invalid">
+          Submit Request
+        </ion-button>
+        <ion-button expand="block" fill="outline" (click)="onCancel()">
+          Cancel
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>
