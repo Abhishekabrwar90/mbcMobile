@@ -1,36 +1,13 @@
-<!-- Navigation Header -->
-<ion-header>
-  <ion-toolbar class="navigation-header">
-    <div class="nav-content">
-      <!-- Left: Back Button and Logo -->
-      <div class="nav-left">
-        <ion-button fill="clear" class="back-button" (click)="onBack()">
-          <ion-icon name="chevron-back"></ion-icon>
-        </ion-button>
-        <div class="header-logo">
-          <img src="assets/mbc-logo.png" alt="my Benefits Channel" />
-        </div>
-      </div>
-      
-      <!-- Center: Page Title -->
-      <div class="nav-center">
-        <ion-title class="page-title">Create Absence</ion-title>
-      </div>
-      
-      <!-- Right: Profile and Menu -->
-      <div class="nav-right">
-        <div class="profile-avatar">
-          <img src="assets/images/profile-placeholder.svg" alt="Profile" />
-        </div>
-        <ion-button fill="clear" class="menu-button">
-          <ion-icon name="menu-outline"></ion-icon>
-        </ion-button>
-      </div>
-    </div>
-  </ion-toolbar>
-</ion-header>
+<!-- Common Header -->
+<app-header 
+  (menuClick)="onMenuClick()"
+  (accountSettingsClick)="onAccountSettingsClick()"
+  (appearanceClick)="onAppearanceClick()"
+  (privacySafetyClick)="onPrivacySafetyClick()"
+  (notificationsClick)="onNotificationsClick()">
+</app-header>
 
-<ion-content class="absence-form-content">
+<ion-content class="absence-form-content" [scrollEvents]="true">
   <!-- School Information -->
   <div class="school-info-header">
     <div class="school-name">Masson Primary School</div>

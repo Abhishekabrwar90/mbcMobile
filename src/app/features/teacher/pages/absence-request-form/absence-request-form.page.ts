@@ -5,6 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { chevronBack, calendarOutline, menuOutline, chevronDown, downloadOutline, addOutline } from 'ionicons/icons';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
 
 interface FileAttachment {
   id: string;
@@ -17,7 +18,7 @@ interface FileAttachment {
   templateUrl: './absence-request-form.page.html',
   styleUrls: ['./absence-request-form.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, HeaderComponent]
 })
 export class AbsenceRequestFormPage implements OnInit {
 
@@ -89,5 +90,31 @@ export class AbsenceRequestFormPage implements OnInit {
   onAddAttachment() {
     console.log('Add attachment clicked');
     // Implement file upload logic
+  }
+
+  // Header event handlers
+  onMenuClick() {
+    console.log('Menu clicked');
+    // Handle menu click
+  }
+
+  onAccountSettingsClick() {
+    console.log('Account Settings clicked');
+    // Navigate to account settings
+  }
+
+  onAppearanceClick() {
+    console.log('Appearance clicked');
+    // Navigate to appearance settings
+  }
+
+  onPrivacySafetyClick() {
+    console.log('Privacy and Safety clicked');
+    // Navigate to privacy settings
+  }
+
+  onNotificationsClick() {
+    console.log('Notifications clicked');
+    // Navigate to notifications settings
   }
 }

@@ -1,4 +1,24 @@
-// Navigation header styling
+// Content styling with header spacing
+.absence-form-content {
+  --ion-background-color: #FFFFFF;
+  --ion-text-color: #1A2228;
+  font-family: 'Poppins', sans-serif;
+  
+  // Proper spacing for header
+  --padding-top: calc(80px + env(safe-area-inset-top, 20px));
+  --padding-bottom: 120px;
+  
+  // Enable smooth scrolling
+  --overflow: auto;
+  --overflow-y: auto;
+  
+  height: 100vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+// Navigation header styling (legacy - can be removed later)
 .navigation-header {
   --background: #FFFFFF;
   --border-width: 0;
