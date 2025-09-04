@@ -59,9 +59,9 @@ export class AbsenceRequestFormPage implements OnInit {
       this.currentStep--;
       console.log('Going back to step:', this.currentStep);
     } else {
-      // Exit the form and go back to Available Shifts page
-      console.log('Navigating back to absence-request page');
-      this.router.navigate(['/teacher/absence-request']);
+      // Exit the form and go back to dashboard
+      console.log('Navigating back to dashboard');
+      this.router.navigate(['/teacher/new-common-dashboard']);
     }
   }
 

@@ -29,10 +29,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/new-common-dashboard/new-common-dashboard.page').then(m => m.NewCommonDashboardPage)
   },
   {
-    path: 'absence-request',
-    loadComponent: () => import('./pages/absence-request/absence-request.page').then(m => m.AbsenceRequestPage)
-  },
-  {
     path: 'absence-request-form',
     loadComponent: () => import('./pages/absence-request-form/absence-request-form.page').then(m => m.AbsenceRequestFormPage)
   },
