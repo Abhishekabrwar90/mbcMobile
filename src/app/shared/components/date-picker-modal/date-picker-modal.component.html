@@ -1,83 +1,33 @@
-<ion-modal 
-  [isOpen]="isOpen" 
-  (didDismiss)="close()" 
-  class="date-picker-modal">
-  
-  <ion-content class="ion-padding">
-    <div class="modal-container">
-      <!-- Header Section -->
-      <div class="modal-header">
-        <div class="label-and-date">
-          <div class="supporting-text">{{ title }}</div>
-          <div class="selected-date-display">{{ formattedSelectedDate }}</div>
-        </div>
-      </div>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
 
-      <!-- Month Navigation -->
-      <div class="local-selection-row">
-        <div class="month-selector" (click)="toggleMonthSelector()">
-          <span class="month-year-text">{{ currentMonthYear }}</span>
-          <ion-icon name="chevron-down" class="dropdown-icon"></ion-icon>
-        </div>
-        
-        <div class="controls">
-          <ion-button 
-            fill="clear" 
-            size="small" 
-            (click)="previousMonth()"
-            class="icon-nav-button">
-            <ion-icon name="chevron-back" slot="icon-only"></ion-icon>
-          </ion-button>
-          
-          <ion-button 
-            fill="clear" 
-            size="small" 
-            (click)="nextMonth()"
-            class="icon-nav-button">
-            <ion-icon name="chevron-forward" slot="icon-only"></ion-icon>
-          </ion-button>
-        </div>
-      </div>
-
-      <!-- Week Days Header -->
-      <div class="week-days">
-        <div class="week-day" *ngFor="let day of weekDays">{{ day }}</div>
-      </div>
-
-      <!-- Calendar Grid -->
-      <div class="calendar-grid">
-        <div 
-          class="calendar-day" 
-          *ngFor="let day of calendarDays"
-          [class.other-month]="!day.isCurrentMonth"
-          [class.today]="day.isToday"
-          [class.selected]="day.isSelected"
-          [class.disabled]="day.disabled"
-          (click)="selectDate(day)">
-          <div class="day-container">
-            <span class="day-number">{{ day.date }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="modal-actions">
-        <ion-button 
-          fill="clear" 
-          color="medium"
-          (click)="cancel()"
-          class="cancel-button">
-          Cancel
-        </ion-button>
-        
-        <ion-button 
-          fill="solid"
-          color="primary"
-          (click)="confirm()"
-          class="ok-button">
-          OK
-        </ion-button>
-      </div>
+<ion-content class="ion-padding">
+  <div class="date-picker-container">
+    <ion-datetime
+      [(ngModel)]="currentDate"
+      presentation="date"
+      [min]="minDate"
+      [max]="maxDate"
+      [showDefaultButtons]="false"
+      [showDefaultTitle]="false"
+      [showClearButton]="true"
+      (ionChange)="onDateChange($event)">
+    </ion-datetime>
+    
+    <div class="button-container">
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        (click)="confirm()"
+        class="confirm-button">
+        Confirm
+      </ion-button>
     </div>
-  </ion-content>
-</ion-modal>
+  </div>
+</ion-content>

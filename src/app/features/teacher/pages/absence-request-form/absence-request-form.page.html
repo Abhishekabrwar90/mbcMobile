@@ -34,43 +34,44 @@
             </div>
           </div>
 
+          <!-- Test Button (temporary) -->
+          <div style="margin-bottom: 20px;">
+            <ion-button 
+              color="primary" 
+              expand="block" 
+              (click)="testModal()"
+              style="margin-bottom: 10px;">
+              📅 TEST DATE PICKER (Click Me)
+            </ion-button>
+          </div>
+
           <!-- Date Range Fields -->
           <div class="date-fields-row">
-            <div class="form-field half-width">
-              <label class="field-label">Start Date</label>
-              <div class="input-field with-icon clickable-date">
-                <input
-                  [(ngModel)]="formData.startDate"
-                  readonly
-                  class="field-input"
-                  value="16/10/2024"
-                  (click)="openStartDatePicker()"
-                  style="cursor: pointer;"
-                />
-                <ion-icon 
-                  name="calendar-outline" 
-                  class="field-icon"
-                  (click)="openStartDatePicker()"
-                  style="cursor: pointer;"></ion-icon>
-              </div>
-            </div>
+                    <div class="form-field half-width">
+          <label class="field-label">Start Date</label>
+          <div class="input-field with-icon clickable-date" (click)="openStartDatePicker()">
+            <input
+              [(ngModel)]="formData.startDate"
+              readonly
+              class="field-input"
+              placeholder="Select start date"
+              style="cursor: pointer;"
+            />
+            <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
+          </div>
+        </div>
             
             <div class="form-field half-width">
               <label class="field-label">End Date</label>
-              <div class="input-field with-icon clickable-date">
+              <div class="input-field with-icon clickable-date" (click)="openEndDatePicker()">
                 <input
                   [(ngModel)]="formData.endDate"
                   readonly
                   class="field-input"
-                  value="31/10/2024"
-                  (click)="openEndDatePicker()"
+                  placeholder="Select end date"
                   style="cursor: pointer;"
                 />
-                <ion-icon 
-                  name="calendar-outline" 
-                  class="field-icon"
-                  (click)="openEndDatePicker()"
-                  style="cursor: pointer;"></ion-icon>
+                <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
               </div>
             </div>
           </div>
@@ -210,19 +211,4 @@
   </div>
 </ion-footer>
 
-<!-- Date Picker Modals -->
-<app-date-picker-modal
-  [isOpen]="isStartDateModalOpen"
-  [selectedDate]="selectedStartDate"
-  [title]="'Select start date'"
-  (dateSelected)="onStartDateSelected($event)"
-  (closed)="onStartDateModalClosed()">
-</app-date-picker-modal>
-
-<app-date-picker-modal
-  [isOpen]="isEndDateModalOpen"
-  [selectedDate]="selectedEndDate"
-  [title]="'Select end date'"
-  (dateSelected)="onEndDateSelected($event)"
-  (closed)="onEndDateModalClosed()">
-</app-date-picker-modal>
+<!-- Date picker modals are now handled by ModalController -->

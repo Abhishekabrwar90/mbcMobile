@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { chevronBack, calendarOutline, menuOutline, chevronDown, downloadOutline, addOutline } from 'ionicons/icons';
@@ -19,7 +19,7 @@ interface FileAttachment {
   templateUrl: './absence-request-form.page.html',
   styleUrls: ['./absence-request-form.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, HeaderComponent, DatePickerModalComponent]
+  imports: [CommonModule, FormsModule, IonicModule, HeaderComponent]
 })
 export class AbsenceRequestFormPage implements OnInit {
 
@@ -41,10 +41,9 @@ export class AbsenceRequestFormPage implements OnInit {
   };
 
   // Date picker modal states
-  isStartDateModalOpen = false;
-  isEndDateModalOpen = false;
-  selectedStartDate: Date | null = null;
-  selectedEndDate: Date | null = null;
+  // Date constraints for ion-datetime
+  minDate = new Date().toISOString();
+  maxDate = new Date(new Date().getFullYear() + 1, 11, 31).toISOString();
 
   // File attachments
   attachedFiles: FileAttachment[] = [
@@ -52,24 +51,15 @@ export class AbsenceRequestFormPage implements OnInit {
     { id: '2', name: 'FileNameUpload.pdf', size: '1.8 MB' }
   ];
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private modalController: ModalController) {
     addIcons({ chevronBack, calendarOutline, menuOutline, chevronDown, downloadOutline, addOutline });
   }
 
   ngOnInit() {
     console.log('Absence Request Form page loaded');
-    // Initialize dates from form data
-    this.initializeDates();
-  }
-
-  private initializeDates() {
-    // Parse initial dates
-    if (this.formData.startDate) {
-      this.selectedStartDate = this.parseDate(this.formData.startDate);
-    }
-    if (this.formData.endDate) {
-      this.selectedEndDate = this.parseDate(this.formData.endDate);
-    }
+    console.log('Component initialized successfully');
+    console.log('Current step:', this.currentStep);
+    console.log('Date constraints - Min:', this.minDate, 'Max:', this.maxDate);
   }
 
   private parseDate(dateString: string): Date {
@@ -155,34 +145,102 @@ export class AbsenceRequestFormPage implements OnInit {
     // Navigate to notifications settings
   }
 
-  // Date picker modal handlers
-  openStartDatePicker() {
-    console.log('Opening start date picker');
-    this.isStartDateModalOpen = true;
+  // Test method to verify ModalController works - opens date picker
+  async testModal() {
+    console.log('=== TEST MODAL CLICKED - Opening Date Picker ===');
+    
+    try {
+      const modal = await this.modalController.create({
+        component: DatePickerModalComponent,
+        componentProps: {
+          selectedDate: this.formData.startDate,
+          title: 'Test Date Picker',
+          minDate: this.minDate,
+          maxDate: this.maxDate
+        }
+      });
+      
+      console.log('Test modal created successfully');
+      
+      modal.onDidDismiss().then((result) => {
+        console.log('Test modal dismissed with result:', result);
+        if (result.data) {
+          const selectedDate = this.formatDate(result.data);
+          console.log('Date selected from test modal:', selectedDate);
+          // Update the start date with the selected date
+          this.formData.startDate = selectedDate;
+        }
+      });
+      
+      console.log('About to present test modal...');
+      await modal.present();
+      console.log('Test modal presented successfully');
+      
+    } catch (error) {
+      console.error('Error creating/presenting test modal:', error);
+      alert('Error opening date picker: ' + (error as Error).message);
+    }
   }
 
-  openEndDatePicker() {
+  // Date picker handlers using ModalController with ion-datetime
+  async openStartDatePicker() {
+    console.log('=== CLICK DETECTED: Opening start date picker ===');
+    console.log('Current start date:', this.formData.startDate);
+    console.log('Min date:', this.minDate);
+    console.log('Max date:', this.maxDate);
+    
+    try {
+      const modal = await this.modalController.create({
+        component: DatePickerModalComponent,
+        componentProps: {
+          selectedDate: this.formData.startDate,
+          title: 'Select Start Date',
+          minDate: this.minDate,
+          maxDate: this.maxDate
+        }
+      });
+      
+      console.log('Modal created successfully');
+      
+      modal.onDidDismiss().then((result) => {
+        console.log('Modal dismissed with result:', result);
+        if (result.data) {
+          this.formData.startDate = this.formatDate(result.data);
+          console.log('Start date selected:', this.formData.startDate);
+        }
+      });
+      
+      console.log('About to present modal...');
+      await modal.present();
+      console.log('Modal presented successfully');
+      
+    } catch (error) {
+      console.error('Error creating/presenting modal:', error);
+    }
+  }
+
+  async openEndDatePicker() {
     console.log('Opening end date picker');
-    this.isEndDateModalOpen = true;
+    
+    const modal = await this.modalController.create({
+      component: DatePickerModalComponent,
+      componentProps: {
+        selectedDate: this.formData.endDate,
+        title: 'Select End Date',
+        minDate: this.minDate,
+        maxDate: this.maxDate
+      }
+    });
+    
+    modal.onDidDismiss().then((result) => {
+      if (result.data) {
+        this.formData.endDate = this.formatDate(result.data);
+        console.log('End date selected:', this.formData.endDate);
+      }
+    });
+    
+    await modal.present();
   }
 
-  onStartDateSelected(date: Date) {
-    this.selectedStartDate = date;
-    this.formData.startDate = this.formatDate(date);
-    this.isStartDateModalOpen = false;
-  }
 
-  onEndDateSelected(date: Date) {
-    this.selectedEndDate = date;
-    this.formData.endDate = this.formatDate(date);
-    this.isEndDateModalOpen = false;
-  }
-
-  onStartDateModalClosed() {
-    this.isStartDateModalOpen = false;
-  }
-
-  onEndDateModalClosed() {
-    this.isEndDateModalOpen = false;
-  }
 }
