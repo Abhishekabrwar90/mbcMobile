@@ -21,85 +21,70 @@
         
         <!-- Step 1: Date and Time Selection -->
         <div *ngIf="currentStep === 1">
-          <!-- Time Off Type Field -->
+          <!-- Row 1: Time Off Type -->
           <div class="form-field">
             <label class="field-label">Time Off Type</label>
             <div class="input-field">
-              <input
+              <select
                 [(ngModel)]="formData.timeOffType"
-                readonly
+                class="field-input">
+                <option value="VACATION">Vacation</option>
+                <option value="SICK">Sick Leave</option>
+                <option value="PERSONAL">Personal Leave</option>
+                <option value="MATERNITY">Maternity Leave</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Start Date -->
+          <div class="form-field">
+            <label class="field-label">Start Date</label>
+            <div class="input-field">
+              <input
+                type="date"
+                [(ngModel)]="formData.startDateISO"
                 class="field-input"
-                value="VACATION"
+                [min]="minDateISO"
+                [max]="maxDateISO"
               />
             </div>
           </div>
 
-          <!-- Test Button (temporary) -->
-          <div style="margin-bottom: 20px;">
-            <ion-button 
-              color="primary" 
-              expand="block" 
-              (click)="testModal()"
-              style="margin-bottom: 10px;">
-              📅 TEST DATE PICKER (Click Me)
-            </ion-button>
-          </div>
-
-          <!-- Date Range Fields -->
-          <div class="date-fields-row">
-                    <div class="form-field half-width">
-          <label class="field-label">Start Date</label>
-          <div class="input-field with-icon clickable-date" (click)="openStartDatePicker()">
-            <input
-              [(ngModel)]="formData.startDate"
-              readonly
-              class="field-input"
-              placeholder="Select start date"
-              style="cursor: pointer;"
-            />
-            <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
-          </div>
-        </div>
-            
-            <div class="form-field half-width">
-              <label class="field-label">End Date</label>
-              <div class="input-field with-icon clickable-date" (click)="openEndDatePicker()">
-                <input
-                  [(ngModel)]="formData.endDate"
-                  readonly
-                  class="field-input"
-                  placeholder="Select end date"
-                  style="cursor: pointer;"
-                />
-                <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
-              </div>
+          <!-- Row 3: End Date -->
+          <div class="form-field">
+            <label class="field-label">End Date</label>
+            <div class="input-field">
+              <input
+                type="date"
+                [(ngModel)]="formData.endDateISO"
+                class="field-input"
+                [min]="formData.startDateISO || minDateISO"
+                [max]="maxDateISO"
+              />
             </div>
           </div>
 
-          <!-- Time Fields -->
-          <div class="time-fields-row">
-            <div class="form-field half-width">
-              <label class="field-label">Start Time</label>
-              <div class="input-field">
-                <input
-                  [(ngModel)]="formData.startTime"
-                  readonly
-                  class="field-input"
-                  value="8:00 AM"
-                />
-              </div>
+          <!-- Row 4: Start Time -->
+          <div class="form-field">
+            <label class="field-label">Start Time</label>
+            <div class="input-field">
+              <input
+                type="time"
+                [(ngModel)]="formData.startTime"
+                class="field-input"
+              />
             </div>
-            
-            <div class="form-field half-width">
-              <label class="field-label">End Time</label>
-              <div class="input-field">
-                <input
-                  [(ngModel)]="formData.endTime"
-                  readonly
-                  class="field-input"
-                  value="16:00 PM"
-                />
-              </div>
+          </div>
+
+          <!-- Row 5: End Time -->
+          <div class="form-field">
+            <label class="field-label">End Time</label>
+            <div class="input-field">
+              <input
+                type="time"
+                [(ngModel)]="formData.endTime"
+                class="field-input"
+              />
             </div>
           </div>
         </div>
