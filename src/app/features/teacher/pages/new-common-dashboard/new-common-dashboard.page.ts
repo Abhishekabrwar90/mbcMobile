@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, AlertController, ToastController } from '@ionic/angular';
+import { IonicModule, AlertController, ToastController, ActionSheetController } from '@ionic/angular';
 import { Router, ActivatedRoute } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { AbsenceRequestService, DashboardAbsenceRequest } from '../../../../core/services/absence-request.service';
 import { addIcons } from 'ionicons';
 import { speedometerOutline, chatbubbleOutline, helpCircleOutline, people } from 'ionicons/icons';
 
@@ -93,15 +94,17 @@ export class NewCommonDashboardPage implements OnInit {
   isLoadingUsers = false;
   usersError: string | null = null;
   
-  // Absence requests - will be populated from API
-  absenceRequests: AbsenceRequest[] = [];
+  // Absence requests - will be populated from service
+  absenceRequests: DashboardAbsenceRequest[] = [];
 
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private alertController: AlertController,
     private toastController: ToastController,
-    private http: HttpClient
+    private actionSheetController: ActionSheetController,
+    private http: HttpClient,
+    private absenceRequestService: AbsenceRequestService
   ) {
     addIcons({ speedometerOutline, chatbubbleOutline, helpCircleOutline, people });
   }
@@ -109,7 +112,14 @@ export class NewCommonDashboardPage implements OnInit {
   ngOnInit() {
     console.log('New Common Dashboard loaded');
     
-    // Load users from API
+    // Subscribe to absence requests from service
+    this.absenceRequestService.getAbsenceRequests().subscribe(requests => {
+      this.absenceRequests = requests;
+      this.updateDashboardStatsFromService();
+      console.log('📊 Absence requests updated:', requests.length);
+    });
+    
+    // Load users from API (keeping original functionality)
     this.loadUsers();
     
     // Check user role from query parameters
@@ -152,7 +162,9 @@ export class NewCommonDashboardPage implements OnInit {
   }
 
   // Filter functionality
-  onFilterClick() {
+  onFilterClick(event: Event) {
+    console.log('Filter clicked');
+    event.stopPropagation(); // Prevent any parent click handlers
     this.isFilterModalOpen = true;
   }
 
@@ -192,10 +204,10 @@ export class NewCommonDashboardPage implements OnInit {
         this.absenceRequests.sort((a, b) => new Date(a.leaveDate).getTime() - new Date(b.leaveDate).getTime());
         break;
       case 'dateCreatedNewest':
-        this.absenceRequests.sort((a, b) => new Date(b.dateCreated).getTime() - new Date(a.dateCreated).getTime());
+        this.absenceRequests.sort((a, b) => new Date(b.dateCreated || b.leaveDate).getTime() - new Date(a.dateCreated || a.leaveDate).getTime());
         break;
       case 'dateCreatedOldest':
-        this.absenceRequests.sort((a, b) => new Date(a.dateCreated).getTime() - new Date(b.dateCreated).getTime());
+        this.absenceRequests.sort((a, b) => new Date(a.dateCreated || a.leaveDate).getTime() - new Date(b.dateCreated || b.leaveDate).getTime());
         break;
     }
     
@@ -295,7 +307,10 @@ export class NewCommonDashboardPage implements OnInit {
   // Card actions
   onCardClick(requestId: string) {
     console.log('Card clicked:', requestId);
-    // Navigate to request details or perform action
+    // Navigate to absence details (job perspective)
+    this.router.navigate(['/teacher/absence-details-job'], {
+      queryParams: { id: requestId }
+    });
   }
 
   // Touch event handlers for swipe-to-delete
@@ -387,53 +402,6 @@ export class NewCommonDashboardPage implements OnInit {
     return this.swipedCards.has(cardId);
   }
 
-  // Delete absence request
-  async deleteAbsenceRequest(requestId: string) {
-    console.log('Delete request:', requestId);
-    
-    const requestToDelete = this.absenceRequests.find(req => req.id === requestId);
-    if (!requestToDelete) {
-      console.error('Request not found:', requestId);
-      return;
-    }
-
-    try {
-      const alert = await this.alertController.create({
-        header: 'Delete Request',
-        message: `Are you sure you want to delete this ${requestToDelete.type.toLowerCase()} absence request?`,
-        buttons: [
-          {
-            text: 'Cancel',
-            role: 'cancel',
-            cssClass: 'secondary'
-          },
-          {
-            text: 'Delete',
-            role: 'destructive',
-            handler: () => {
-              // Remove from array
-              this.absenceRequests = this.absenceRequests.filter(req => req.id !== requestId);
-              
-              // Clean up swipe state
-              this.swipedCards.delete(requestId);
-              this.cardTransforms.delete(requestId);
-              
-              // Update dashboard stats
-              this.updateDashboardStats();
-              
-              console.log('✅ Request deleted successfully:', requestId);
-            }
-          }
-        ],
-        backdropDismiss: true,
-        keyboardClose: true
-      });
-
-      await alert.present();
-    } catch (error) {
-      console.error('Error showing delete confirmation:', error);
-    }
-  }
 
   // Accept absence request (for Substitute users)
   async acceptAbsenceRequest(requestId: string) {
@@ -493,7 +461,7 @@ export class NewCommonDashboardPage implements OnInit {
   }
 
   // TrackBy function for performance
-  trackByRequestId(index: number, request: AbsenceRequest): string {
+  trackByRequestId(index: number, request: DashboardAbsenceRequest): string {
     return request.id;
   }
 
@@ -612,6 +580,247 @@ export class NewCommonDashboardPage implements OnInit {
   }
 
 
+
+  /**
+   * Update dashboard statistics from the absence request service
+   */
+  private updateDashboardStatsFromService(): void {
+    this.dashboardStats = this.absenceRequestService.getDashboardStats();
+    console.log('📊 Updated dashboard stats from service:', this.dashboardStats);
+  }
+
+  /**
+   * Handle delete button click with proper event handling
+   */
+  onDeleteButtonClick(requestId: string, event: Event) {
+    console.log('🗑️ DELETE BUTTON CLICK EVENT! Request ID:', requestId);
+    console.log('🗑️ Event type:', event.type);
+    console.log('🗑️ Event target:', event.target);
+    
+    // Stop event propagation to prevent card click
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    
+    // Call the delete function
+    this.deleteAbsenceRequest(requestId);
+  }
+
+  /**
+   * Handle delete button touch start
+   */
+  onDeleteTouchStart(event: Event) {
+    console.log('🗑️ DELETE BUTTON TOUCH START!');
+    event.stopPropagation();
+  }
+
+  /**
+   * Delete an absence request (for teacher/employee)
+   */
+  async deleteAbsenceRequest(requestId: string) {
+    console.log('🗑️ DELETE BUTTON CLICKED! Request ID:', requestId);
+    console.log('🗑️ AlertController available:', !!this.alertController);
+    console.log('🗑️ Platform:', navigator.userAgent);
+    
+    // Force fallback immediately for iOS Safari since alerts are unreliable
+    const isIOSSafari = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
+    console.log('🗑️ Is iOS Safari:', isIOSSafari);
+    
+    if (isIOSSafari) {
+      console.log('🗑️ iOS detected - using browser confirm directly (most reliable)');
+      this.useBrowserConfirm(requestId);
+      return;
+    }
+    
+    // Try regular alert for non-iOS
+    console.log('🗑️ Attempting regular Ionic alert...');
+    try {
+      const alert = await this.alertController.create({
+        header: 'Delete Absence Request',
+        message: 'Are you sure you want to delete this request?',
+        buttons: [
+          {
+            text: 'Cancel',
+            role: 'cancel',
+            cssClass: 'secondary',
+            handler: () => {
+              console.log('🗑️ User cancelled deletion');
+              return true;
+            }
+          },
+          {
+            text: 'Delete',
+            cssClass: 'danger',
+            handler: () => {
+              console.log('🗑️ User confirmed deletion');
+              this.confirmDeleteAbsenceRequest(requestId);
+              return true;
+            }
+          }
+        ]
+      });
+
+      console.log('🗑️ Alert created, about to present...');
+      await alert.present();
+      console.log('🗑️ Alert presented successfully');
+      
+    } catch (error) {
+      console.error('🗑️ Alert failed, using fallback:', error);
+      this.useBrowserConfirm(requestId);
+    }
+  }
+
+  /**
+   * Use browser confirm as final fallback
+   */
+  private useBrowserConfirm(requestId: string) {
+    console.log('🗑️ Showing browser confirm dialog...');
+    const userConfirmed = confirm('Are you sure you want to delete this request?');
+    console.log('🗑️ User response:', userConfirmed ? 'confirmed' : 'cancelled');
+    
+    if (userConfirmed) {
+      this.confirmDeleteAbsenceRequest(requestId);
+    }
+  }
+
+  /**
+   * Show toast confirmation as fallback
+   */
+  async showToastConfirmation(requestId: string) {
+    console.log('🗑️ Creating toast confirmation...');
+    console.log('🗑️ ToastController available:', !!this.toastController);
+    
+    try {
+      const toast = await this.toastController.create({
+        message: 'Are you sure you want to delete this request?',
+        position: 'top',
+        duration: 0, // Don't auto-dismiss
+        cssClass: 'delete-confirmation-toast',
+        buttons: [
+          {
+            text: 'Cancel',
+            role: 'cancel',
+            handler: () => {
+              console.log('🗑️ User cancelled via toast');
+              return true;
+            }
+          },
+          {
+            text: 'Delete',
+            handler: () => {
+              console.log('🗑️ User confirmed deletion via toast');
+              this.confirmDeleteAbsenceRequest(requestId);
+              return true;
+            }
+          }
+        ]
+      });
+      
+      console.log('🗑️ Toast created successfully, about to present...');
+      
+      await toast.present();
+      console.log('🗑️ Toast confirmation presented successfully');
+      
+      // Check if toast is actually visible
+      setTimeout(() => {
+        const toastElement = document.querySelector('ion-toast');
+        console.log('🗑️ Toast element found:', !!toastElement);
+        if (toastElement) {
+          console.log('🗑️ Toast element display:', getComputedStyle(toastElement).display);
+        }
+      }, 100);
+      
+    } catch (error) {
+      console.error('🗑️ Error creating/presenting toast:', error);
+      console.log('🗑️ Toast failed, falling back to browser confirm...');
+      throw error; // This will trigger the browser confirm fallback
+    }
+  }
+
+  /**
+   * Confirm and execute the deletion
+   */
+  async confirmDeleteAbsenceRequest(requestId: string) {
+    const success = this.absenceRequestService.deleteAbsenceRequest(requestId);
+    
+    if (success) {
+      const toast = await this.toastController.create({
+        message: '🗑️ Absence request deleted successfully',
+        duration: 2000,
+        position: 'top',
+        color: 'success'
+      });
+      await toast.present();
+    } else {
+      const toast = await this.toastController.create({
+        message: '❌ Failed to delete absence request',
+        duration: 2000,
+        position: 'top',
+        color: 'danger'
+      });
+      await toast.present();
+    }
+  }
+
+  /**
+   * Handle card arrow click - now includes option to delete for teachers
+   */
+  async onCardArrowClick(requestId: string) {
+    const request = this.absenceRequests.find(r => r.id === requestId);
+    if (!request) return;
+
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Absence Request Actions',
+      subHeader: `What would you like to do with this ${request.type.toLowerCase()} request?`,
+      buttons: [
+        {
+          text: 'View Details',
+          icon: 'eye-outline',
+          handler: () => {
+            console.log('View details for request:', requestId);
+            // Navigate to absence details (job perspective)
+            this.router.navigate(['/teacher/absence-details-job'], {
+              queryParams: { id: requestId }
+            });
+          }
+        },
+        {
+          text: 'View Substitute Details',
+          icon: 'people-outline',
+          handler: () => {
+            console.log('View substitute details for request:', requestId);
+            // Navigate to job details page with substitute view
+            this.router.navigate(['/teacher/absence-details-job'], {
+              queryParams: { id: requestId, view: 'substitute' }
+            });
+          }
+        },
+        {
+          text: 'Edit Request',
+          icon: 'create-outline',
+          handler: () => {
+            console.log('Edit request:', requestId);
+            // Navigate to edit page if needed
+          }
+        },
+        {
+          text: 'Delete Request',
+          icon: 'trash-outline',
+          role: 'destructive',
+          handler: () => {
+            this.deleteAbsenceRequest(requestId);
+          }
+        },
+        {
+          text: 'Cancel',
+          icon: 'close',
+          role: 'cancel'
+        }
+      ]
+    });
+
+    await actionSheet.present();
+  }
 
   /**
    * Get a random status for demo purposes

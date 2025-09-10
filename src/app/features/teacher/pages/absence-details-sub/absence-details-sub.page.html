@@ -1,0 +1,266 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Substitute Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Header Image Section -->
+  <div class="header-section">
+    <div class="header-image">
+      <img src="assets/images/header-bg.png" alt="Header Background" />
+      <div class="header-overlay">
+        <div class="user-profile">
+          <div class="user-avatar"></div>
+        </div>
+        <div class="menu-icon">
+          <ion-icon name="menu-outline"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards Section -->
+  <div class="stats-section">
+    <div class="stat-card available">
+      <div class="stat-number">17 Days</div>
+      <div class="stat-label">Available</div>
+    </div>
+    <div class="stat-card approved">
+      <div class="stat-number">3 Days</div>
+      <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card pending">
+      <div class="stat-number">2 Days</div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card denied">
+      <div class="stat-number">1 Day</div>
+      <div class="stat-label">Denied</div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="content-container">
+    <!-- Available Shifts Section -->
+    <div class="section available-shifts">
+      <div class="section-header">
+        <h2 class="section-title">Available Shifts</h2>
+        <ion-button fill="clear" size="small" class="filter-btn">
+          <span>Filter</span>
+          <ion-icon name="funnel-outline" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+
+      <!-- Filter Indicators -->
+      <div class="filter-indicators">
+        <div class="filter-chip">
+          <span>Bay District Schools</span>
+          <ion-icon name="close-outline"></ion-icon>
+        </div>
+        <div class="filter-chip">
+          <span>Shift Date: Newest First</span>
+          <ion-icon name="close-outline"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Task Cards -->
+      <div class="task-cards">
+        <div class="task-card">
+          <div class="task-info">
+            <h3 class="task-title">Vacation</h3>
+            <div class="task-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Leave Date: 07 Oct, 2024</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Jensen, James (Posted: 07 Oct, 2024)</span>
+              </div>
+            </div>
+          </div>
+          <div class="task-status available-status">Available</div>
+          <ion-icon name="chevron-forward-outline" class="task-arrow"></ion-icon>
+        </div>
+
+        <div class="task-card">
+          <div class="task-info">
+            <h3 class="task-title">Vacation</h3>
+            <div class="task-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Leave Date: 07 Oct, 2024</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Pine, Sarah (Posted: 07 Oct, 2024)</span>
+              </div>
+            </div>
+          </div>
+          <div class="task-status available-status">Available</div>
+          <ion-icon name="chevron-forward-outline" class="task-arrow"></ion-icon>
+        </div>
+
+        <div class="task-card">
+          <div class="task-info">
+            <h3 class="task-title">Maternity</h3>
+            <div class="task-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Leave Date: 07 Oct, 2024</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Peters, Eric (Posted: 07 Oct, 2024)</span>
+              </div>
+            </div>
+          </div>
+          <div class="task-status available-status">Available</div>
+          <ion-icon name="chevron-forward-outline" class="task-arrow"></ion-icon>
+        </div>
+
+        <div class="task-card">
+          <div class="task-info">
+            <h3 class="task-title">Sick</h3>
+            <div class="task-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Leave Date: 07 Oct, 2024</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Smith, Geraldine (Posted: 07 Oct, 2024)</span>
+              </div>
+            </div>
+          </div>
+          <div class="task-status available-status">Available</div>
+          <ion-icon name="chevron-forward-outline" class="task-arrow"></ion-icon>
+        </div>
+
+        <div class="task-card">
+          <div class="task-info">
+            <h3 class="task-title">Sick</h3>
+            <div class="task-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Leave Date: 07 Oct, 2024</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Collier, Elle (Posted: 07 Oct, 2024)</span>
+              </div>
+            </div>
+          </div>
+          <div class="task-status not-available-status">Not Available</div>
+          <ion-icon name="chevron-forward-outline" class="task-arrow"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Absence Dashboard Section -->
+    <div class="section absence-dashboard">
+      <div class="section-header">
+        <h2 class="section-title">Absence Dashboard</h2>
+      </div>
+
+      <div class="dashboard-item">
+        <div class="dashboard-info">
+          <h3 class="dashboard-title">et excepturi laudantium</h3>
+          <div class="dashboard-details">
+            <div class="detail-row">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>12/31/2024, 12:00PM CST</span>
+            </div>
+            <div class="detail-row">
+              <ion-icon name="person-outline"></ion-icon>
+              <span>Jason Reed</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-status not-scheduled">Not Scheduled</div>
+        <ion-icon name="ellipsis-vertical-outline" class="dashboard-menu"></ion-icon>
+      </div>
+
+      <!-- Absence Request Button -->
+      <ion-button expand="block" class="absence-request-btn">
+        Absence Request
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Bottom Modal/Form Section -->
+  <div class="modal-overlay"></div>
+  <div class="bottom-modal">
+    <div class="modal-content">
+      <!-- Substitute Form Fields -->
+      <div class="form-section">
+        <div class="form-group">
+          <label class="form-label">Substitute Name</label>
+          <div class="form-input">
+            <span>Kelly Jones</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Substitute Type</label>
+          <div class="form-input">
+            <span>External</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contact Email</label>
+          <div class="form-input">
+            <span>Kellyjones@testemail.com</span>
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contact Number</label>
+          <div class="form-input">
+            <span>(303) 646 6321</span>
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Attached Documents</label>
+        </div>
+
+        <div class="document-uploads">
+          <div class="document-item">
+            <span>FileNameUpload.pdf</span>
+            <ion-icon name="download-outline"></ion-icon>
+          </div>
+          <div class="document-item">
+            <span>FileNameUpload.pdf</span>
+            <ion-icon name="download-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <div class="form-textarea">
+            <span>Eos et earum maxime at nisi voluptatibus quis incidunt.</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <ion-button fill="outline" class="job-details-btn" (click)="navigateToJobDetails()">Job Details</ion-button>
+          <ion-button fill="solid" class="substitute-details-btn">Substitute Details</ion-button>
+        </div>
+      </div>
+
+      <!-- Close Button -->
+      <div class="close-button">
+        <ion-icon name="chevron-up"></ion-icon>
+      </div>
+    </div>
+  </div>
+</ion-content>

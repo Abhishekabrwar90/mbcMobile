@@ -37,5 +37,13 @@ export const routes: Routes = [
     path: 'support',
     redirectTo: 'tabs/support',
     pathMatch: 'full'
+  },
+  {
+    path: 'absence-details-job',
+    loadComponent: () => import('./pages/absence-details-job/absence-details-job.page').then( m => m.AbsenceDetailsJobPage)
+  },
+  {
+    path: 'absence-details-sub',
+    loadComponent: () => import('./pages/absence-details-sub/absence-details-sub.page').then( m => m.AbsenceDetailsSubPage)
   }
 ];

@@ -46,15 +46,17 @@
 
   <!-- Absence Requests Section -->
   <div class="absence-requests-section">
-    <div class="section-header" (click)="toggleAbsenceRequests()">
+    <div class="section-header">
       <div class="header-left">
-        <h2 class="section-title">Absence Requests</h2>
-        <div class="chevron" [class.expanded]="isAbsenceRequestsExpanded">
-          <ion-icon name="chevron-down"></ion-icon>
+        <div class="section-title-container" (click)="toggleAbsenceRequests()">
+          <h2 class="section-title">Absence Requests</h2>
+          <div class="chevron" [class.expanded]="isAbsenceRequestsExpanded">
+            <ion-icon name="chevron-down"></ion-icon>
+          </div>
         </div>
       </div>
       <div class="header-right">
-        <ion-button fill="clear" class="filter-button" (click)="onFilterClick()">
+        <ion-button fill="clear" class="filter-button" (click)="onFilterClick($event)">
           <span>Filter</span>
           <ion-icon name="filter" slot="end"></ion-icon>
         </ion-button>
@@ -134,7 +136,10 @@
         <!-- Action Buttons (appears on swipe) -->
         <div class="action-buttons" *ngIf="!isSubstituteUser">
           <!-- Delete only for Teacher/Manager -->
-          <div class="delete-button" (click)="deleteAbsenceRequest(request.id); $event.stopPropagation()">
+          <div class="delete-button" 
+               (click)="onDeleteButtonClick(request.id, $event)"
+               (touchstart)="onDeleteTouchStart($event)"
+               style="z-index: 1000; position: relative;">
             <div class="icon-circle">
               <ion-icon name="close"></ion-icon>
             </div>
@@ -148,7 +153,10 @@
               <ion-icon name="checkmark"></ion-icon>
             </div>
           </div>
-          <div class="delete-button" (click)="deleteAbsenceRequest(request.id); $event.stopPropagation()">
+          <div class="delete-button" 
+               (click)="onDeleteButtonClick(request.id, $event)"
+               (touchstart)="onDeleteTouchStart($event)"
+               style="z-index: 1000; position: relative;">
             <div class="icon-circle">
               <ion-icon name="close"></ion-icon>
             </div>
@@ -166,7 +174,7 @@
       (click)="onAbsenceRequest()"
       fill="solid"
       color="primary">
-      Absence Requestss
+      Absence Requests
     </ion-button>
   </div>
 

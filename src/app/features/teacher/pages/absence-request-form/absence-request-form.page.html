@@ -23,7 +23,7 @@
         <div *ngIf="currentStep === 1">
           <!-- Row 1: Time Off Type -->
           <div class="form-field">
-            <label class="field-label">Time Off Type</label>
+            <label class="field-label">Time Off Type <span class="required">*</span></label>
             <div class="input-field">
               <select
                 [(ngModel)]="formData.timeOffType"
@@ -38,53 +38,73 @@
 
           <!-- Row 2: Start Date -->
           <div class="form-field">
-            <label class="field-label">Start Date</label>
-            <div class="input-field">
+            <label class="field-label">Start Date <span class="required">*</span></label>
+            <div class="input-field with-icon">
               <input
+                #startDateInput
                 type="date"
                 [(ngModel)]="formData.startDateISO"
                 class="field-input"
+                [class.empty]="!formData.startDateISO"
                 [min]="minDateISO"
                 [max]="maxDateISO"
+                placeholder="Select start date"
+                data-placeholder="Select start date"
               />
+              <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
             </div>
           </div>
 
           <!-- Row 3: End Date -->
           <div class="form-field">
-            <label class="field-label">End Date</label>
-            <div class="input-field">
+            <label class="field-label">End Date <span class="required">*</span></label>
+            <div class="input-field with-icon">
               <input
+                #endDateInput
                 type="date"
                 [(ngModel)]="formData.endDateISO"
                 class="field-input"
+                [class.empty]="!formData.endDateISO"
                 [min]="formData.startDateISO || minDateISO"
                 [max]="maxDateISO"
+                placeholder="Select end date"
+                data-placeholder="Select end date"
               />
+              <ion-icon name="calendar-outline" class="field-icon"></ion-icon>
             </div>
           </div>
 
           <!-- Row 4: Start Time -->
           <div class="form-field">
-            <label class="field-label">Start Time</label>
-            <div class="input-field">
+            <label class="field-label">Start Time <span class="required">*</span></label>
+            <div class="input-field with-icon">
               <input
+                #startTimeInput
                 type="time"
                 [(ngModel)]="formData.startTime"
                 class="field-input"
+                [class.empty]="!formData.startTime"
+                placeholder="Select start time"
+                data-placeholder="Select start time"
               />
+              <ion-icon name="time-outline" class="field-icon"></ion-icon>
             </div>
           </div>
 
           <!-- Row 5: End Time -->
           <div class="form-field">
-            <label class="field-label">End Time</label>
-            <div class="input-field">
+            <label class="field-label">End Time <span class="required">*</span></label>
+            <div class="input-field with-icon">
               <input
+                #endTimeInput
                 type="time"
                 [(ngModel)]="formData.endTime"
                 class="field-input"
+                [class.empty]="!formData.endTime"
+                placeholder="Select end time"
+                data-placeholder="Select end time"
               />
+              <ion-icon name="time-outline" class="field-icon"></ion-icon>
             </div>
           </div>
         </div>
@@ -93,7 +113,7 @@
         <div *ngIf="currentStep === 2">
           <!-- Position Field -->
           <div class="form-field">
-            <label class="field-label">Position</label>
+            <label class="field-label">Position <span class="required">*</span></label>
             <div class="input-field">
               <input
                 [(ngModel)]="formData.position"
@@ -106,29 +126,29 @@
 
           <!-- Classification Field -->
           <div class="form-field">
-            <label class="field-label">Classification</label>
-            <div class="input-field with-icon">
-              <input
+            <label class="field-label">Classification <span class="required">*</span></label>
+            <div class="input-field">
+              <select
                 [(ngModel)]="formData.classification"
-                readonly
-                class="field-input"
-                [value]="formData.classification"
-              />
-              <ion-icon name="chevron-down" class="field-icon"></ion-icon>
+                class="field-input">
+                <option *ngFor="let option of jobClassificationOptions" [value]="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
             </div>
           </div>
 
           <!-- Substitute Preference Field -->
           <div class="form-field">
-            <label class="field-label">Substitute Preference</label>
-            <div class="input-field with-icon">
-              <input
+            <label class="field-label">Substitute Preference <span class="required">*</span></label>
+            <div class="input-field">
+              <select
                 [(ngModel)]="formData.substitutePreference"
-                readonly
-                class="field-input"
-                [value]="formData.substitutePreference"
-              />
-              <ion-icon name="chevron-down" class="field-icon"></ion-icon>
+                class="field-input">
+                <option *ngFor="let option of substitutePreferenceOptions" [value]="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
             </div>
           </div>
 
@@ -183,6 +203,8 @@
       </button>
       <button 
         class="btn-next-footer"
+        [class.disabled]="!isCurrentStepValid()"
+        [disabled]="!isCurrentStepValid()"
         (click)="onNext()">
         {{ currentStep === totalSteps ? 'Submit' : 'Next' }}
       </button>

@@ -1,0 +1,246 @@
+<ion-content [fullscreen]="true">
+  <!-- Common Header -->
+  <app-header 
+    (menuClick)="onMenuClick()"
+    (accountSettingsClick)="onAccountSettingsClick()"
+    (appearanceClick)="onAppearanceClick()"
+    (privacySafetyClick)="onPrivacySafetyClick()"
+    (notificationsClick)="onNotificationsClick()">
+  </app-header>
+
+  <!-- Statistics Cards Section -->
+  <div class="stats-section">
+    <div class="stat-card available">
+      <div class="stat-number">17 Days</div>
+      <div class="stat-label">Available</div>
+    </div>
+    <div class="stat-card approved">
+      <div class="stat-number">3 Days</div>
+      <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card pending">
+      <div class="stat-number">2 Days</div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card denied">
+      <div class="stat-number">1 Day</div>
+      <div class="stat-label">Denied</div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="content-container">
+    <!-- Available Shifts Section -->
+    <div class="section available-shifts">
+      <div class="section-header" (click)="toggleAvailableShifts()">
+        <h2 class="section-title">Available Shifts</h2>
+        <ion-icon [name]="availableShiftsExpanded ? 'chevron-up' : 'chevron-down'" class="expand-icon"></ion-icon>
+        <ion-button fill="clear" size="small" class="filter-btn" (click)="onFilterClick($event)">
+          <span>Filter</span>
+          <ion-icon name="funnel-outline" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+
+      <!-- Filter Indicators -->
+      <div class="filter-indicators" *ngIf="availableShiftsExpanded">
+        <div class="filter-chip" *ngFor="let filter of appliedFilters">
+          <span>{{ filter }}</span>
+          <ion-icon name="close-outline" (click)="onFilterChipRemove(filter)"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Task Cards -->
+      <div class="task-cards" *ngIf="availableShiftsExpanded">
+        <div class="task-card" *ngFor="let shift of availableShifts" (click)="onTaskCardClick(shift.id)">
+          <div class="task-info">
+            <h3 class="task-title">{{ shift.type }}</h3>
+            <div class="task-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Leave Date: {{ shift.leaveDate }}</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>{{ shift.postedBy }} (Posted: {{ shift.postedDate }})</span>
+              </div>
+            </div>
+          </div>
+          <div class="task-status" [ngClass]="shift.status === 'Available' ? 'available-status' : 'not-available-status'">
+            {{ shift.status }}
+          </div>
+          <ion-icon name="chevron-forward-outline" class="task-arrow"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Absence Dashboard Section -->
+    <div class="section absence-dashboard">
+      <div class="section-header" (click)="toggleAbsenceDashboard()">
+        <h2 class="section-title">Absence Dashboard</h2>
+        <ion-icon [name]="absenceDashboardExpanded ? 'chevron-up' : 'chevron-down'" class="expand-icon"></ion-icon>
+      </div>
+
+      <div class="dashboard-content" *ngIf="absenceDashboardExpanded">
+        <div class="dashboard-item" *ngFor="let item of dashboardItems">
+          <div class="dashboard-info">
+            <h3 class="dashboard-title">{{ item.title }}</h3>
+            <div class="dashboard-details">
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ item.date }}</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>{{ item.assignedTo }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-status not-scheduled">{{ item.status }}</div>
+          <ion-icon name="ellipsis-vertical-outline" class="dashboard-menu" (click)="onDashboardItemMenu(item.id)"></ion-icon>
+        </div>
+
+        <!-- Absence Request Button -->
+        <ion-button expand="block" class="absence-request-btn" (click)="onAbsenceRequestClick()">
+          Absence Request
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Modal/Form Section -->
+  <div class="modal-overlay" (click)="goBack()"></div>
+  <div class="bottom-modal">
+    <!-- Back Navigation Arrow - Above Navigation Buttons -->
+    <div class="back-arrow-container">
+      <ion-button fill="clear" class="back-arrow-btn" (click)="goBack()">
+        <ion-icon name="chevron-down-outline" class="back-arrow-icon"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="modal-content">
+      <!-- Form Navigation Buttons -->
+      <div class="form-nav-buttons">
+        <ion-button [fill]="currentView === 'job' ? 'solid' : 'outline'" [class.active]="currentView === 'job'" class="nav-btn" (click)="switchToJobView()">Job Details</ion-button>
+        <ion-button [fill]="currentView === 'substitute' ? 'solid' : 'outline'" [class.active]="currentView === 'substitute'" class="nav-btn" (click)="switchToSubstituteView()">Substitute Details</ion-button>
+      </div>
+
+      <!-- Status Section -->
+      <div class="status-section">
+        <div class="status-row">
+          <span class="status-label">Absence Status</span>
+          <div class="status-badge pending-badge">Pending</div>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Substitute Status</span>
+          <div class="status-badge filled-badge">Filled</div>
+        </div>
+      </div>
+
+      <!-- Job Details Form Fields -->
+      <div class="form-section" *ngIf="currentView === 'job'">
+        <div class="form-group">
+          <label class="form-label">Time Off Type</label>
+          <div class="form-input readonly">
+            <span>{{ absenceData.timeOffType }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Substitute Preference</label>
+          <div class="form-input readonly">
+            <span>{{ absenceData.substitutePreference }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Start Date</label>
+          <div class="form-input">
+            <span>{{ absenceData.startDate }}</span>
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">End Date</label>
+          <div class="form-input">
+            <span>{{ absenceData.endDate }}</span>
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Attached Documents</label>
+          <div class="document-uploads-row">
+            <div class="document-item" *ngFor="let doc of attachedDocuments">
+              <span>{{ doc.name }}</span>
+              <ion-icon name="download-outline" (click)="onDocumentDownload(doc.name)"></ion-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <div class="form-textarea">
+            <span>{{ absenceData.notes }}</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <ion-button fill="solid" class="save-btn" (click)="onSaveChanges()">Save Changes</ion-button>
+          <ion-button fill="outline" class="cancel-btn" (click)="onCancelAbsence()">Cancel Absence</ion-button>
+        </div>
+      </div>
+
+      <!-- Substitute Details Form Fields -->
+      <div class="form-section" *ngIf="currentView === 'substitute'">
+        <div class="form-group">
+          <label class="form-label">Substitute Name</label>
+          <div class="form-input readonly">
+            <span>{{ substituteData.name }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Substitute Type</label>
+          <div class="form-input readonly">
+            <span>{{ substituteData.type }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contact Email</label>
+          <div class="form-input readonly clickable" (click)="onContactEmail()">
+            <span>{{ substituteData.contactEmail }}</span>
+            <ion-icon name="mail-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contact Number</label>
+          <div class="form-input readonly clickable" (click)="onContactNumber()">
+            <span>{{ substituteData.contactNumber }}</span>
+            <ion-icon name="call-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Attached Documents</label>
+          <div class="document-uploads-row">
+            <div class="document-item" *ngFor="let doc of attachedDocuments">
+              <span>{{ doc.name }}</span>
+              <ion-icon name="download-outline" (click)="onDocumentDownload(doc.name)"></ion-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <div class="form-textarea">
+            <span>{{ substituteData.notes }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

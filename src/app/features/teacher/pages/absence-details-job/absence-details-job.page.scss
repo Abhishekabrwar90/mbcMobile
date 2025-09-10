@@ -1,0 +1,648 @@
+// Global styling
+ion-content {
+  --background: #FAFAFA;
+}
+
+// Ensure header is visible and properly positioned
+app-header {
+  z-index: 1000;
+}
+
+// Statistics Cards Section
+.stats-section {
+  display: flex;
+  gap: 16px;
+  padding: 21px;
+  background: white;
+  margin-top: 80px; // Account for header height
+  position: relative;
+  z-index: 5;
+  
+  .stat-card {
+    flex: 1;
+    padding: 12px 8px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid;
+    
+    .stat-number {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.07em;
+      letter-spacing: 2%;
+      color: #333333;
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.25em;
+      letter-spacing: -4%;
+      color: #333333;
+    }
+    
+    &.available {
+      background: #E4F3FF;
+      border-color: #B9DBF9;
+    }
+    
+    &.approved {
+      background: #DAF4EB;
+      border-color: #1FBB82;
+    }
+    
+    &.pending {
+      background: #FFF3DF;
+      border-color: #DC9419;
+    }
+    
+    &.denied {
+      background: #FFE7E7;
+      border-color: #E93F3F;
+    }
+  }
+}
+
+// Content Container
+.content-container {
+  padding: 0 16px;
+  margin-top: -76px;
+  position: relative;
+  z-index: 2;
+}
+
+// Section Styling
+.section {
+  background: white;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    cursor: pointer;
+    
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5em;
+      letter-spacing: 2%;
+      color: #0067AE;
+      margin: 0;
+    }
+    
+    .expand-icon {
+      color: #0069B3;
+      font-size: 16px;
+    }
+    
+    .filter-btn {
+      --color: #0072CE;
+      --background: transparent;
+      --padding-start: 0;
+      --padding-end: 0;
+      --padding-top: 4px;
+      --padding-bottom: 4px;
+      margin-left: auto;
+      margin-right: 16px;
+      
+      span {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.5em;
+        margin-right: 4px;
+      }
+      
+      ion-icon {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// Filter Indicators
+.filter-indicators {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px 16px;
+  
+  .filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F1F3F5;
+    border-radius: 12px;
+    padding: 0 8px;
+    height: 20px;
+    
+    span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5em;
+      color: #40505B;
+    }
+    
+    ion-icon {
+      color: #627180;
+      font-size: 8px;
+      cursor: pointer;
+    }
+  }
+}
+
+// Task Cards
+.task-cards {
+  padding: 0 24px 24px;
+  
+  .task-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #F1F3F5;
+    cursor: pointer;
+    
+    &:first-child {
+      border-top: none;
+    }
+    
+    .task-info {
+      flex: 1;
+      
+      .task-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.21em;
+        text-transform: uppercase;
+        color: #1A2228;
+        margin: 0 0 4px 0;
+      }
+      
+      .task-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        
+        .detail-row {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          
+          ion-icon {
+            color: #6A7982;
+            font-size: 8px;
+            min-width: 12px;
+          }
+          
+          span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.5em;
+            text-transform: uppercase;
+            color: #6A7982;
+          }
+        }
+      }
+    }
+    
+    .task-status {
+      padding: 1px 7px;
+      border-radius: 20px;
+      border: 1px solid;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.21em;
+      text-align: center;
+      
+      &.available-status {
+        background: #DAF4EB;
+        color: #1FBB82;
+        border-color: #1FBB82;
+      }
+      
+      &.not-available-status {
+        background: #FFE7E7;
+        color: #E93F3F;
+        border-color: #E93F3F;
+      }
+    }
+    
+    .task-arrow {
+      color: #6A7982;
+      font-size: 12px;
+    }
+  }
+}
+
+// Dashboard Content
+.dashboard-content {
+  padding: 0 24px 24px;
+  
+  .dashboard-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    
+    .dashboard-info {
+      flex: 1;
+      
+      .dashboard-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.21em;
+        text-transform: uppercase;
+        color: #1A2228;
+        margin: 0 0 4px 0;
+      }
+      
+      .dashboard-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        
+        .detail-row {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          
+          ion-icon {
+            color: #6A7982;
+            font-size: 8px;
+          }
+          
+          span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.5em;
+            text-transform: uppercase;
+            color: #6A7982;
+          }
+        }
+      }
+    }
+    
+    .dashboard-status {
+      padding: 1px 7px;
+      border-radius: 20px;
+      border: 1px solid #333333;
+      background: #DBDBDB;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.21em;
+      text-align: center;
+      color: #333333;
+    }
+    
+    .dashboard-menu {
+      color: #6A7982;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  }
+  
+  .absence-request-btn {
+    --background: #0069B3;
+    --color: white;
+    --border-radius: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    --padding-start: 24px;
+    --padding-end: 24px;
+    margin-top: 16px;
+    
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5em;
+  }
+}
+
+// Bottom Modal
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 999; // Lower than back arrow
+  cursor: pointer;
+}
+
+.bottom-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+  max-height: 90vh;
+  overflow-y: auto;
+  
+  // Back Arrow Container (positioned above modal content)
+  .back-arrow-container {
+    position: absolute;
+    top: -25px; // Moved further up
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1003; // Higher z-index
+    
+    .back-arrow-btn {
+      --background: #FFFFFF; // Solid white background
+      --color: #0069B3; // Blue color for visibility
+      --border-radius: 50%;
+      --padding-top: 8px;
+      --padding-bottom: 8px;
+      --padding-start: 8px;
+      --padding-end: 8px;
+      width: 40px; // Slightly larger
+      height: 40px; // Slightly larger
+      box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.25); // Stronger shadow
+      border: 2px solid #0069B3; // Blue border for visibility
+      
+      .back-arrow-icon {
+        font-size: 22px; // Larger icon
+        font-weight: bold;
+        color: #0069B3; // Ensure icon color
+      }
+      
+      &:hover {
+        --background: #0069B3;
+        --color: #FFFFFF;
+        
+        .back-arrow-icon {
+          color: #FFFFFF;
+        }
+      }
+    }
+  }
+  
+  .modal-content {
+    padding: 0;
+    
+    // Form Navigation Buttons
+    .form-nav-buttons {
+      display: flex;
+      gap: 8px;
+      padding: 24px 24px 0;
+      
+      .nav-btn {
+        flex: 1;
+        --border-radius: 8px;
+        --padding-top: 8px;
+        --padding-bottom: 8px;
+        --padding-start: 24px;
+        --padding-end: 24px;
+        
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1.5em;
+        
+        &[fill="outline"] {
+          --background: white;
+          --color: #0069B3;
+          --border-color: #0069B3;
+          --border-width: 1px;
+          --border-style: solid;
+          
+          &.active {
+            --background: #0069B3;
+            --color: white;
+          }
+        }
+        
+        &[fill="solid"] {
+          --background: #0069B3;
+          --color: white;
+          --border-color: #0069B3;
+          --border-width: 1px;
+          --border-style: solid;
+          
+          &.active {
+            --background: #0069B3;
+            --color: white;
+          }
+        }
+      }
+    }
+    
+    // Status Section (positioned after nav buttons)
+    .status-section {
+      padding: 24px;
+      
+      .status-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+        
+        .status-label {
+          font-family: 'Poppins', sans-serif;
+          font-weight: 600;
+          font-size: 14px;
+          line-height: 1.5em;
+          color: #627180;
+        }
+        
+        .status-badge {
+          padding: 1px 7px;
+          border-radius: 20px;
+          border: 1px solid;
+          font-family: 'Inter', sans-serif;
+          font-weight: 700;
+          font-size: 12px;
+          line-height: 1.21em;
+          text-align: center;
+          
+          &.pending-badge {
+            background: #FFF3DF;
+            color: #DC9419;
+            border-color: #DC9419;
+          }
+          
+          &.filled-badge {
+            background: #DAF4EB;
+            color: #1FBB82;
+            border-color: #1FBB82;
+          }
+        }
+      }
+    }
+    
+    // Form Section
+    .form-section {
+      padding: 24px;
+      
+      .form-group {
+        margin-bottom: 16px;
+        
+        .form-label {
+          display: block;
+          font-family: 'Poppins', sans-serif;
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 1.5em;
+          color: #627180;
+          margin-bottom: 4px;
+        }
+        
+        .form-input {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 4px 8px 4px 16px;
+          background: #F1F3F5;
+          border: 1px solid #ECEDED;
+          border-radius: 4px;
+          min-height: 44px;
+          
+          span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.5em;
+            color: #1A2228;
+            text-transform: uppercase;
+          }
+          
+          ion-icon {
+            color: #0072CE;
+            font-size: 14px;
+          }
+          
+          &.readonly {
+            background: #F1F3F5;
+          }
+          
+          &.clickable {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            
+            &:hover {
+              background-color: #E8EAEC;
+            }
+            
+            &:active {
+              background-color: #DDE1E4;
+            }
+            
+            span {
+              text-transform: none;
+            }
+          }
+        }
+        
+        .form-textarea {
+          padding: 16px;
+          background: #F1F3F5;
+          border: 1px solid #ECEDED;
+          border-radius: 4px;
+          min-height: 80px;
+          
+          span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.5em;
+            color: #1A2228;
+          }
+        }
+      }
+      
+      // Documents Row Layout
+      .document-uploads-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+        
+        .document-item {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 8px 16px;
+          background: white;
+          border: 1px solid #50A5F1;
+          border-radius: 8px;
+          
+          span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.5em;
+            color: #2094FF;
+          }
+          
+          ion-icon {
+            color: #2094FF;
+            font-size: 12px;
+            cursor: pointer;
+          }
+        }
+      }
+      
+      // Action Buttons
+      .action-buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        margin-top: 24px;
+        
+        .save-btn {
+          flex: 1;
+          --background: #1FBB82;
+          --color: white;
+          --border-radius: 4px;
+          --padding-top: 12px;
+          --padding-bottom: 12px;
+          --padding-start: 22px;
+          --padding-end: 22px;
+          
+          font-family: 'Poppins', sans-serif;
+          font-weight: 700;
+          font-size: 14px;
+          line-height: 1.5em;
+        }
+        
+        .cancel-btn {
+          flex: 1;
+          --background: #E93F3F;
+          --color: white;
+          --border-radius: 4px;
+          --padding-top: 12px;
+          --padding-bottom: 12px;
+          --padding-start: 22px;
+          --padding-end: 22px;
+          
+          font-family: 'Poppins', sans-serif;
+          font-weight: 700;
+          font-size: 14px;
+          line-height: 1.5em;
+        }
+      }
+    }
+  }
+}
