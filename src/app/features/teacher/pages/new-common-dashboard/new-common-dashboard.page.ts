@@ -306,10 +306,23 @@ export class NewCommonDashboardPage implements OnInit {
 
   // Card actions
   onCardClick(requestId: string) {
-    console.log('Card clicked:', requestId);
+    console.log('🚀 CARD CLICKED! ID:', requestId);
+    console.log('🚀 CURRENT ROUTE:', this.router.url);
+    alert('Card clicked! ID: ' + requestId);
+    
     // Navigate to absence details (job perspective)
     this.router.navigate(['/teacher/absence-details-job'], {
       queryParams: { id: requestId }
+    }).then(success => {
+      console.log('🎯 Navigation result:', success);
+      if (success) {
+        console.log('🎉 Navigation successful!');
+      } else {
+        console.log('❌ Navigation failed!');
+      }
+    }).catch(error => {
+      console.error('🚨 Navigation error:', error);
+      alert('Navigation error: ' + error);
     });
   }
 
@@ -337,7 +350,7 @@ export class NewCommonDashboardPage implements OnInit {
       return;
     }
     
-    // Only prevent default for significant horizontal swipes
+    // Only prevent default for very significant horizontal swipes to preserve clicks
     if (Math.abs(deltaX) > 10) {
       event.preventDefault();
     }

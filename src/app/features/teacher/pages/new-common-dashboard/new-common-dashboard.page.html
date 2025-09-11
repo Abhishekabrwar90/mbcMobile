@@ -95,12 +95,8 @@
       <div 
         *ngFor="let request of absenceRequests; trackBy: trackByRequestId" 
         class="request-card"
-        [class.swiped]="isCardSwiped(request.id)"
-        [style.transform]="getCardTransform(request.id)"
-        (touchstart)="onTouchStart($event, request.id)"
-        (touchmove)="onTouchMove($event, request.id)"
-        (touchend)="onTouchEnd($event, request.id)"
-        (click)="onCardClick(request.id)">
+        (click)="onCardClick(request.id)"
+        style="cursor: pointer; position: relative; z-index: 1;">
         
         <div class="card-content">
           <div class="card-header">
@@ -133,9 +129,9 @@
           </div>
         </div>
 
-        <!-- Action Buttons (appears on swipe) -->
+        <!-- Action Buttons temporarily hidden for testing -->
+        <!-- 
         <div class="action-buttons" *ngIf="!isSubstituteUser">
-          <!-- Delete only for Teacher/Manager -->
           <div class="delete-button" 
                (click)="onDeleteButtonClick(request.id, $event)"
                (touchstart)="onDeleteTouchStart($event)"
@@ -145,23 +141,7 @@
             </div>
           </div>
         </div>
-
-        <!-- Accept/Delete Buttons for Substitute -->
-        <div class="action-buttons substitute-actions" *ngIf="isSubstituteUser">
-          <div class="accept-button" (click)="acceptAbsenceRequest(request.id); $event.stopPropagation()">
-            <div class="icon-circle accept">
-              <ion-icon name="checkmark"></ion-icon>
-            </div>
-          </div>
-          <div class="delete-button" 
-               (click)="onDeleteButtonClick(request.id, $event)"
-               (touchstart)="onDeleteTouchStart($event)"
-               style="z-index: 1000; position: relative;">
-            <div class="icon-circle">
-              <ion-icon name="close"></ion-icon>
-            </div>
-          </div>
-        </div>
+        -->
       </div>
     </div>
   </div>

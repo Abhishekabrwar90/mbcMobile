@@ -4,31 +4,51 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
 
 @Component({
   selector: 'app-absence-details-sub',
   templateUrl: './absence-details-sub.page.html',
   styleUrls: ['./absence-details-sub.page.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule, IonicModule, HeaderComponent]
 })
 export class AbsenceDetailsSubPage implements OnInit {
   
   requestId: string = '';
-  availableShiftsExpanded = true;
+  
+  // View state
+  currentView: 'job' | 'substitute' = 'substitute';
+  
+  // Expansion states
+  availableShiftsExpanded: boolean = true;
+  absenceDashboardExpanded: boolean = true;
+  
+  // Filter data
   appliedFilters: string[] = ['Bay District Schools', 'Shift Date: Newest First'];
   
-  // Mock data for the substitute information
-  substituteData = {
-    substituteName: 'Kelly Jones',
-    substituteType: 'External',
-    contactEmail: 'Kellyjones@testemail.com',
-    contactNumber: '(303) 646 6321',
+  // Mock data for the absence request
+  absenceData = {
+    timeOffType: 'SICK',
+    substitutePreference: 'INTERNAL',
+    startDate: '16/10/2024',
+    endDate: '31/10/2024',
     notes: 'Eos et earum maxime at nisi voluptatibus quis incidunt.',
+    absenceStatus: 'Pending',
+    substituteStatus: 'Filled',
     documents: [
       'FileNameUpload.pdf',
       'FileNameUpload.pdf'
     ]
+  };
+  
+  // Mock data for substitute details
+  substituteData = {
+    name: 'Kelly Jones',
+    type: 'External',
+    contactEmail: 'Kellyjones@testemail.com',
+    contactNumber: '(303) 646 6321',
+    notes: 'Eos et earum maxime at nisi voluptatibus quis incidunt.'
   };
 
   attachedDocuments = [
@@ -196,8 +216,51 @@ export class AbsenceDetailsSubPage implements OnInit {
     window.open(`tel:${this.substituteData.contactNumber}`);
   }
   
+  // Form navigation methods
+  switchToJobView() {
+    console.log('Switching to Job Details view');
+    this.currentView = 'job';
+  }
+
+  switchToSubstituteView() {
+    console.log('Switching to Substitute Details view');
+    this.currentView = 'substitute';
+  }
+
+  // Form action methods
+  onSaveChanges() {
+    console.log('Save changes clicked');
+    // Handle save logic here
+  }
+
+  onCancelAbsence() {
+    console.log('Cancel absence clicked');
+    // Handle cancellation logic here
+  }
+
   // Navigate back to dashboard
   goBack() {
     this.navController.back();
+  }
+
+  // Header actions
+  onMenuClick() {
+    console.log('Menu clicked from header');
+  }
+
+  onAccountSettingsClick() {
+    console.log('Account Settings clicked');
+  }
+
+  onAppearanceClick() {
+    console.log('Appearance clicked');
+  }
+
+  onPrivacySafetyClick() {
+    console.log('Privacy and Safety clicked');
+  }
+
+  onNotificationsClick() {
+    console.log('Notifications clicked');
   }
 }
