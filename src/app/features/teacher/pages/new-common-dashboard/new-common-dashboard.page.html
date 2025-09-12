@@ -96,6 +96,9 @@
         *ngFor="let request of absenceRequests; trackBy: trackByRequestId" 
         class="request-card"
         (click)="onCardClick(request.id)"
+        (contextmenu)="onCardLongPress(request, $event)"
+        (touchstart)="onTouchStart($event, request.id)"
+        (touchend)="onTouchEnd($event, request)"
         style="cursor: pointer; position: relative; z-index: 1;">
         
         <div class="card-content">

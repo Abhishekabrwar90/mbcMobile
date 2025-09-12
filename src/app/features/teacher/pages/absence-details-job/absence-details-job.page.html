@@ -25,11 +25,11 @@
   <div class="status-section">
     <div class="status-row">
       <span class="status-label">Absence Status</span>
-      <div class="status-badge pending-badge">Pending</div>
+      <div class="status-badge pending-badge">{{ absenceData.absenceStatus }}</div>
     </div>
     <div class="status-row">
       <span class="status-label">Substitute Status</span>
-      <div class="status-badge filled-badge">Filled</div>
+      <div class="status-badge filled-badge">{{ absenceData.substituteStatus }}</div>
     </div>
   </div>
   
@@ -44,113 +44,112 @@
     <!-- Job Details Form Fields -->
     <div class="form-section" *ngIf="currentView === 'job' && !isLoading">
       
-      <!-- Edit Mode Toggle -->
-      <div class="edit-mode-container">
-        <ion-button 
-          fill="clear" 
-          size="small" 
-          [disabled]="absenceData.absenceStatus === 'Cancelled'"
-          (click)="toggleEditMode()"
-          class="edit-toggle-btn">
-          <ion-icon [name]="isEditMode ? 'close' : 'create-outline'" slot="start"></ion-icon>
-          {{ isEditMode ? 'Cancel Edit' : 'Edit Details' }}
-        </ion-button>
-        
+      <!-- Unsaved Changes Indicator -->
+      <div class="unsaved-indicator-container">
         <div *ngIf="hasUnsavedChanges" class="unsaved-indicator">
           <ion-icon name="alert-circle" color="warning"></ion-icon>
           <span>Unsaved changes</span>
         </div>
       </div>
       
+      <!-- Time Off Type Field -->
       <div class="form-group">
         <label class="form-label">Time Off Type</label>
-        <div *ngIf="!isEditMode" class="form-input readonly">
-          <span>{{ absenceData.timeOffType }}</span>
+        <div class="form-input clickable" (click)="openTimeOffTypeSelect()">
+          <span>{{ absenceData.timeOffType || 'Select time off type' }}</span>
+          <ion-icon name="chevron-down-outline"></ion-icon>
         </div>
         <ion-select 
-          *ngIf="isEditMode"
+          #timeOffTypeSelect
           [(ngModel)]="absenceData.timeOffType"
-          (ngModelChange)="onTimeOffTypeChange($event)"
+          (ngModelChange)="onFieldChange()"
+          interface="popover"
           placeholder="Select time off type"
-          class="form-select">
+          class="hidden-select">
           <ion-select-option *ngFor="let type of timeOffTypes" [value]="type">
             {{ type }}
           </ion-select-option>
         </ion-select>
       </div>
 
+      <!-- Start Date Field -->
+      <div class="form-group">
+        <label class="form-label">Start Date</label>
+        <div class="form-input clickable" (click)="openStartDatePicker()">
+          <span>{{ getFormattedDate(absenceData.startDate) || 'Select start date' }}</span>
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <ion-datetime
+          #startDatePicker
+          [(ngModel)]="absenceData.startDate"
+          (ngModelChange)="onFieldChange()"
+          presentation="date"
+          [value]="absenceData.startDate"
+          class="hidden-datetime">
+        </ion-datetime>
+      </div>
+
+      <!-- End Date Field -->
+      <div class="form-group">
+        <label class="form-label">End Date</label>
+        <div class="form-input clickable" (click)="openEndDatePicker()">
+          <span>{{ getFormattedDate(absenceData.endDate) || 'Select end date' }}</span>
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <ion-datetime
+          #endDatePicker
+          [(ngModel)]="absenceData.endDate"
+          (ngModelChange)="onFieldChange()"
+          presentation="date"
+          [value]="absenceData.endDate"
+          class="hidden-datetime">
+        </ion-datetime>
+      </div>
+
+      <!-- Substitute Preference Field -->
       <div class="form-group">
         <label class="form-label">Substitute Preference</label>
-        <div *ngIf="!isEditMode" class="form-input readonly">
-          <span>{{ absenceData.substitutePreference }}</span>
+        <div class="form-input clickable" (click)="openSubstitutePreferenceSelect()">
+          <span>{{ absenceData.substitutePreference || 'Select preference' }}</span>
+          <ion-icon name="chevron-down-outline"></ion-icon>
         </div>
         <ion-select 
-          *ngIf="isEditMode"
+          #substitutePreferenceSelect
           [(ngModel)]="absenceData.substitutePreference"
-          (ngModelChange)="onSubstitutePreferenceChange($event)"
-          placeholder="Select substitute preference"
-          class="form-select">
+          (ngModelChange)="onFieldChange()"
+          interface="popover"
+          placeholder="Select preference"
+          class="hidden-select">
           <ion-select-option *ngFor="let pref of substitutePreferences" [value]="pref">
             {{ pref }}
           </ion-select-option>
         </ion-select>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">Start Date</label>
-        <div *ngIf="!isEditMode" class="form-input readonly">
-          <span>{{ absenceData.startDate }}</span>
-          <ion-icon name="calendar-outline"></ion-icon>
-        </div>
-        <ion-datetime
-          *ngIf="isEditMode"
-          [(ngModel)]="absenceData.startDate"
-          (ngModelChange)="onStartDateChange($event)"
-          display-format="DD/MM/YYYY"
-          picker-format="DD/MM/YYYY"
-          placeholder="Select start date"
-          class="form-datetime">
-        </ion-datetime>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">End Date</label>
-        <div *ngIf="!isEditMode" class="form-input readonly">
-          <span>{{ absenceData.endDate }}</span>
-          <ion-icon name="calendar-outline"></ion-icon>
-        </div>
-        <ion-datetime
-          *ngIf="isEditMode"
-          [(ngModel)]="absenceData.endDate"
-          (ngModelChange)="onEndDateChange($event)"
-          display-format="DD/MM/YYYY"
-          picker-format="DD/MM/YYYY"
-          placeholder="Select end date"
-          class="form-datetime">
-        </ion-datetime>
-      </div>
-
+      <!-- Notes Field -->
       <div class="form-group">
         <label class="form-label">Notes</label>
-        <div *ngIf="!isEditMode" class="form-textarea readonly">
-          <span>{{ absenceData.notes || 'No notes provided' }}</span>
+        <div class="form-textarea" (click)="openNotesTextarea()">
+          <span>{{ absenceData.notes || 'Enter notes...' }}</span>
         </div>
         <ion-textarea
-          *ngIf="isEditMode"
+          #notesTextarea
           [(ngModel)]="absenceData.notes"
-          (ngModelChange)="onNotesChange($event)"
-          placeholder="Add notes about your absence..."
+          (ngModelChange)="onFieldChange()"
+          [value]="absenceData.notes"
           rows="4"
-          class="form-textarea-input">
+          placeholder="Enter notes..."
+          class="hidden-textarea">
         </ion-textarea>
       </div>
 
+      <!-- Attached Documents -->
       <div class="form-group">
         <label class="form-label">Attached Documents</label>
         <div class="document-uploads-single-row">
           <div class="document-item" *ngFor="let doc of attachedDocuments">
             <span>{{ doc.name }}</span>
-            <img src="assets/icons/download.svg" alt="Download" class="download-icon" (click)="onDocumentDownload(doc.name)">
+            <ion-icon name="download-outline" class="download-icon" (click)="onDocumentDownload(doc.name)"></ion-icon>
           </div>
         </div>
       </div>
@@ -174,6 +173,7 @@
           <span *ngIf="!isLoading">Save Changes</span>
         </ion-button>
       </div>
+
     </div>
 
     <!-- Substitute Details Form Fields -->

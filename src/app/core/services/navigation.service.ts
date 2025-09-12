@@ -108,38 +108,33 @@ export class NavigationService {
       return;
     }
     
-    try {
-      // Navigate all roles to the new common dashboard
-      console.log(`🚀 Navigating ${role} to new common dashboard`);
-      console.log('🔍 Query params being passed:', { role: role });
-      
-      this.router.navigate(['/teacher/new-common-dashboard'], {
-        queryParams: { role: role }
-      }).then(() => {
-        console.log(`✅ Navigation to new common dashboard completed successfully for ${role}`);
-        console.log('🎯 Current URL after navigation:', this.router.url);
-      }).catch(error => {
-        console.error('❌ Navigation to new common dashboard failed:', error);
-        console.error('🔍 Navigation error details:', error);
+    // Add delay to avoid circular dependency during bootstrap
+    setTimeout(() => {
+      try {
+        // Navigate all roles to the new common dashboard
+        console.log(`🚀 Navigating ${role} to new common dashboard`);
+        console.log('🔍 Query params being passed:', { role: role });
         
-        // Force retry the navigation with a slight delay
-        setTimeout(() => {
-          console.log('🔄 Retrying navigation to new common dashboard...');
-          this.router.navigate(['/teacher/new-common-dashboard'], {
-            queryParams: { role: role }
-          }).catch(retryError => {
-            console.error('❌ Retry also failed:', retryError);
-            // Only fallback after retry fails
-            console.log('⚠️ Using fallback navigation to login');
-            this.router.navigate(['/auth/login']);
-          });
-        }, 500);
-      });
-    } catch (error) {
-      console.error('Navigation error:', error);
-      // Fallback to login if navigation fails
-      this.router.navigate(['/auth/login']);
-    }
+        this.router.navigate(['/teacher/new-common-dashboard'], {
+          queryParams: { role: role },
+          replaceUrl: true  // Replace current URL to avoid navigation stack issues
+        }).then(() => {
+          console.log(`✅ Navigation to new common dashboard completed successfully for ${role}`);
+          console.log('🎯 Current URL after navigation:', this.router.url);
+        }).catch(error => {
+          console.error('❌ Navigation to new common dashboard failed:', error);
+          console.error('🔍 Navigation error details:', error);
+          
+          // Fallback to login if navigation fails
+          console.log('⚠️ Using fallback navigation to login');
+          this.router.navigate(['/auth/login'], { replaceUrl: true });
+        });
+      } catch (error) {
+        console.error('Navigation error:', error);
+        // Fallback to login if navigation fails
+        this.router.navigate(['/auth/login'], { replaceUrl: true });
+      }
+    }, 200); // Small delay to break circular dependency
   }
 
   navigateToAuth(): void {

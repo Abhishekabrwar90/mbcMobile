@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule, AlertController, LoadingController, ToastController } from '@ionic/angular';
@@ -15,7 +15,7 @@ import { Subscription } from 'rxjs';
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, IonicModule, HeaderComponent]
 })
-export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
+export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
   
   requestId: string = '';
   
@@ -24,7 +24,6 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
   
   // Data loading and edit states
   isLoading: boolean = false;
-  isEditMode: boolean = false;
   hasUnsavedChanges: boolean = false;
   originalAbsenceData: AbsenceRequest | null = null;
   originalSubstituteData: SubstituteDetails | null = null;
@@ -34,27 +33,31 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
   
   // Dynamic data
   absenceData: AbsenceRequest = {
-    timeOffType: '',
-    substitutePreference: '',
-    startDate: '',
-    endDate: '',
-    notes: '',
+    timeOffType: 'Vacation',
+    substitutePreference: 'Internal',
+    startDate: '2024-12-20T00:00:00.000Z',
+    endDate: '2025-01-03T00:00:00.000Z',
+    notes: 'Annual vacation time with family. Will be out for a well-deserved break during the winter holidays. All lesson plans have been prepared and shared with the substitute teacher.',
     absenceStatus: 'Pending',
-    substituteStatus: 'Unfilled',
-    documents: []
+    substituteStatus: 'Filled',
+    documents: [
+      { id: '1', name: 'VacationRequest.pdf', size: 1200, url: '' },
+      { id: '2', name: 'TravelItinerary.pdf', size: 800, url: '' }
+    ]
   };
 
   substituteData: SubstituteDetails = {
-    name: '',
+    name: 'Dr. Michael Thompson',
     type: 'Internal',
-    contactEmail: '',
-    contactNumber: '',
-    notes: ''
+    contactEmail: 'michael.thompson@school.edu',
+    contactNumber: '+1 (555) 789-0123',
+    notes: 'Experienced mathematics teacher with 15+ years in education. Familiar with current curriculum and teaching methods. Available for the entire absence period.'
   };
+
   
   // Form options
-  timeOffTypes = ['SICK', 'VACATION', 'PERSONAL', 'MATERNITY', 'EMERGENCY'];
-  substitutePreferences = ['INTERNAL', 'EXTERNAL', 'NO_PREFERENCE'];
+  timeOffTypes = ['Sick', 'Vacation', 'Personal', 'Maternity', 'Emergency'];
+  substitutePreferences = ['Internal', 'External', 'No Preference'];
   
   // Expansion states
   availableShiftsExpanded: boolean = true;
@@ -156,6 +159,24 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
     }
     console.log('Initial view:', this.currentView);
     
+    // Initialize original data for change detection
+    this.originalAbsenceData = { ...this.absenceData };
+    console.log('Original data initialized:', this.originalAbsenceData);
+    
+    // Debug: Log current form data values
+    console.log('🚀 Form data at ngOnInit:');
+    console.log('  timeOffType:', this.absenceData.timeOffType);
+    console.log('  startDate:', this.absenceData.startDate);
+    console.log('  endDate:', this.absenceData.endDate);
+    console.log('  substitutePreference:', this.absenceData.substitutePreference);
+    console.log('  notes:', this.absenceData.notes);
+    
+    // Ensure form components are ready for data binding (iOS fix)
+    setTimeout(() => {
+      console.log('🔄 Re-triggering change detection for iOS');
+      this.checkForChanges();
+    }, 100);
+    
     // Subscribe to loading state
     const loadingSub = this.absenceService.loading$.subscribe(loading => {
       this.isLoading = loading;
@@ -168,6 +189,20 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
     // Check for unsaved changes before leaving
     this.setupBeforeUnloadWarning();
   }
+
+  ngAfterViewInit() {
+    // Additional iOS-specific initialization after views are ready
+    setTimeout(() => {
+      console.log('🍎 iOS AfterViewInit: Ensuring form values are properly set');
+      console.log('  Current timeOffType:', this.absenceData.timeOffType);
+      console.log('  Current startDate:', this.absenceData.startDate);
+      console.log('  Current endDate:', this.absenceData.endDate);
+      console.log('  Current substitutePreference:', this.absenceData.substitutePreference);
+      
+      // Force change detection for iOS
+      this.checkForChanges();
+    }, 200);
+  }
   
   private loadAbsenceDetails() {
     if (!this.requestId) {
@@ -177,6 +212,9 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
     }
 
     console.log('Loading absence details for request:', this.requestId);
+    
+    // Store original data after loading
+    this.originalAbsenceData = { ...this.absenceData };
     
     const absenceSub = this.absenceService.getAbsenceRequest(this.requestId).subscribe({
       next: (response) => {
@@ -196,6 +234,9 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
       error: (error) => {
         console.error('Error loading absence details:', error);
         this.showError('Failed to load absence details. Please try again.');
+        
+        // Set original data even if loading fails so change detection works
+        this.originalAbsenceData = { ...this.absenceData };
       }
     });
     this.subscriptions.add(absenceSub);
@@ -251,12 +292,10 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
   }
   
   onTaskCardClick(shiftId: number) {
-    console.log('Task card clicked:', shiftId);
     // Navigate to shift details or perform action
   }
   
   onDashboardItemMenu(itemId: number) {
-    console.log('Dashboard item menu clicked:', itemId);
     // Show action sheet or menu
   }
   
@@ -299,14 +338,14 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
   }
 
   onContactEmail() {
-    console.log('Contact email clicked');
-    // Open email app with pre-filled email
+    console.log('Contact email clicked:', this.substituteData.contactEmail);
+    // Open email app  
     window.location.href = `mailto:${this.substituteData.contactEmail}`;
   }
 
   onContactNumber() {
-    console.log('Contact number clicked');
-    // Open phone app with pre-filled number
+    console.log('Contact number clicked:', this.substituteData.contactNumber);
+    // Open phone app
     window.location.href = `tel:${this.substituteData.contactNumber}`;
   }
   
@@ -375,7 +414,6 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
           this.absenceData = { ...response.data };
           this.originalAbsenceData = { ...response.data };
           this.hasUnsavedChanges = false;
-          this.isEditMode = false;
           
           await this.showSuccess('Changes saved successfully');
           console.log('Absence updated successfully:', response.data);
@@ -490,42 +528,66 @@ export class AbsenceDetailsJobPage implements OnInit, OnDestroy {
   
   // Form field change handlers
   onFieldChange() {
+    console.log('Field changed, checking for changes...');
+    console.log('Current absenceData:', this.absenceData);
+    console.log('Original absenceData:', this.originalAbsenceData);
     this.hasUnsavedChanges = this.checkForChanges();
+    console.log('Has unsaved changes:', this.hasUnsavedChanges);
+  }
+
+  // Compare function for ion-select to ensure proper value binding
+  compareWith = (o1: any, o2: any) => {
+    return o1 === o2;
   }
   
-  onNotesChange(value: string) {
-    this.absenceData.notes = value;
-    this.onFieldChange();
-  }
-  
-  onTimeOffTypeChange(value: string) {
-    this.absenceData.timeOffType = value;
-    this.onFieldChange();
-  }
-  
-  onSubstitutePreferenceChange(value: string) {
-    this.absenceData.substitutePreference = value;
-    this.onFieldChange();
-  }
-  
-  onStartDateChange(value: string) {
-    this.absenceData.startDate = value;
-    this.onFieldChange();
-  }
-  
-  onEndDateChange(value: string) {
-    this.absenceData.endDate = value;
-    this.onFieldChange();
-  }
-  
-  toggleEditMode() {
-    this.isEditMode = !this.isEditMode;
+  // Date formatting function to display dates like in Figma
+  getFormattedDate(dateString: string): string {
+    if (!dateString) return '';
     
-    if (!this.isEditMode && this.hasUnsavedChanges) {
-      // Reset to original data if cancelling edit
-      this.resetToOriginalData();
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    
+    return `${day}/${month}/${year}`;
+  }
+  
+  // Methods to open the hidden ionic components
+  openTimeOffTypeSelect() {
+    const select = document.querySelector('#timeOffTypeSelect') as any;
+    if (select) {
+      select.click();
     }
   }
+  
+  openStartDatePicker() {
+    const datetime = document.querySelector('#startDatePicker') as any;
+    if (datetime) {
+      datetime.click();
+    }
+  }
+  
+  openEndDatePicker() {
+    const datetime = document.querySelector('#endDatePicker') as any;
+    if (datetime) {
+      datetime.click();
+    }
+  }
+  
+  openSubstitutePreferenceSelect() {
+    const select = document.querySelector('#substitutePreferenceSelect') as any;
+    if (select) {
+      select.click();
+    }
+  }
+  
+  openNotesTextarea() {
+    const textarea = document.querySelector('#notesTextarea') as any;
+    if (textarea) {
+      textarea.setFocus();
+    }
+  }
+  
   
   private checkForChanges(): boolean {
     if (!this.originalAbsenceData) return false;

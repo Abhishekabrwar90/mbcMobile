@@ -6,6 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { AbsenceRequestService, DashboardAbsenceRequest } from '../../../../core/services/absence-request.service';
+import { AbsenceFormDataService } from '../../../../core/services/absence-form-data.service';
 import { addIcons } from 'ionicons';
 import { speedometerOutline, chatbubbleOutline, helpCircleOutline, people } from 'ionicons/icons';
 
@@ -104,7 +105,8 @@ export class NewCommonDashboardPage implements OnInit {
     private toastController: ToastController,
     private actionSheetController: ActionSheetController,
     private http: HttpClient,
-    private absenceRequestService: AbsenceRequestService
+    private absenceRequestService: AbsenceRequestService,
+    private absenceFormDataService: AbsenceFormDataService
   ) {
     addIcons({ speedometerOutline, chatbubbleOutline, helpCircleOutline, people });
   }
@@ -226,6 +228,42 @@ export class NewCommonDashboardPage implements OnInit {
     this.router.navigate(['/teacher/absence-request-form']);
   }
 
+  /**
+   * Create absence request with smart defaults
+   */
+  private createAbsenceRequestWithSmartDefaults(): void {
+    console.log('Creating absence request with smart defaults');
+    
+    const smartPreset = this.absenceFormDataService.createSmartDefaults();
+    this.absenceFormDataService.setFormPreset(smartPreset);
+    
+    this.router.navigate(['/teacher/absence-request-form']);
+  }
+
+  /**
+   * Create absence request for specific type
+   */
+  private createAbsenceRequestForType(timeOffType: string): void {
+    console.log('Creating absence request for type:', timeOffType);
+    
+    const typePreset = this.absenceFormDataService.createPresetForType(timeOffType);
+    this.absenceFormDataService.setFormPreset(typePreset);
+    
+    this.router.navigate(['/teacher/absence-request-form']);
+  }
+
+  /**
+   * Create blank absence request
+   */
+  private createBlankAbsenceRequest(): void {
+    console.log('Creating blank absence request');
+    
+    // Clear any existing presets
+    this.absenceFormDataService.clearFormPreset();
+    
+    this.router.navigate(['/teacher/absence-request-form']);
+  }
+
   // Get status display text and class
   getStatusText(status: string): string {
     switch (status) {
@@ -306,10 +344,6 @@ export class NewCommonDashboardPage implements OnInit {
 
   // Card actions
   onCardClick(requestId: string) {
-    console.log('🚀 CARD CLICKED! ID:', requestId);
-    console.log('🚀 CURRENT ROUTE:', this.router.url);
-    alert('Card clicked! ID: ' + requestId);
-    
     // Navigate to absence details (job perspective)
     this.router.navigate(['/teacher/absence-details-job'], {
       queryParams: { id: requestId }
@@ -326,52 +360,180 @@ export class NewCommonDashboardPage implements OnInit {
     });
   }
 
-  // Touch event handlers for swipe-to-delete
+  /**
+   * Handle long press on card to show context menu
+   */
+  async onCardLongPress(request: DashboardAbsenceRequest, event: Event) {
+    event.stopPropagation();
+    event.preventDefault();
+    
+    const actionSheet = await this.actionSheetController.create({
+      header: `${request.type} Request Options`,
+      buttons: [
+        {
+          text: '👁️ View Details',
+          icon: 'eye-outline',
+          handler: () => {
+            this.onCardClick(request.id);
+          }
+        },
+        {
+          text: '📋 Copy Request',
+          icon: 'copy-outline',
+          handler: () => {
+            this.copyAbsenceRequest(request);
+          }
+        },
+        {
+          text: '🗑️ Delete Request',
+          icon: 'trash-outline',
+          role: 'destructive',
+          handler: () => {
+            this.deleteAbsenceRequest(request.id);
+          }
+        },
+        {
+          text: 'Cancel',
+          icon: 'close',
+          role: 'cancel'
+        }
+      ]
+    });
+
+    await actionSheet.present();
+  }
+
+  /**
+   * Copy an existing absence request
+   */
+  private copyAbsenceRequest(request: DashboardAbsenceRequest): void {
+    console.log('Copying absence request:', request);
+    
+    const copyPreset = this.absenceFormDataService.createPresetFromAbsenceRequest(request);
+    this.absenceFormDataService.setFormPreset(copyPreset);
+    
+    this.router.navigate(['/teacher/absence-request-form']);
+  }
+
+
+  /**
+   * Show toast message
+   */
+  private async showToast(message: string, color: string = 'success'): Promise<void> {
+    const toast = await this.toastController.create({
+      message,
+      duration: 2000,
+      position: 'top',
+      color
+    });
+    await toast.present();
+  }
+
+  // Touch event handlers for swipe-to-delete and long press
+  private touchStartTime = 0;
+  private longPressTimeout: any = null;
+  
   onTouchStart(event: TouchEvent, cardId: string) {
     console.log('🔵 Touch start on card:', cardId);
     this.touchStartX = event.touches[0].clientX;
     this.touchStartY = event.touches[0].clientY;
-    this.isDragging = true;
+    this.isDragging = false;
     this.currentCardId = cardId;
+    this.touchStartTime = Date.now();
+    
+    // Set up long press detection
+    this.longPressTimeout = setTimeout(() => {
+      if (!this.isDragging) {
+        const request = this.absenceRequests.find(req => req.id === cardId);
+        if (request) {
+          this.onCardLongPress(request, event as any);
+        }
+      }
+    }, 500); // 500ms for long press
+    
     // Don't prevent default to allow vertical scrolling
   }
 
-  onTouchMove(event: TouchEvent, cardId: string) {
-    if (!this.isDragging || this.currentCardId !== cardId) return;
+  onTouchEnd(event: TouchEvent, request: DashboardAbsenceRequest) {
+    // Clear long press timeout
+    if (this.longPressTimeout) {
+      clearTimeout(this.longPressTimeout);
+      this.longPressTimeout = null;
+    }
     
-    const touchX = event.touches[0].clientX;
-    const touchY = event.touches[0].clientY;
-    const deltaX = this.touchStartX - touchX;
-    const deltaY = Math.abs(this.touchStartY - touchY);
+    const touchDuration = Date.now() - this.touchStartTime;
+    
+    // If it was a short tap and not dragging, treat as regular click
+    if (touchDuration < 500 && !this.isDragging) {
+      // Let the click event handle navigation
+    }
+    
+    // Handle swipe-to-delete functionality
+    if (this.isDragging && this.currentCardId === request.id) {
+      const transform = this.cardTransforms.get(request.id) || 0;
+      if (transform >= 40) {
+        this.swipedCards.add(request.id);
+      } else {
+        this.swipedCards.delete(request.id);
+        this.cardTransforms.set(request.id, 0);
+      }
+      
+      this.currentCardId = '';
+    }
+    
+    this.isDragging = false;
+  }
+
+  onTouchMove(event: TouchEvent, cardId: string) {
+    if (this.currentCardId !== cardId) return;
+    
+    const currentTouchX = event.touches[0].clientX;
+    const currentTouchY = event.touches[0].clientY;
+    const moveDeltaX = Math.abs(currentTouchX - this.touchStartX);
+    const moveDeltaY = Math.abs(currentTouchY - this.touchStartY);
+    
+    // If user moved finger significantly, cancel long press and enable dragging
+    if (moveDeltaX > 10 || moveDeltaY > 10) {
+      if (this.longPressTimeout) {
+        clearTimeout(this.longPressTimeout);
+        this.longPressTimeout = null;
+      }
+      this.isDragging = true;
+    }
+    
+    if (!this.isDragging) return;
+    
+    const swipeDeltaX = this.touchStartX - currentTouchX;
+    const swipeDeltaY = Math.abs(this.touchStartY - currentTouchY);
     
     // Only allow horizontal swipes for card actions
-    if (deltaY > 50) {
+    if (swipeDeltaY > 50) {
       // Allow vertical scrolling
       return;
     }
     
     // Only prevent default for very significant horizontal swipes to preserve clicks
-    if (Math.abs(deltaX) > 10) {
+    if (Math.abs(swipeDeltaX) > 10) {
       event.preventDefault();
     }
     
     // Close other cards first (single card swipe)
     this.closeOtherCards(cardId);
     
-    if (deltaX > 0) { // Swiping left
-      const transform = Math.min(deltaX, 80);
+    if (swipeDeltaX > 0) { // Swiping left
+      const transform = Math.min(swipeDeltaX, 80);
       this.cardTransforms.set(cardId, transform);
-      console.log('🟠 Swiping left:', cardId, 'deltaX:', deltaX, 'transform:', transform);
+      console.log('🟠 Swiping left:', cardId, 'deltaX:', swipeDeltaX, 'transform:', transform);
       if (transform >= 40) {
         this.swipedCards.add(cardId);
         console.log('✅ Card swiped left - DELETE BUTTON SHOULD SHOW:', cardId);
       } else {
         this.swipedCards.delete(cardId);
       }
-    } else if (deltaX < 0) { // Swiping right
-      const transform = Math.max(deltaX, -80);
+    } else if (swipeDeltaX < 0) { // Swiping right
+      const transform = Math.max(swipeDeltaX, -80);
       this.cardTransforms.set(cardId, transform);
-      console.log('🟡 Swiping right:', cardId, 'deltaX:', deltaX, 'transform:', transform);
+      console.log('🟡 Swiping right:', cardId, 'deltaX:', swipeDeltaX, 'transform:', transform);
       if (transform <= -40) {
         this.swipedCards.delete(cardId);
         console.log('🔴 Card swiped right - CLOSING:', cardId);
@@ -379,20 +541,6 @@ export class NewCommonDashboardPage implements OnInit {
     }
   }
 
-  onTouchEnd(event: TouchEvent, cardId: string) {
-    if (!this.isDragging || this.currentCardId !== cardId) return;
-    
-    const transform = this.cardTransforms.get(cardId) || 0;
-    if (transform >= 40) {
-      this.swipedCards.add(cardId);
-    } else {
-      this.swipedCards.delete(cardId);
-      this.cardTransforms.set(cardId, 0);
-    }
-    
-    this.isDragging = false;
-    this.currentCardId = '';
-  }
 
   // Close other cards when swiping a new one
   private closeOtherCards(currentCardId: string) {

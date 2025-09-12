@@ -7,6 +7,7 @@ import { addIcons } from 'ionicons';
 import { chevronBack, menuOutline, chevronDown, downloadOutline, addOutline, calendarOutline, timeOutline } from 'ionicons/icons';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { AbsenceRequestService } from '../../../../core/services/absence-request.service';
+import { AbsenceFormDataService, AbsenceFormPreset } from '../../../../core/services/absence-form-data.service';
 
 interface FileAttachment {
   id: string;
@@ -95,7 +96,8 @@ export class AbsenceRequestFormPage implements OnInit {
     private navController: NavController,
     private absenceRequestService: AbsenceRequestService,
     private alertController: AlertController,
-    private toastController: ToastController
+    private toastController: ToastController,
+    private absenceFormDataService: AbsenceFormDataService
   ) {
     addIcons({ chevronBack, menuOutline, chevronDown, downloadOutline, addOutline, calendarOutline, timeOutline });
   }
@@ -105,6 +107,93 @@ export class AbsenceRequestFormPage implements OnInit {
     console.log('Component initialized successfully');
     console.log('Current step:', this.currentStep);
     console.log('Date constraints - Min:', this.minDateISO, 'Max:', this.maxDateISO);
+    
+    // Check for preset data from dashboard navigation
+    this.applyFormPresets();
+  }
+
+  /**
+   * Apply form presets if available from dashboard navigation
+   */
+  private applyFormPresets(): void {
+    const preset = this.absenceFormDataService.getAndClearFormPreset();
+    
+    if (preset) {
+      console.log('📋 Applying form preset from dashboard:', preset);
+      
+      // Apply preset values to form data
+      if (preset.timeOffType) {
+        this.formData.timeOffType = preset.timeOffType.toUpperCase();
+      }
+      
+      if (preset.startDate) {
+        this.formData.startDateISO = new Date(preset.startDate).toISOString().split('T')[0];
+        this.formData.startDate = this.formatDateForDisplay(preset.startDate);
+      }
+      
+      if (preset.endDate) {
+        this.formData.endDateISO = new Date(preset.endDate).toISOString().split('T')[0];
+        this.formData.endDate = this.formatDateForDisplay(preset.endDate);
+      }
+      
+      if (preset.substitutePreference) {
+        this.formData.substitutePreference = preset.substitutePreference.toUpperCase();
+      }
+      
+      if (preset.notes) {
+        this.formData.notes = preset.notes;
+      }
+      
+      // Show toast to indicate values were pre-populated
+      if (preset.fromDashboard) {
+        this.showPresetAppliedToast(preset);
+      }
+      
+      console.log('✅ Form preset applied successfully:', this.formData);
+    } else {
+      console.log('ℹ️ No form preset found, using default values');
+    }
+  }
+
+  /**
+   * Show toast notification that values were pre-populated
+   */
+  private async showPresetAppliedToast(preset: AbsenceFormPreset): Promise<void> {
+    const action = preset.dashboardContext?.action || 'preset';
+    let message = '';
+    
+    switch (action) {
+      case 'copy':
+        message = '📋 Form pre-filled from copied request';
+        break;
+      case 'new':
+        message = '🎯 Form pre-filled with smart defaults';
+        break;
+      default:
+        message = '✨ Form pre-filled from dashboard';
+    }
+    
+    const toast = await this.toastController.create({
+      message,
+      duration: 2000,
+      position: 'top',
+      color: 'success'
+    });
+    
+    await toast.present();
+  }
+
+  /**
+   * Format date for display in the form
+   */
+  private formatDateForDisplay(dateString: string): string {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      weekday: 'short',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
   }
 
 
