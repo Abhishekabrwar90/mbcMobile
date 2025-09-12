@@ -344,7 +344,7 @@ export class NewCommonDashboardPage implements OnInit {
 
   // Card actions
   onCardClick(requestId: string) {
-    // Navigate to absence details (job perspective)
+    // Navigate to absence details (job perspective) with the request data
     this.router.navigate(['/teacher/absence-details-job'], {
       queryParams: { id: requestId }
     }).then(success => {
@@ -356,7 +356,7 @@ export class NewCommonDashboardPage implements OnInit {
       }
     }).catch(error => {
       console.error('🚨 Navigation error:', error);
-      alert('Navigation error: ' + error);
+      this.showToast('Navigation error occurred', 'danger');
     });
   }
 

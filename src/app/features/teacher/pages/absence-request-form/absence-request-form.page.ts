@@ -95,6 +95,10 @@ export class AbsenceRequestFormPage implements OnInit {
   showImageViewer: boolean = false;
   currentViewingFile: FileAttachment | null = null;
 
+  // Edit mode tracking
+  isEditMode: boolean = false;
+  editingRequestId: string | null = null;
+
   constructor(
     private router: Router,
     private navController: NavController,
@@ -148,6 +152,13 @@ export class AbsenceRequestFormPage implements OnInit {
       if (preset.notes) {
         this.formData.notes = preset.notes;
       }
+
+      // Check if we're in edit mode
+      if (preset.dashboardContext?.action === 'edit' && preset.dashboardContext?.requestId) {
+        this.isEditMode = true;
+        this.editingRequestId = preset.dashboardContext.requestId;
+        console.log('📝 Entering edit mode for request:', this.editingRequestId);
+      }
       
       // Show toast to indicate values were pre-populated
       if (preset.fromDashboard) {
@@ -170,6 +181,9 @@ export class AbsenceRequestFormPage implements OnInit {
     switch (action) {
       case 'copy':
         message = '📋 Form pre-filled from copied request';
+        break;
+      case 'edit':
+        message = '✏️ Editing existing absence request';
         break;
       case 'new':
         message = '🎯 Form pre-filled with smart defaults';
@@ -245,12 +259,26 @@ export class AbsenceRequestFormPage implements OnInit {
   async submitAbsenceRequest() {
     console.log('🚀 submitAbsenceRequest called');
     console.log('🚀 Form data being submitted:', this.formData);
+    console.log('🚀 Attached files:', this.attachedFiles);
     console.log('🚀 Current router URL:', this.router.url);
     
     try {
-      // Add the absence request to the service
-      const newRequest = this.absenceRequestService.addAbsenceRequest(this.formData);
-      console.log('✅ Absence request submitted successfully:', newRequest);
+      // Include attachments in form data
+      const formDataWithAttachments = {
+        ...this.formData,
+        attachedFiles: this.attachedFiles
+      };
+      
+      let result;
+      if (this.isEditMode && this.editingRequestId) {
+        // Update existing request
+        result = this.absenceRequestService.updateAbsenceRequest(this.editingRequestId, formDataWithAttachments);
+        console.log('✅ Absence request updated successfully:', result);
+      } else {
+        // Add new absence request
+        result = this.absenceRequestService.addAbsenceRequest(formDataWithAttachments);
+        console.log('✅ Absence request submitted successfully:', result);
+      }
       
       // IMMEDIATE navigation - no waiting for toast
       console.log('🏠 Navigating to dashboard IMMEDIATELY...');
@@ -265,8 +293,9 @@ export class AbsenceRequestFormPage implements OnInit {
         if (navigationResult) {
           console.log('✅ Standard navigation successful');
           // Show quick success message after navigation
+          const successMessage = this.isEditMode ? '✅ Request updated!' : '✅ Request submitted!';
           const toast = await this.toastController.create({
-            message: '✅ Request submitted!',
+            message: successMessage,
             duration: 1500,
             position: 'top',
             color: 'success'
@@ -286,8 +315,9 @@ export class AbsenceRequestFormPage implements OnInit {
           console.log('✅ NavController navigation successful');
           
           // Show success message
+          const successMessage = this.isEditMode ? '✅ Request updated!' : '✅ Request submitted!';
           const toast = await this.toastController.create({
-            message: '✅ Request submitted!',
+            message: successMessage,
             duration: 1500,
             position: 'top',
             color: 'success'

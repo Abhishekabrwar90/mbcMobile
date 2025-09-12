@@ -17,6 +17,15 @@ export interface DashboardAbsenceRequest {
   classification?: string;
   substitutePreference?: string;
   notes?: string;
+  attachments?: FileAttachment[];
+}
+
+export interface FileAttachment {
+  id: string;
+  name: string;
+  size: string;
+  data?: string;
+  mimeType?: string;
 }
 
 @Injectable({
@@ -152,7 +161,8 @@ export class AbsenceRequestService {
       position: formData.position || 'Teacher',
       classification: formData.classification || 'Full-time',
       substitutePreference: formData.substitutePreference || 'Internal',
-      notes: formData.notes || 'No additional notes provided'
+      notes: formData.notes || 'No additional notes provided',
+      attachments: formData.attachedFiles || []
     };
 
     // Add to the beginning of the array (newest first)
@@ -197,6 +207,57 @@ export class AbsenceRequestService {
     
     console.warn(`⚠️ Absence request ${id} not found for status update`);
     return false;
+  }
+
+  /**
+   * Update an existing absence request with new data
+   */
+  updateAbsenceRequest(id: string, updatedData: any): DashboardAbsenceRequest | null {
+    const currentRequests = this.getCurrentAbsenceRequests();
+    const requestIndex = currentRequests.findIndex(request => request.id === id);
+    
+    if (requestIndex !== -1) {
+      // Convert form data to dashboard request format
+      const updatedRequest: DashboardAbsenceRequest = {
+        ...currentRequests[requestIndex], // Keep existing data
+        type: updatedData.timeOffType || currentRequests[requestIndex].type,
+        startDate: updatedData.startDate || currentRequests[requestIndex].startDate,
+        endDate: updatedData.endDate || currentRequests[requestIndex].endDate,
+        substitutePreference: updatedData.substitutePreference || currentRequests[requestIndex].substitutePreference,
+        notes: updatedData.notes || currentRequests[requestIndex].notes,
+        leaveDate: updatedData.startDate || currentRequests[requestIndex].leaveDate, // Update display date
+        // Calculate leave days if dates changed
+        leaveDays: this.calculateLeaveDays(updatedData.startDate, updatedData.endDate) || currentRequests[requestIndex].leaveDays
+      };
+
+      const updatedRequests = [...currentRequests];
+      updatedRequests[requestIndex] = updatedRequest;
+      this.absenceRequestsSubject.next(updatedRequests);
+      
+      console.log('✅ Absence request updated successfully:', updatedRequest);
+      return updatedRequest;
+    }
+    
+    console.error(`❌ Request with id ${id} not found for update`);
+    return null;
+  }
+
+  /**
+   * Calculate number of leave days between two dates
+   */
+  private calculateLeaveDays(startDate?: string, endDate?: string): number {
+    if (!startDate || !endDate) return 1;
+    
+    try {
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const diffTime = Math.abs(end.getTime() - start.getTime());
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // Include both start and end days
+      return diffDays;
+    } catch (error) {
+      console.error('Error calculating leave days:', error);
+      return 1;
+    }
   }
 
   /**

@@ -9,6 +9,8 @@ export interface AbsenceRequest {
   substitutePreference: string;
   startDate: string;
   endDate: string;
+  startDateISO?: string;
+  endDateISO?: string;
   notes: string;
   absenceStatus: 'Pending' | 'Approved' | 'Denied' | 'Cancelled';
   substituteStatus: 'Filled' | 'Unfilled' | 'Not Required';

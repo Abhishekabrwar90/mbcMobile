@@ -1,11 +1,12 @@
-import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { IonicModule, AlertController, LoadingController, ToastController } from '@ionic/angular';
+import { IonicModule, AlertController, LoadingController, ToastController, IonSelect, IonDatetime, IonTextarea } from '@ionic/angular';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { AbsenceService, AbsenceRequest, SubstituteDetails } from '../../services/absence.service';
+import { AbsenceRequestService, DashboardAbsenceRequest, FileAttachment } from '../../../../core/services/absence-request.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -16,6 +17,12 @@ import { Subscription } from 'rxjs';
   imports: [CommonModule, FormsModule, ReactiveFormsModule, IonicModule, HeaderComponent]
 })
 export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
+  
+  @ViewChild('timeOffTypeSelect') timeOffTypeSelect!: IonSelect;
+  @ViewChild('startDatePicker') startDatePicker!: IonDatetime;
+  @ViewChild('endDatePicker') endDatePicker!: IonDatetime;
+  @ViewChild('substitutePreferenceSelect') substitutePreferenceSelect!: IonSelect;
+  @ViewChild('notesTextarea') notesTextarea!: IonTextarea;
   
   requestId: string = '';
   
@@ -139,6 +146,7 @@ export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
     private route: ActivatedRoute,
     private navController: NavController,
     private absenceService: AbsenceService,
+    private absenceRequestService: AbsenceRequestService,
     private alertController: AlertController,
     private loadingController: LoadingController,
     private toastController: ToastController
@@ -213,33 +221,123 @@ export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
 
     console.log('Loading absence details for request:', this.requestId);
     
-    // Store original data after loading
-    this.originalAbsenceData = { ...this.absenceData };
+    // Get the actual absence request data
+    const dashboardRequest = this.absenceRequestService.getAbsenceRequestById(this.requestId);
     
-    const absenceSub = this.absenceService.getAbsenceRequest(this.requestId).subscribe({
-      next: (response) => {
-        if (response.success && response.data) {
-          this.absenceData = { ...response.data };
-          this.originalAbsenceData = { ...response.data };
-          console.log('Absence data loaded:', this.absenceData);
-          
-          // Load substitute details if this is a substitute view
-          if (this.currentView === 'substitute') {
-            this.loadSubstituteDetails();
-          }
-        } else {
-          this.showError(response.message || 'Failed to load absence details');
-        }
-      },
-      error: (error) => {
-        console.error('Error loading absence details:', error);
-        this.showError('Failed to load absence details. Please try again.');
-        
-        // Set original data even if loading fails so change detection works
-        this.originalAbsenceData = { ...this.absenceData };
-      }
-    });
-    this.subscriptions.add(absenceSub);
+    if (dashboardRequest) {
+      console.log('✅ Found absence request:', dashboardRequest);
+      
+      // Convert dashboard request to absence data format
+      this.absenceData = {
+        timeOffType: dashboardRequest.type || 'Vacation',
+        substitutePreference: dashboardRequest.substitutePreference || 'Internal',
+        startDate: dashboardRequest.startDate || new Date().toISOString(),
+        endDate: dashboardRequest.endDate || new Date().toISOString(),
+        startDateISO: this.convertToISODate(dashboardRequest.startDate),
+        endDateISO: this.convertToISODate(dashboardRequest.endDate),
+        notes: dashboardRequest.notes || '',
+        absenceStatus: this.mapStatusToAbsenceStatus(dashboardRequest.status),
+        substituteStatus: dashboardRequest.substitute === 'Filled' ? 'Filled' : 'Unfilled',
+        documents: this.convertAttachmentsToDocuments(dashboardRequest.attachments || [])
+      };
+      
+      // Store original data for change detection
+      this.originalAbsenceData = { ...this.absenceData };
+      console.log('✅ Absence data populated:', this.absenceData);
+      
+      // Force change detection for iOS
+      setTimeout(() => {
+        this.checkForChanges();
+      }, 100);
+      
+    } else {
+      console.error('❌ Absence request not found:', this.requestId);
+      this.showError('Absence request not found');
+    }
+  }
+
+  /**
+   * Map dashboard status to absence status format
+   */
+  private mapStatusToAbsenceStatus(status: 'approved' | 'pending' | 'denied' | 'cancelled'): 'Pending' | 'Approved' | 'Denied' | 'Cancelled' {
+    switch (status) {
+      case 'approved': return 'Approved';
+      case 'pending': return 'Pending';
+      case 'denied': return 'Denied';
+      case 'cancelled': return 'Cancelled';
+      default: return 'Pending';
+    }
+  }
+
+  /**
+   * Convert FileAttachment[] to AttachedDocument[] format
+   */
+  private convertAttachmentsToDocuments(attachments: FileAttachment[]) {
+    return attachments.map(attachment => ({
+      id: attachment.id,
+      name: attachment.name,
+      size: this.parseFileSize(attachment.size),
+      url: attachment.data || '', // Base64 data or URL
+      type: attachment.mimeType || 'application/octet-stream'
+    }));
+  }
+
+  /**
+   * Parse file size string to number (in bytes)
+   */
+  private parseFileSize(sizeString: string): number {
+    const match = sizeString.match(/(\d+\.?\d*)\s*(MB|KB|bytes?)/i);
+    if (!match) return 0;
+    
+    const value = parseFloat(match[1]);
+    const unit = match[2].toUpperCase();
+    
+    switch (unit) {
+      case 'MB': return Math.round(value * 1024 * 1024);
+      case 'KB': return Math.round(value * 1024);
+      default: return Math.round(value);
+    }
+  }
+
+  /**
+   * Convert date string to ISO format for input[type="date"]
+   */
+  private convertToISODate(dateString?: string): string {
+    if (!dateString) return new Date().toISOString().split('T')[0];
+    
+    // Try to parse the date string (could be in various formats)
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) {
+      return new Date().toISOString().split('T')[0];
+    }
+    
+    return date.toISOString().split('T')[0];
+  }
+
+  /**
+   * Handle date input changes
+   */
+  onDateChange(type: 'start' | 'end', isoDate: string) {
+    console.log(`📅 ${type} date changed to:`, isoDate);
+    
+    if (type === 'start') {
+      this.absenceData.startDate = new Date(isoDate).toISOString();
+      this.absenceData.startDateISO = isoDate;
+    } else {
+      this.absenceData.endDate = new Date(isoDate).toISOString();
+      this.absenceData.endDateISO = isoDate;
+    }
+    
+    this.onFieldChange();
+  }
+
+  /**
+   * Load substitute details if needed
+   */
+  private loadSubstituteDetailsIfNeeded() {
+    if (this.currentView === 'substitute') {
+      this.loadSubstituteDetails();
+    }
   }
   
   private loadSubstituteDetails() {
@@ -337,6 +435,7 @@ export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
     }
   }
 
+
   onContactEmail() {
     console.log('Contact email clicked:', this.substituteData.contactEmail);
     // Open email app  
@@ -381,7 +480,7 @@ export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
   }
   
   async onSaveChanges() {
-    console.log('Save changes clicked');
+    console.log('💾 Save changes clicked');
     
     if (!this.hasUnsavedChanges) {
       this.showInfo('No changes to save');
@@ -398,36 +497,46 @@ export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
     });
     await loading.present();
     
-    const saveData = {
-      timeOffType: this.absenceData.timeOffType,
-      substitutePreference: this.absenceData.substitutePreference,
-      startDate: this.absenceData.startDate,
-      endDate: this.absenceData.endDate,
-      notes: this.absenceData.notes
-    };
-    
-    const saveSub = this.absenceService.updateAbsenceRequest(this.requestId, saveData).subscribe({
-      next: async (response) => {
-        await loading.dismiss();
+    try {
+      const saveData = {
+        timeOffType: this.absenceData.timeOffType,
+        substitutePreference: this.absenceData.substitutePreference,
+        startDate: this.absenceData.startDate,
+        endDate: this.absenceData.endDate,
+        notes: this.absenceData.notes
+      };
+      
+      console.log('💾 Saving data:', saveData);
+      
+      // Use the new AbsenceRequestService
+      const updatedRequest = this.absenceRequestService.updateAbsenceRequest(this.requestId, saveData);
+      
+      await loading.dismiss();
+      
+      if (updatedRequest) {
+        // Update the local data with the saved values
+        this.absenceData = {
+          ...this.absenceData,
+          timeOffType: updatedRequest.type,
+          substitutePreference: updatedRequest.substitutePreference || this.absenceData.substitutePreference,
+          startDate: updatedRequest.startDate || this.absenceData.startDate,
+          endDate: updatedRequest.endDate || this.absenceData.endDate,
+          notes: updatedRequest.notes || this.absenceData.notes
+        };
         
-        if (response.success && response.data) {
-          this.absenceData = { ...response.data };
-          this.originalAbsenceData = { ...response.data };
-          this.hasUnsavedChanges = false;
-          
-          await this.showSuccess('Changes saved successfully');
-          console.log('Absence updated successfully:', response.data);
-        } else {
-          await this.showError(response.message || 'Failed to save changes');
-        }
-      },
-      error: async (error) => {
-        await loading.dismiss();
-        console.error('Error saving changes:', error);
-        await this.showError('Failed to save changes. Please try again.');
+        this.originalAbsenceData = { ...this.absenceData };
+        this.hasUnsavedChanges = false;
+        
+        await this.showSuccess('Changes saved successfully');
+        console.log('✅ Absence updated successfully:', updatedRequest);
+      } else {
+        await this.showError('Failed to save changes');
       }
-    });
-    this.subscriptions.add(saveSub);
+    } catch (error) {
+      await loading.dismiss();
+      console.error('❌ Error saving changes:', error);
+      await this.showError('Failed to save changes. Please try again.');
+    }
   }
   
   async onCancelAbsence() {
@@ -554,37 +663,39 @@ export class AbsenceDetailsJobPage implements OnInit, AfterViewInit, OnDestroy {
   
   // Methods to open the hidden ionic components
   openTimeOffTypeSelect() {
-    const select = document.querySelector('#timeOffTypeSelect') as any;
-    if (select) {
-      select.click();
+    console.log('🔽 Opening time off type select');
+    if (this.timeOffTypeSelect) {
+      this.timeOffTypeSelect.open();
     }
   }
   
   openStartDatePicker() {
-    const datetime = document.querySelector('#startDatePicker') as any;
-    if (datetime) {
-      datetime.click();
+    console.log('📅 Opening start date picker');
+    if (this.startDatePicker) {
+      // For ion-datetime, we need to trigger the confirm method
+      (this.startDatePicker as any).open();
     }
   }
   
   openEndDatePicker() {
-    const datetime = document.querySelector('#endDatePicker') as any;
-    if (datetime) {
-      datetime.click();
+    console.log('📅 Opening end date picker');
+    if (this.endDatePicker) {
+      // For ion-datetime, we need to trigger the confirm method
+      (this.endDatePicker as any).open();
     }
   }
   
   openSubstitutePreferenceSelect() {
-    const select = document.querySelector('#substitutePreferenceSelect') as any;
-    if (select) {
-      select.click();
+    console.log('🔽 Opening substitute preference select');
+    if (this.substitutePreferenceSelect) {
+      this.substitutePreferenceSelect.open();
     }
   }
   
   openNotesTextarea() {
-    const textarea = document.querySelector('#notesTextarea') as any;
-    if (textarea) {
-      textarea.setFocus();
+    console.log('📝 Opening notes textarea');
+    if (this.notesTextarea) {
+      this.notesTextarea.setFocus();
     }
   }
   

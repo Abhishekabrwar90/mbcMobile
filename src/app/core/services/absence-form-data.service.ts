@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { DashboardAbsenceRequest } from './absence-request.service';
 
 export interface AbsenceFormPreset {
   timeOffType?: string;
@@ -145,6 +146,26 @@ export class AbsenceFormDataService {
       fromDashboard: true,
       dashboardContext: {
         action: 'new'
+      }
+    };
+  }
+
+  /**
+   * Create preset for editing an existing absence request
+   */
+  createPresetForEditing(request: DashboardAbsenceRequest): AbsenceFormPreset {
+    console.log('✏️ Creating preset for editing absence request:', request);
+    
+    return {
+      timeOffType: request.type || '',
+      startDate: request.startDate || '',
+      endDate: request.endDate || '',
+      substitutePreference: request.substitutePreference || '',
+      notes: request.notes || '',
+      fromDashboard: true,
+      dashboardContext: {
+        requestId: request.id,
+        action: 'edit'
       }
     };
   }

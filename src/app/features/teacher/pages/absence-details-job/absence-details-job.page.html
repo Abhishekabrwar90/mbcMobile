@@ -55,92 +55,75 @@
       <!-- Time Off Type Field -->
       <div class="form-group">
         <label class="form-label">Time Off Type</label>
-        <div class="form-input clickable" (click)="openTimeOffTypeSelect()">
-          <span>{{ absenceData.timeOffType || 'Select time off type' }}</span>
+        <div class="form-input">
+          <select
+            [(ngModel)]="absenceData.timeOffType"
+            (ngModelChange)="onFieldChange()"
+            class="field-select">
+            <option value="Vacation">Vacation</option>
+            <option value="Sick">Sick Leave</option>
+            <option value="Personal">Personal Leave</option>
+            <option value="Maternity">Maternity Leave</option>
+            <option value="Emergency">Emergency Leave</option>
+          </select>
           <ion-icon name="chevron-down-outline"></ion-icon>
         </div>
-        <ion-select 
-          #timeOffTypeSelect
-          [(ngModel)]="absenceData.timeOffType"
-          (ngModelChange)="onFieldChange()"
-          interface="popover"
-          placeholder="Select time off type"
-          class="hidden-select">
-          <ion-select-option *ngFor="let type of timeOffTypes" [value]="type">
-            {{ type }}
-          </ion-select-option>
-        </ion-select>
       </div>
 
       <!-- Start Date Field -->
       <div class="form-group">
         <label class="form-label">Start Date</label>
-        <div class="form-input clickable" (click)="openStartDatePicker()">
-          <span>{{ getFormattedDate(absenceData.startDate) || 'Select start date' }}</span>
+        <div class="form-input">
+          <input
+            type="date"
+            [(ngModel)]="absenceData.startDateISO"
+            (ngModelChange)="onDateChange('start', $event)"
+            class="field-date">
           <ion-icon name="calendar-outline"></ion-icon>
         </div>
-        <ion-datetime
-          #startDatePicker
-          [(ngModel)]="absenceData.startDate"
-          (ngModelChange)="onFieldChange()"
-          presentation="date"
-          [value]="absenceData.startDate"
-          class="hidden-datetime">
-        </ion-datetime>
       </div>
 
       <!-- End Date Field -->
       <div class="form-group">
         <label class="form-label">End Date</label>
-        <div class="form-input clickable" (click)="openEndDatePicker()">
-          <span>{{ getFormattedDate(absenceData.endDate) || 'Select end date' }}</span>
+        <div class="form-input">
+          <input
+            type="date"
+            [(ngModel)]="absenceData.endDateISO"
+            (ngModelChange)="onDateChange('end', $event)"
+            class="field-date">
           <ion-icon name="calendar-outline"></ion-icon>
         </div>
-        <ion-datetime
-          #endDatePicker
-          [(ngModel)]="absenceData.endDate"
-          (ngModelChange)="onFieldChange()"
-          presentation="date"
-          [value]="absenceData.endDate"
-          class="hidden-datetime">
-        </ion-datetime>
       </div>
 
       <!-- Substitute Preference Field -->
       <div class="form-group">
         <label class="form-label">Substitute Preference</label>
-        <div class="form-input clickable" (click)="openSubstitutePreferenceSelect()">
-          <span>{{ absenceData.substitutePreference || 'Select preference' }}</span>
+        <div class="form-input">
+          <select
+            [(ngModel)]="absenceData.substitutePreference"
+            (ngModelChange)="onFieldChange()"
+            class="field-select">
+            <option value="Internal">Internal</option>
+            <option value="External">External</option>
+            <option value="No Preference">No Preference</option>
+          </select>
           <ion-icon name="chevron-down-outline"></ion-icon>
         </div>
-        <ion-select 
-          #substitutePreferenceSelect
-          [(ngModel)]="absenceData.substitutePreference"
-          (ngModelChange)="onFieldChange()"
-          interface="popover"
-          placeholder="Select preference"
-          class="hidden-select">
-          <ion-select-option *ngFor="let pref of substitutePreferences" [value]="pref">
-            {{ pref }}
-          </ion-select-option>
-        </ion-select>
       </div>
 
       <!-- Notes Field -->
       <div class="form-group">
         <label class="form-label">Notes</label>
-        <div class="form-textarea" (click)="openNotesTextarea()">
-          <span>{{ absenceData.notes || 'Enter notes...' }}</span>
+        <div class="form-textarea">
+          <textarea
+            [(ngModel)]="absenceData.notes"
+            (ngModelChange)="onFieldChange()"
+            rows="4"
+            placeholder="Enter notes..."
+            class="field-textarea">
+          </textarea>
         </div>
-        <ion-textarea
-          #notesTextarea
-          [(ngModel)]="absenceData.notes"
-          (ngModelChange)="onFieldChange()"
-          [value]="absenceData.notes"
-          rows="4"
-          placeholder="Enter notes..."
-          class="hidden-textarea">
-        </ion-textarea>
       </div>
 
       <!-- Attached Documents -->
