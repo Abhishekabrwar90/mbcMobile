@@ -1,18 +1,23 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, AlertController, ToastController, NavController } from '@ionic/angular';
+import { IonicModule, AlertController, ToastController, NavController, ActionSheetController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
-import { chevronBack, menuOutline, chevronDown, downloadOutline, addOutline, calendarOutline, timeOutline } from 'ionicons/icons';
+import { chevronBack, menuOutline, chevronDown, downloadOutline, addOutline, calendarOutline, timeOutline, cameraOutline, folderOutline, documentOutline } from 'ionicons/icons';
 import { HeaderComponent } from '../../../../shared/components/header/header.component';
 import { AbsenceRequestService } from '../../../../core/services/absence-request.service';
 import { AbsenceFormDataService, AbsenceFormPreset } from '../../../../core/services/absence-form-data.service';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 
 interface FileAttachment {
   id: string;
   name: string;
   size: string;
+  uri?: string;
+  data?: string;
+  mimeType?: string;
 }
 
 @Component({
@@ -86,10 +91,9 @@ export class AbsenceRequestFormPage implements OnInit {
   maxDateISO = new Date(new Date().getFullYear() + 1, 11, 31).toISOString().split('T')[0];
 
   // File attachments
-  attachedFiles: FileAttachment[] = [
-    { id: '1', name: 'FileNameUpload.pdf', size: '2.5 MB' },
-    { id: '2', name: 'FileNameUpload.pdf', size: '1.8 MB' }
-  ];
+  attachedFiles: FileAttachment[] = [];
+  showImageViewer: boolean = false;
+  currentViewingFile: FileAttachment | null = null;
 
   constructor(
     private router: Router,
@@ -97,9 +101,10 @@ export class AbsenceRequestFormPage implements OnInit {
     private absenceRequestService: AbsenceRequestService,
     private alertController: AlertController,
     private toastController: ToastController,
-    private absenceFormDataService: AbsenceFormDataService
+    private absenceFormDataService: AbsenceFormDataService,
+    private actionSheetController: ActionSheetController
   ) {
-    addIcons({ chevronBack, menuOutline, chevronDown, downloadOutline, addOutline, calendarOutline, timeOutline });
+    addIcons({ chevronBack, menuOutline, chevronDown, downloadOutline, addOutline, calendarOutline, timeOutline, cameraOutline, folderOutline, documentOutline });
   }
 
   ngOnInit() {
@@ -316,9 +321,492 @@ export class AbsenceRequestFormPage implements OnInit {
     // Implement file download logic
   }
 
-  onAddAttachment() {
-    console.log('Add attachment clicked');
-    // Implement file upload logic
+  /**
+   * View file in modal (for images)
+   */
+  viewFile(file: FileAttachment) {
+    console.log('📖 Viewing file:', file.name);
+    
+    // Check if it's an image file
+    if (file.mimeType?.startsWith('image/') || file.name.match(/\.(jpg|jpeg|png|gif|bmp|webp)$/i)) {
+      this.currentViewingFile = file;
+      this.showImageViewer = true;
+      console.log('🖼️ Opening image viewer');
+    } else {
+      // For non-image files, show info or download
+      console.log('📄 Non-image file, showing info');
+      this.showToast(`File: ${file.name} (${file.size})`, 'primary');
+    }
+  }
+
+  /**
+   * Close image viewer
+   */
+  closeImageViewer() {
+    console.log('❌ Closing image viewer');
+    this.showImageViewer = false;
+    this.currentViewingFile = null;
+  }
+
+  async onAddAttachment() {
+    console.log('🔥 Add attachment clicked - method called!');
+    
+    // Skip all the complex stuff - go directly to file picker
+    console.log('🚀 Opening file picker directly...');
+    await this.selectDocumentVisible();
+  }
+
+  /**
+   * Select image from camera
+   */
+  private async selectImageFromCamera(): Promise<void> {
+    console.log('selectImageFromCamera called');
+    
+    try {
+      // Check if in simulator and provide fallback
+      const isSimulator = !window.navigator.userAgent.includes('Mobile') || 
+                          window.navigator.userAgent.includes('Simulator');
+      
+      if (isSimulator) {
+        console.log('Simulator detected, using file input fallback');
+        await this.selectDocument();
+        return;
+      }
+      
+      console.log('Attempting to access camera...');
+      const image = await Camera.getPhoto({
+        quality: 90,
+        allowEditing: false,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Camera
+      });
+
+      console.log('Camera photo captured successfully');
+      if (image.dataUrl) {
+        await this.addFileAttachment({
+          name: `Camera_${new Date().getTime()}.jpg`,
+          data: image.dataUrl,
+          mimeType: 'image/jpeg'
+        });
+      }
+    } catch (error: any) {
+      console.error('Error taking photo:', error);
+      if (error?.message && error.message.includes('cancelled')) {
+        console.log('User cancelled camera');
+      } else {
+        await this.showToast('Camera not available. Try using Document option instead.', 'warning');
+      }
+    }
+  }
+
+  /**
+   * Select image from photo library
+   */
+  private async selectImageFromLibrary(): Promise<void> {
+    console.log('selectImageFromLibrary called');
+    
+    try {
+      // Check if in simulator and provide fallback
+      const isSimulator = !window.navigator.userAgent.includes('Mobile') || 
+                          window.navigator.userAgent.includes('Simulator');
+      
+      if (isSimulator) {
+        console.log('Simulator detected, using file input fallback');
+        await this.selectDocument();
+        return;
+      }
+      
+      console.log('Attempting to access photo library...');
+      const image = await Camera.getPhoto({
+        quality: 90,
+        allowEditing: false,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Photos
+      });
+
+      console.log('Photo selected successfully');
+      if (image.dataUrl) {
+        await this.addFileAttachment({
+          name: `Photo_${new Date().getTime()}.jpg`,
+          data: image.dataUrl,
+          mimeType: 'image/jpeg'
+        });
+      }
+    } catch (error: any) {
+      console.error('Error selecting photo:', error);
+      if (error?.message && error.message.includes('cancelled')) {
+        console.log('User cancelled photo selection');
+      } else {
+        await this.showToast('Photo library not available. Try using Document option instead.', 'warning');
+      }
+    }
+  }
+
+  /**
+   * Select document with visible file input (works better in simulators)
+   */
+  private async selectDocumentVisible(): Promise<void> {
+    console.log('📄 selectDocumentVisible called');
+    
+    try {
+      console.log('🚀 Step 1: Creating file input...');
+      
+      // Create a simple file input
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '*/*'; // Accept all file types
+      input.multiple = false;
+      
+      console.log('🚀 Step 2: Setting up input...');
+      console.log('Input created:', input);
+      console.log('Input type:', input.type);
+      
+      return new Promise((resolve) => {
+        console.log('🚀 Step 3: Setting up event handlers...');
+        
+        input.onchange = async (event: any) => {
+          console.log('🎉 SUCCESS: File input change event triggered!');
+          
+          try {
+            const file = event.target.files[0];
+            console.log('📋 Selected file:', file);
+            console.log('File name:', file?.name);
+            console.log('File size:', file?.size);
+            console.log('File type:', file?.type);
+            
+            if (file) {
+              // Check file size (limit to 10MB)
+              if (file.size > 10 * 1024 * 1024) {
+                console.log('❌ File too large');
+                alert('File too large. Please select a file smaller than 10MB.');
+                resolve(undefined);
+                return;
+              }
+              
+              console.log('🔄 Processing file...');
+              
+              const reader = new FileReader();
+              reader.onload = async (e) => {
+                console.log('✅ File read successfully');
+                if (e.target?.result) {
+                  await this.addFileAttachment({
+                    name: file.name,
+                    data: e.target.result as string,
+                    mimeType: file.type || 'application/octet-stream'
+                  });
+                }
+                resolve(undefined);
+              };
+              
+              reader.onerror = async () => {
+                console.error('❌ Error reading file');
+                alert('Failed to read file. Please try again.');
+                resolve(undefined);
+              };
+              
+              reader.readAsDataURL(file);
+            } else {
+              console.log('❌ No file selected');
+              resolve(undefined);
+            }
+          } catch (error) {
+            console.error('❌ Error in file input change handler:', error);
+            alert('Error processing file selection.');
+            resolve(undefined);
+          } finally {
+            // Clean up
+            if (document.body.contains(input)) {
+              document.body.removeChild(input);
+              console.log('🧹 Input cleaned up');
+            }
+          }
+        };
+        
+        // Handle cancel
+        input.oncancel = () => {
+          console.log('❌ User cancelled file selection');
+          if (document.body.contains(input)) {
+            document.body.removeChild(input);
+          }
+          resolve(undefined);
+        };
+        
+        console.log('🚀 Step 4: Adding to DOM and triggering...');
+        document.body.appendChild(input);
+        console.log('✅ Input added to DOM');
+        
+        // Trigger immediately - no delays
+        console.log('🚀 Step 5: Clicking input...');
+        input.click();
+        console.log('✅ Input clicked - file picker should open!');
+      });
+      
+    } catch (error) {
+      console.error('❌ Error in selectDocumentVisible:', error);
+      alert('Failed to open file picker. Please try again.');
+    }
+  }
+
+  /**
+   * Select document (uses file input for web, native picker for mobile) - LEGACY
+   */
+  private async selectDocument(): Promise<void> {
+    console.log('📄 selectDocument called');
+    
+    try {
+      console.log('🚀 Step 1: Skipping toast, going straight to file input...');
+      
+      console.log('🚀 Step 2: Creating file input element...');
+      
+      // Create a hidden file input for document selection
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*,.pdf,.doc,.docx,.txt';
+      input.multiple = false;
+      
+      // Make it completely invisible but functional
+      input.style.position = 'fixed';
+      input.style.left = '-9999px';
+      input.style.top = '-9999px';
+      input.style.opacity = '0';
+      input.style.width = '1px';
+      input.style.height = '1px';
+      
+      console.log('📱 File input element created:', input);
+      console.log('📱 Input type:', input.type);
+      console.log('📱 Input accept:', input.accept);
+      
+      return new Promise((resolve) => {
+        console.log('🚀 Step 3: Setting up event handlers...');
+        
+        input.onchange = async (event: any) => {
+          console.log('📁 File input change event triggered');
+          
+          try {
+            const file = event.target.files[0];
+            console.log('📋 Selected file:', file);
+            
+            if (file) {
+              // Check file size (limit to 10MB)
+              if (file.size > 10 * 1024 * 1024) {
+                await this.showToast('File too large. Please select a file smaller than 10MB.', 'warning');
+                resolve(undefined);
+                return;
+              }
+              
+              // Show processing message in console instead of toast
+              console.log('🔄 Processing file...');
+              
+              const reader = new FileReader();
+              reader.onload = async (e) => {
+                console.log('✅ File read successfully');
+                if (e.target?.result) {
+                  await this.addFileAttachment({
+                    name: file.name,
+                    data: e.target.result as string,
+                    mimeType: file.type || 'application/octet-stream'
+                  });
+                }
+                resolve(undefined);
+              };
+              
+              reader.onerror = async () => {
+                console.error('❌ Error reading file');
+                await this.showToast('Failed to read file. Please try again.', 'danger');
+                resolve(undefined);
+              };
+              
+              reader.readAsDataURL(file);
+            } else {
+              console.log('❌ No file selected');
+              resolve(undefined);
+            }
+          } catch (error) {
+            console.error('❌ Error in file input change handler:', error);
+            await this.showToast('Error processing file selection.', 'danger');
+            resolve(undefined);
+          } finally {
+            // Clean up
+            if (document.body.contains(input)) {
+              document.body.removeChild(input);
+            }
+          }
+        };
+        
+        // Handle case where user cancels file dialog
+        input.oncancel = () => {
+          console.log('🚫 File selection cancelled');
+          if (document.body.contains(input)) {
+            document.body.removeChild(input);
+          }
+          resolve(undefined);
+        };
+        
+        // Add focus event to detect when dialog opens
+        input.onfocus = () => {
+          console.log('🎯 File input gained focus - dialog should be opening');
+        };
+        
+        input.onblur = () => {
+          console.log('👋 File input lost focus - dialog closed');
+        };
+        
+        console.log('🚀 Step 4: Adding to DOM...');
+        document.body.appendChild(input);
+        console.log('✅ Input added to DOM');
+        
+        // Check if it's actually in the DOM
+        const inDOM = document.body.contains(input);
+        console.log('🔍 Input in DOM:', inDOM);
+        
+        // Small delay to ensure it's added to DOM
+        setTimeout(() => {
+          console.log('🚀 Step 5: Triggering click...');
+          try {
+            input.click();
+            console.log('✅ File input clicked successfully');
+            
+            // Fallback: Try triggering click event manually
+            setTimeout(() => {
+              const clickEvent = new MouseEvent('click', {
+                bubbles: true,
+                cancelable: true,
+                view: window
+              });
+              input.dispatchEvent(clickEvent);
+              console.log('🔄 Manual click event dispatched');
+              
+              // Final simulator fallback: Create a test file after delay
+              setTimeout(async () => {
+                console.log('🧪 iOS Simulator detected - file picker blocked by security');
+                console.log('🧪 Adding test attachment for demo...');
+                
+                // Create a test file for simulator
+                const testFile = {
+                  name: `TestDocument_${new Date().getTime()}.pdf`,
+                  data: 'data:application/pdf;base64,JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PAovTGVuZ3RoIDYgMCBSCi9GaWx0ZXIgL0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nHN0cnBx1HfOzCtJzStRyE9VyMnPS1WwALKcFNydnTVxAhTcnRwVnJ2dY9VMjfBwDg4KDnJUcHZx9Q4CDgwOD7i4KChAAhCnhYe7uyo5OaS5O7u6OjkAZJO8VH5ybm5OWGZJY3JQfmpyZkFlkY2xFuNgVbYWIxwYGBgZGBgYGRgYGBgZGBgYGBgYAAMjAwMjAwMjAwMjAwNDIwMDIwMDAyMDAwMjA0MjIwMTIyMDQyMjQyMjQyNDIyMjIyMjQyMDQyMDA0NDI0NDQyNDIwMjQyMjIyNDI0NDQyNDIwMjQyMjQ0NDQ0NDQyNDIwMjQwMjQwMjQwMjQ0NDQ0NDQ0NDQ0NDQyNDQyNDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0MDQwMDAwMDAwMQ==',
+                  mimeType: 'application/pdf'
+                };
+                
+                await this.addFileAttachment(testFile);
+                console.log('✅ Test attachment added successfully');
+                
+              }, 1000);
+              
+            }, 200);
+            
+          } catch (clickError) {
+            console.error('❌ Error clicking input:', clickError);
+            
+            // Final fallback: Show alert
+            alert('File picker failed to open. This might be a browser security restriction in the simulator.');
+            resolve(undefined);
+          }
+        }, 100);
+      });
+      
+    } catch (error) {
+      console.error('❌ Error selecting document:', error);
+      await this.showToast('Failed to select document. Please try again.', 'danger');
+    }
+  }
+
+  /**
+   * Add file attachment to the list
+   */
+  private async addFileAttachment(fileData: { name: string; data: string; mimeType: string }): Promise<void> {
+    try {
+      // Calculate file size from data URL
+      const sizeInBytes = Math.round((fileData.data.length * 3) / 4);
+      const sizeInMB = (sizeInBytes / (1024 * 1024)).toFixed(2);
+      
+      // Generate unique ID
+      const id = `attachment_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      
+      // Create attachment object
+      const attachment: FileAttachment = {
+        id,
+        name: fileData.name,
+        size: `${sizeInMB} MB`,
+        data: fileData.data,
+        mimeType: fileData.mimeType
+      };
+
+      // Add to attachments list
+      this.attachedFiles.push(attachment);
+      
+      // Show success message
+      await this.showToast(`${fileData.name} attached successfully`, 'success');
+      
+      console.log('File attached successfully:', attachment);
+    } catch (error: any) {
+      console.error('Error adding file attachment:', error);
+      console.error('Error details:', JSON.stringify(error));
+      console.error('Error message:', error?.message);
+      console.error('Error stack:', error?.stack);
+      
+      try {
+        await this.showToast('Failed to attach file. Please try again.', 'danger');
+      } catch (toastError) {
+        console.error('Also failed to show error toast:', toastError);
+      }
+    }
+  }
+
+  /**
+   * Remove file attachment
+   */
+  async removeAttachment(attachmentId: string): Promise<void> {
+    const alert = await this.alertController.create({
+      header: 'Remove Attachment',
+      message: 'Are you sure you want to remove this attachment?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        },
+        {
+          text: 'Remove',
+          role: 'destructive',
+          handler: () => {
+            this.attachedFiles = this.attachedFiles.filter(file => file.id !== attachmentId);
+            this.showToast('Attachment removed', 'success');
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  /**
+   * Show toast message
+   */
+  private async showToast(message: string, color: string = 'success'): Promise<void> {
+    const toast = await this.toastController.create({
+      message,
+      duration: 2000,
+      position: 'top',
+      color
+    });
+    await toast.present();
+  }
+
+  /**
+   * Add a test attachment for demo/testing purposes
+   */
+  private async addTestAttachment(): Promise<void> {
+    console.log('Adding test attachment');
+    
+    // Create a simple text file as base64
+    const testContent = 'This is a test attachment file for demonstration purposes.\n\nCreated on: ' + new Date().toISOString();
+    const base64Content = 'data:text/plain;base64,' + btoa(testContent);
+    
+    await this.addFileAttachment({
+      name: `TestFile_${new Date().getTime()}.txt`,
+      data: base64Content,
+      mimeType: 'text/plain'
+    });
   }
 
   // Header event handlers

@@ -171,14 +171,18 @@
             <div class="file-attachments">
               <div class="file-item" *ngFor="let file of attachedFiles">
                 <div class="file-content">
-                  <span class="file-name">{{ file.name }}</span>
-                  <span class="file-size">{{ file.size }}</span>
-                  <ion-icon name="download-outline" class="download-icon" (click)="onDownloadFile(file)"></ion-icon>
+                  <div class="file-info" (click)="viewFile(file)" style="cursor: pointer;">
+                    <span class="file-name">{{ file.name }}</span>
+                    <span class="file-size">{{ file.size }}</span>
+                  </div>
+                  <div class="file-actions">
+                    <div class="remove-icon" (click)="removeAttachment(file.id)">×</div>
+                  </div>
                 </div>
               </div>
               
               <!-- Add Attachment Button -->
-              <div class="add-attachment" (click)="onAddAttachment()">
+              <div class="add-attachment" (click)="onAddAttachment()" style="cursor: pointer; user-select: none;">
                 <ion-icon name="add-outline"></ion-icon>
                 <span>Add Attachment</span>
               </div>
@@ -217,5 +221,18 @@
     </div>
   </div>
 </ion-footer>
+
+<!-- Image Viewer Modal -->
+<div class="image-viewer-overlay" *ngIf="showImageViewer" (click)="closeImageViewer()">
+  <div class="image-viewer-content" (click)="$event.stopPropagation()">
+    <div class="image-viewer-header">
+      <span class="image-title">{{ currentViewingFile?.name }}</span>
+      <div class="close-viewer-btn" (click)="closeImageViewer()">×</div>
+    </div>
+    <div class="image-container">
+      <img [src]="currentViewingFile?.data" [alt]="currentViewingFile?.name" />
+    </div>
+  </div>
+</div>
 
 <!-- Date picker modals are now handled by ModalController -->
